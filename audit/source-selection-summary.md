@@ -88,3 +88,14 @@ The 18 added MS source-group links bring the public totals to **687 IGCSE + 595 
 - `python3 scripts/check_site.py` and `git diff --check`: passed. The negative-checker suite was not repeated because this follow-up changes content/source records only; its 29 passing controls above belong to the initial expansion verification.
 - Rendered the ten sections at 1440 px and 390 px: 20 checks across nine routes passed, with no page errors, page-level overflow or non-paper Sources links. Source wrapping was visually inspected; the home chooser, sidebar, search and previous/next navigation passed.
 - No commit, push, publication or deployment was performed.
+
+## Source corrections on 2026-12-23
+
+The counts and checks above describe earlier snapshots. The current chapters contain 1,950 mark scheme links. The selected main questions, answer lengths, answer-scope hashes and original review dates are unchanged.
+
+- AS Chapter 12, Development Life Cycles. The former PapaCambridge links for 9618/23 May/June 2022 returned HTTP 404. The replacement copies of the question paper (p. 12) and mark scheme (p. 9) match the SHA-256 values in [the fallback manifest](ms-corpus-fallback.csv). Both pages cover Q8(b) and Q8(c).
+- IGCSE Chapter 5, Threats at a Glance. For 0478/11 October/November 2025, Q4(c) on malware and Q4(a) on phishing share question paper p. 7. Their mark scheme entries are on pp. 10 and 9 respectively. Both PDFs match [the recent corpus manifest](ms-corpus-2023-2025.csv).
+- The same check across all three courses identified 150 groups spanning multiple mark scheme pages, including the example above. Of these, 149 are selected groups and one is a related AS virtual reality example. Parts on the same page share a link. Splitting by destination adds 225 links without counting extra questions.
+- A2 Chapter 19, 9618/41 October/November 2025. The question paper places Q3(c) and Q3(d) on p. 10 and Q3(f) on p. 11. Each page now has its own question paper link.
+
+In a selection register, `ms_page` and `ms_url` locate the first listed part. When parts need separate destinations, `scope` ends with a space and `ms_locations={"4(c)":10,"4(a)":9}` for this example. Parse the JSON object after `ms_locations=` and replace the `#page=` fragment of the same PDF with the page for each listed part. The single row's `answer_scope_sha256` and `answer_words` apply to the combined selection.

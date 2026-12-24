@@ -4,7 +4,7 @@
 
 ## Instructions
 
-- Syllabus: **9618, examinations 2027–2029, Version 2**
+- Syllabus: **9618, examinations 2027–2029, Version 3**
 - Recommended time: **1 hour 30 minutes**
 - Total: **75 marks**
 - Do not use a calculator.
@@ -13,6 +13,8 @@
 - Attempt the complete paper before opening the indicative marking points.
 
 ### Coverage and assessment objectives
+
+These are planning weights for this practice paper. A question can assess several skills. The figures are not official allocations or measured difficulty.
 
 | Question | Section | Marks | AO1 | AO2 |
 |---:|---|---:|---:|---:|
@@ -30,25 +32,25 @@
 
 A satellite uses an 8-bit two's-complement mantissa (binary point after the sign bit) and a 5-bit two's-complement exponent. A stored value has mantissa `11101000` and exponent `00101`.
 
-1. Calculate the denary value and then normalise the representation without changing that value. Show the new mantissa and exponent. **[4]**
-2. The 13-bit format is redesigned with a 10-bit mantissa and a 3-bit exponent. Explain the effects on precision and range. **[2]**
+1. State how to obtain a floating-point value from its mantissa and exponent. Calculate the denary value stored here. Explain the rule for adjusting an exponent when normalising by left shifts and give the normalised bit patterns. **[4]**
+2. For a fixed word length, explain how the numbers of mantissa and exponent bits affect precision and range respectively. **[2]**
 3. Compare random and sequential file organisation for retrieving one named satellite record and processing every record in key order. **[3]**
 
 ## Question 2 — Resilient Communication [10]
 
 A live translation service streams audio between users in different countries.
 
-1. Explain the different responsibilities of TCP and IP. **[3]**
+1. Explain two distinct responsibilities of TCP and one of IP. **[3]**
 2. Describe how a router uses a routing table when forwarding a packet. **[2]**
 3. Compare POP3 and IMAP for a user who reads the same mailbox on several devices. **[3]**
-4. State one advantage and one disadvantage of packet switching for this service. **[2]**
+4. Describe how packet switching allows users to share a link. Explain one effect of congestion on the translation service. **[2]**
 
 ## Question 3 — Parallel Rendering [9]
 
 A studio uses virtual machines on a multicore server to render animation frames.
 
-1. Explain why separate frames can benefit from parallel processing and give one factor limiting the speed-up. **[3]**
-2. A four-input control circuit has the following Karnaugh map. Derive a minimal sum-of-products expression, identifying each group and the variables removed. Explain the wrap-around adjacency used. **[6]**
+1. Describe parallel processing and give one general reason why doubling the number of cores may fail to halve the execution time. Explain why the studio could assign different frames to different cores. **[3]**
+2. State the rules for the shape and size of a Karnaugh map group and explain why opposite edges can be adjacent. For this four-input control circuit, identify the groups and the variables removed. Derive a minimal sum-of-products expression. **[6]**
 
    | AB \ CD | 00 | 01 | 11 | 10 |
    |---|---:|---:|---:|---:|
@@ -59,21 +61,21 @@ A studio uses virtual machines on a multicore server to render animation frames.
 
 ## Question 4 — Memory and Scheduling [10]
 
-A server runs many short interactive requests and one long report task.
+One processor has three ready tasks in queue order at time 0. Report R needs 6 time units, request A needs 1 and request B needs 2. None blocks. Ignore switching time for part 1.
 
-1. Explain why round-robin scheduling may be more responsive than first-come-first-served in this situation. **[3]**
+1. State what round robin does with an unfinished ready task when its time slice expires. Show the timeline for a time slice of 2. When does B finish under round robin and under first-come-first-served? **[3]**
 2. Explain the effect of choosing a time slice that is extremely short. **[2]**
 3. Describe how a page table supports virtual memory address translation. **[3]**
 4. Distinguish a page fault from disk thrashing. **[2]**
 
 ## Question 5 — Trusted Update [9]
 
-A manufacturer distributes a software update over a public network.
+An Atlas device requires an Atlas signature on every update. A separate company, Birch, distributes the files.
 
-1. Explain how a cryptographic hash supports an integrity check. **[2]**
-2. Describe how a digital signature lets a device verify the update's origin and integrity. **[3]**
-3. Explain two checks the device should perform on the signer's digital certificate. **[2]**
-4. Describe how the manufacturer obtains its digital certificate from a Certificate Authority before the certificate is used. **[2]**
+1. Explain how the device can check a downloaded file against a trusted reference digest. **[2]**
+2. Atlas signs only a release note containing the version number. The signature verifies using Atlas's authenticated public key. Explain what this establishes, why it leaves the update file unverified and how Atlas could change what it signs to cover the file. **[3]**
+3. Apart from checking the signer's identity, explain two checks the device should perform on a signing certificate. **[2]**
+4. A different update has a valid signature over the file itself. Its trusted certificate binds the signing key to Birch. Decide whether the device should install this update and explain your decision using the identity that the Certificate Authority certified. **[2]**
 
 ## Question 6 — Intelligent Crop System [10]
 
@@ -86,18 +88,18 @@ A system classifies leaf images and recommends treatment.
 
 ## Question 7 — Choosing Algorithms [9]
 
-A warehouse stores unique integer product codes in an array-based linked list. Global arrays `Data[0:5]` and `Link[0:5]` hold values and next indexes. `Head` identifies the active list, `Free` identifies the free list, and −1 terminates either list. The active and free lists together contain every array position exactly once.
+A warehouse retires batches of product codes. The codes are unique integers in an unsorted, array-based linked list. Global arrays `Data[0:5]` and `Link[0:5]` hold values and next indexes. Global integers `Head` and `Free` identify the first active and first free nodes. Either list ends at −1. Together they contain every array position exactly once.
 
-1. Write complete pseudocode for `RemoveKey(BYVAL Target : INTEGER, BYREF Removed : BOOLEAN)`. Search the active list; return false without changing either list if absent. Otherwise unlink the matching node, return it to the front of the free list and return true. Handle deletion of the head and of the only active node. **[7]**
-2. Initially `Head=2`, `Free=0`, `Data=[0, 50, 20, 0, 35, 0]` and `Link=[3, -1, 4, 5, 1, -1]`. Trace removal of 20, then removal of 50. Give `Head`, `Free` and the active chain after each call. **[2]**
+1. Write complete pseudocode for `RetireBelow(BYVAL Limit : INTEGER, BYREF Count : INTEGER)`. In one pass, remove **every** active code strictly below `Limit`. Push each removed node onto the front of the free list as you encounter it. Keep the other nodes in their original order and return the number removed in `Count`. Handle empty lists and adjacent removals. **[7]**
+2. Initially `Head=2`, `Free=0`, `Data=[0, 50, 20, 15, 35, 42]` and `Link=[-1, 3, 4, 5, 1, -1]`. Trace calls with limits 35 and then 51, using the first result as the second input. Give the active and free chains by index and `Count` after each call. **[2]**
 
 ## Question 8 — Program Design [9]
 
 A booking system contains several ticket classes and imports booking records from files.
 
 1. Explain how inheritance and method overriding can support different ticket-price rules. **[3]**
-2. Explain why composition may be preferable to inheritance for representing the tickets contained in an order. **[2]**
-3. Using `LDM`, `STO` and `JPE`, write the three low-level instructions needed to load the immediate value `12`, store it at address `40`, and jump to label `MATCH` when the preceding comparison was true. **[3]**
+2. Distinguish composition (a form of containment) from inheritance. Each order owns its ticket objects, which exist only for that order. Which relationship models this design and why? **[2]**
+3. Using `LDM`, `STO` and `JPE`, explain how immediate loading differs from storing a value, including the meaning of each operand. Then write the instruction to jump to `MATCH` if the preceding comparison was true. **[3]**
 4. State why file resources should be closed even when an exception occurs. **[1]**
 
 <span id="mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
@@ -108,31 +110,31 @@ A booking system contains several ticket classes and imports booking records fro
 
 ### Question 1 Indicative Marking Points [9]
 
-1. Mantissa = −24/128 = −0.1875 **[1]**; exponent = 5, so the value is −6 **[1]**. Normalised mantissa `10100000` = −0.75 **[1]**; exponent `00011` = 3 **[1]**. Two left shifts remove redundant sign bits, so decrease the exponent by two. **[4]**
-2. More mantissa bits allow finer distinctions/more significant bits **[1]**; fewer exponent bits reduce the range of magnitudes, making overflow/underflow more likely **[1]**. **[2]**
+1. Multiply the signed fractional mantissa by two raised to the signed exponent **[1]**. Here (−24/128) × 2⁵ = −6 **[1]**. Decrease the exponent by one per left shift because each shift doubles the mantissa **[1]**. After two shifts the normalised mantissa is `10100000` and the exponent is `00011` **[1]**. Accept a correct worked calculation as evidence of the multiplication rule. **[4]**
+2. More mantissa bits provide finer steps between values at the same exponent, improving precision **[1]**. More exponent bits represent a wider interval of powers of two, increasing the range of magnitudes **[1]**. Accept the reverse effects for fewer bits. **[2]**
 3. Random organisation calculates a location from the key, supporting direct retrieval **[1]**; sequential organisation stores records in key order for ordered batch processing **[1]**; a sequential search may read preceding records before finding one target **[1]**. **[3]**
 
 <span id="question-2-mark-scheme-10" class="legacy-anchor" aria-hidden="true"></span>
 
 ### Question 2 Indicative Marking Points [10]
 
-1. TCP provides end-to-end connection, segmentation/reassembly, ordering, error recovery and flow control **[2]**; IP provides logical addressing and routes datagrams between networks without guaranteeing delivery **[1]**. **[3]**
+1. TCP restores byte order using sequence numbers **[1]** and recovers missing data by retransmission **[1]**. Other distinct functions include flow control and connection management. IP forwards datagrams across networks using destination addresses **[1]**. **[3]**
 2. Router reads destination IP address and matches it to the most specific route **[1]**; forwards packet through the indicated next hop/interface, or uses a default route **[1]**. **[2]**
 3. POP3 downloads messages to a client and may remove the server copy **[1]**; IMAP keeps messages and folders on the server and synchronises their state **[1]**; IMAP is therefore more suitable when read/unread state and folders must remain consistent across devices **[1]**. **[3]**
-4. Advantage: shared routes can adapt to failure/congestion or use capacity efficiently **[1]**; disadvantage: variable delay, loss or reordering can interrupt real-time audio **[1]**. **[2]**
+4. Packets from different sources take turns on the same link without reserving a circuit for each user **[1]**. Queuing can delay some packets beyond their playback time, causing gaps in the translated audio **[1]**. Accept another explained effect on the live service. **[2]**
 
 <span id="question-3-mark-scheme-9" class="legacy-anchor" aria-hidden="true"></span>
 
 ### Question 3 Indicative Marking Points [9]
 
-1. Different frames are largely independent **[1]**, so cores can compute them simultaneously **[1]**. One limit: serial work, communication/synchronisation overhead, shared-resource contention or uneven task sizes **[1]**. **[3]**
-2. Group the four corner cells **[1]**; A and C vary, leaving `NOT B AND NOT D` **[1]**. Group row `AB=11`, columns `01` and `11` **[1]**; C varies, leaving `A AND B AND D` **[1]**. The complete expression is `(NOT B AND NOT D) OR (A AND B AND D)` **[1]**. In Gray-code order, first/last rows and first/last columns differ in only one variable and are adjacent across the edges **[1]**. **[6]**
+1. Multiple processing units execute parts of a workload simultaneously **[1]**. Serial sections still run on one core, limiting the speed-up **[1]**. Accept another explained limit, such as synchronisation overhead. A frame that does not depend on the preceding frame's result can start before that frame finishes **[1]**. **[3]**
+2. Group adjacent 1s in rectangles containing a power of two cells **[1]**. Gray-code ordering means the first and last labels on each axis differ by one bit, so the edges meet **[1]**. Group the four corners **[1]** and pair row `AB=11`, columns `01` and `11` **[1]**. The corners eliminate A and C, and the pair eliminates C **[1]**. The result is `(NOT B AND NOT D) OR (A AND B AND D)` **[1]**. **[6]**
 
 <span id="question-4-mark-scheme-10" class="legacy-anchor" aria-hidden="true"></span>
 
 ### Question 4 Indicative Marking Points [10]
 
-1. Each ready request receives a time slice **[1]**; short requests need not wait for the whole report **[1]**; users receive earlier responses/fairer access, although the report is repeatedly pre-empted **[1]**. **[3]**
+1. The scheduler pre-empts the task and returns it to the rear of the ready queue **[1]**. Round robin runs R 0–2, A 2–3, B 3–5, R 5–7 and R 7–9 **[1]**. B finishes at 5 under round robin and 9 under FCFS **[1]**. **[3]**
 2. More frequent context switches consume processor time saving/restoring state **[1]**, reducing useful throughput **[1]**. **[2]**
 3. Virtual address is split into page number and offset **[1]**; page number indexes the page table to find a frame or not-present flag **[1]**; frame address plus offset gives the physical address **[1]**. **[3]**
 4. Page fault occurs when one referenced page is not in RAM and must be loaded **[1]**; thrashing is sustained excessive page swapping, leaving little time for useful execution **[1]**. **[2]**
@@ -141,10 +143,10 @@ A booking system contains several ticket classes and imports booking records fro
 
 ### Question 5 Indicative Marking Points [9]
 
-1. Sender publishes a digest produced from the update **[1]**; device hashes the received update and unequal digests reveal alteration/corruption **[1]**. **[2]**
-2. Manufacturer signs the update digest with its private key **[1]**; device uses the manufacturer's public key to verify the signature **[1]**; a valid result links the signer to an unchanged digest/update **[1]**. **[3]**
-3. Any two: certificate-authority signature/chain, correct subject/domain/identity, validity dates, revocation status, permitted key use. **[2]**
-4. The manufacturer sends identity details and its public key in a certificate request **[1]**; the CA verifies the identity and issues/signs a certificate binding that identity to the public key **[1]**. **[2]**
+1. Hash the downloaded file using the same algorithm as the reference **[1]**. Compare the two digests and reject a mismatch because the file differs from the original **[1]**. **[2]**
+2. Verification supports Atlas as the source of the unchanged release note **[1]**. A different file could accompany that same version number because the note does not bind the file contents **[1]**. Atlas could include the file digest in the note before signing it, or digitally sign the file itself **[1]**. **[3]**
+3. Verify the chain to a trusted authority to establish that the key binding is authentic **[1]**. Check the validity dates to reject an expired certificate or one not yet valid **[1]**. Accept equivalent checks with distinct purposes, such as revocation or permitted signing use. **[2]**
+4. Reject the update **[1]**. The authority certified Birch's key, so this signature authenticates the distributor and gives no evidence of a signature by Atlas, the required publisher **[1]**. **[2]**
 
 <span id="question-6-mark-scheme-10" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -152,49 +154,47 @@ A booking system contains several ticket classes and imports booking records fro
 
 1. An agent receives a reward for a desirable action **[1]** and a penalty / lower reward for an undesirable action, then adjusts its policy to maximise future reward **[1]**; regression predicts a continuous numerical value from input variables **[1]**. **[3]**
 2. Weights scale connections/signals **[1]**; activation function transforms a neuron's combined input/output and can add non-linearity **[1]**; backpropagation propagates error gradients backwards to update weights/biases **[1]**. **[3]**
-3. Supervised learning uses labelled examples with known target outputs **[1]**; unsupervised learning uses unlabelled data to discover groups or patterns **[1]**. **[2]**
+3. Supervised training uses leaf photographs labelled with known diseases to predict a diagnosis **[1]**. Unsupervised learning can group unlabelled leaves by similar patterns of damage **[1]**. **[2]**
 4. Multiple hidden layers can learn successive/hierarchical features **[1]**, allowing complex image patterns to be represented and classified **[1]**. **[2]**
+
+<span id="question-7-mark-scheme-9" class="legacy-anchor" aria-hidden="true"></span>
 
 ### Question 7 Indicative Marking Points [9]
 
-1. Initialises current/previous and false result **[1]**; follows links and stops at a match/end without indexing −1 **[2]**; handles absent key without mutation **[1]**; unlinks head or predecessor link correctly **[1]**; returns node to free list in the correct order **[1]**; sets true result **[1]**. **[7]**
+1. Initialise traversal from `Head` with a null predecessor and a zero count **[1]**. Visit the whole active chain once without indexing −1 or following a recycled link **[1]**. Apply the strict comparison and keep the last retained predecessor across consecutive removals **[1]**. Update the head correctly, including repeated head removals **[1]**. Bypass other removed nodes without reordering the survivors **[1]**. Push every removed index onto the current free chain in encounter order **[1]**. Return the correct total for zero, one or several removals **[1]**. Accept equivalent one-pass solutions. **[7]**
 
 ```text
-PROCEDURE RemoveKey(BYVAL Target : INTEGER, BYREF Removed : BOOLEAN)
-    DECLARE Current, Previous : INTEGER
-    DECLARE Found : BOOLEAN
+PROCEDURE RetireBelow(BYVAL Limit : INTEGER, BYREF Count : INTEGER)
+    DECLARE Current, Previous, Following : INTEGER
     Current <- Head
     Previous <- -1
-    Found <- FALSE
-    Removed <- FALSE
-    WHILE Current <> -1 AND Found = FALSE
-        IF Data[Current] = Target THEN
-            Found <- TRUE
+    Count <- 0
+    WHILE Current <> -1
+        Following <- Link[Current]
+        IF Data[Current] < Limit THEN
+            IF Previous = -1 THEN
+                Head <- Following
+            ELSE
+                Link[Previous] <- Following
+            ENDIF
+            Link[Current] <- Free
+            Free <- Current
+            Count <- Count + 1
         ELSE
             Previous <- Current
-            Current <- Link[Current]
         ENDIF
+        Current <- Following
     ENDWHILE
-    IF Found = TRUE THEN
-        IF Previous = -1 THEN
-            Head <- Link[Current]
-        ELSE
-            Link[Previous] <- Link[Current]
-        ENDIF
-        Link[Current] <- Free
-        Free <- Current
-        Removed <- TRUE
-    ENDIF
 ENDPROCEDURE
 ```
 
-2. Remove 20: `Head=4`, `Free=2`, active chain `4→1→−1` (35, 50) **[1]**. Remove 50: `Head=4`, `Free=1`, active chain `4→−1` (35) **[1]**. Final free chain: `1→2→0→3→5→−1`. **[2]**
+2. After 35, the code 35 stays. Active `4→1→5→−1`, free `3→2→0→−1`, `Count=2` **[1]**. After 51, active `−1`, free `5→1→4→3→2→0→−1`, `Count=3` **[1]**. **[2]**
 
 <span id="question-8-mark-scheme-9" class="legacy-anchor" aria-hidden="true"></span>
 
 ### Question 8 Indicative Marking Points [9]
 
 1. Common ticket state/behaviour is defined in a superclass **[1]**; subclasses inherit it and override a price method **[1]**; polymorphic calls select the correct rule for the actual ticket object **[1]**. **[3]**
-2. An order **has** a collection of tickets rather than being a kind of ticket **[1]**; composition allows different ticket objects to be added/removed without forcing an invalid class hierarchy **[1]**. **[2]**
-3. `LDM #12` **[1]**; `STO 40` **[1]**; `JPE MATCH` **[1]**. **[3]**
-4. Closing releases the file handle/lock and ensures buffered data is flushed; use a `finally` block or context manager. **[1]**
+2. Composition represents a whole owning its parts, whereas inheritance represents a specialised type of a superclass **[1]**. Use composition because an order owns a collection of tickets whose lifetime ends with that order **[1]**. **[2]**
+3. `LDM #n` copies the literal operand into ACC **[1]**. `STO address` writes ACC to the memory location specified by the operand **[1]**. Use `JPE MATCH` **[1]**. **[3]**
+4. Closing releases the file handle and lets a writer flush buffered data. Java try-with-resources also closes the file on an exception. **[1]**

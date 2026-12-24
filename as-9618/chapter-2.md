@@ -1,6 +1,6 @@
 # AS 9618 Chapter 2: Communication
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -324,7 +324,7 @@ These describe **bus topology**.
 
 #### Structure
 
-All devices connect to one central device, usually a **switch**.
+Each network node has a separate, direct link to the central device, usually a **switch**. A network printer has its own link. A USB printer shared through a computer is a local peripheral of that computer.
 
 ```mermaid
 flowchart TD
@@ -450,7 +450,7 @@ Each packet commonly contains:
 | Topology | Packet route idea |
 | --- | --- |
 | Bus | packets travel along backbone; devices check if packet is for them |
-| Star | device sends packet to switch; switch forwards to intended device |
+| Star | device sends frame to switch, which looks up the destination MAC address |
 | Mesh | packets can use different routes; alternative path if a link fails |
 
 #### Exam-style wording
@@ -500,7 +500,7 @@ Cloud computing means using remote servers over a network/internet to store, pro
 
 ## Wired and Wireless Networks
 
-Sources: [9618/13 · May/June 2023 · Q2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=4); [9618/13 · October/November 2025 · Q4(a), Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=6); [9618/13 · October/November 2024 · Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=8).
+Sources: [9618/13 · May/June 2023 · Q2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=4); [9618/13 · October/November 2025 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=6); [9618/13 · October/November 2025 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=7); [9618/13 · October/November 2024 · Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=8).
 
 ### Wired networks
 
@@ -595,25 +595,25 @@ You should be able to explain how a smartphone accesses a company WAN using the 
 
 ## LAN Hardware
 
-Sources: [9618/11 · October/November 2023 · Q2(a), Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_11.pdf#page=4); [9618/12 · May/June 2024 · Q3(c)(i), Q3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=6); [9618/12 · May/June 2025 · Q6(d), Q6(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_12.pdf#page=11); [9618/12 · October/November 2025 · Q5(b), Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=7); [9618/12 · October/November 2023 · Q7(b)(i), Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=7).
+Sources: [9618/11 · October/November 2023 · Q2(a), Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_11.pdf#page=4); [9618/12 · May/June 2024 · Q3(c)(i), Q3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=6); [9618/12 · May/June 2025 · Q6(d), Q6(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_12.pdf#page=11); [9618/12 · October/November 2025 · Q5(b), Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=7); [9618/12 · October/November 2023 · Q7(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=7); [9618/12 · October/November 2023 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=8).
 
 ### Switch
 
 #### Role
 
-A switch connects devices in a LAN and forwards frames/packets to the correct device.
+A switch connects devices in a LAN. It learns which port a device uses from the source MAC address of an incoming frame. For a unicast frame it looks up the destination MAC address.
 
 #### Exam-style wording
 
-+ stores MAC addresses of connected devices
-+ receives packets/frames from devices
-+ forwards packets directly to intended recipient
++ records the source MAC address and the port on which the frame arrived
++ forwards a frame for a known destination on a different port to that port alone
++ floods an unknown unicast to the other forwarding ports in the same LAN until it learns the destination's port
 + provides a central point of connection
 + enables connected devices to communicate
 
 #### Student answer
 
-> A switch connects devices in a LAN. It stores the MAC addresses of connected devices and forwards data only to the intended recipient rather than broadcasting to every device.
+> A switch can deliver a frame to one known destination port, leaving other ports free of that traffic. If the destination port is unknown, the switch sends copies out the other eligible ports. The source MAC address on a reply tells the switch which port now leads to that device.
 
 ---
 
@@ -634,7 +634,7 @@ A router connects different networks and forwards packets between networks.
 
 #### Exam-style answer
 
-> The router has a public IP address so that it can be identified, accessed and communicated with by other devices on the internet.
+> A public IP address on the router's internet interface lets other networks route packets to it. Firewall rules determine which incoming connections are allowed.
 
 ---
 
@@ -690,7 +690,7 @@ A dedicated line is a private/direct connection between sites.
 
 ## Ethernet and CSMA/CD
 
-Sources: [9618/13 · May/June 2024 · Q5(c)(i), Q5(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=6); [9618/12 · October/November 2025 · Q5(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=7); [9618/12 · October/November 2023 · Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=8); [9618/12 · May/June 2023 · Q1(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_12.pdf#page=3).
+Sources: [9618/13 · May/June 2024 · Q5(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=6); [9618/13 · May/June 2024 · Q5(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=7); [9618/12 · October/November 2025 · Q5(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=7); [9618/12 · October/November 2023 · Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=8); [9618/12 · May/June 2023 · Q1(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_12.pdf#page=3).
 
 ### Ethernet
 
@@ -848,7 +848,7 @@ Sources: [9618/12 · May/June 2024 · Q3(c)(i), Q3(c)(ii)](https://pastpapers.pa
 
 ### IP addresses
 
-Sources: [9618/12 · October/November 2023 · Q7(a), Q7(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=7); [9618/11 · October/November 2025 · Q7(a), Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=11); [9618/12 · May/June 2025 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_12.pdf#page=10); [9618/11 · May/June 2024 · Q8(b)(i), Q8(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=8); [9618/11 · May/June 2023 · Q4(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_11.pdf#page=7).
+Sources: [9618/12 · October/November 2023 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=7); [9618/12 · October/November 2023 · Q7(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=9); [9618/11 · October/November 2025 · Q7(a), Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=11); [9618/12 · May/June 2025 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_12.pdf#page=10); [9618/11 · May/June 2024 · Q8(b)(i), Q8(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=8); [9618/11 · May/June 2023 · Q4(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_11.pdf#page=7).
 
 An IP address identifies a device/interface on a network so packets can be routed.
 
@@ -887,16 +887,16 @@ An IP address identifies a device/interface on a network so packets can be route
 
 | Type | Meaning | Security implication |
 | --- | --- | --- |
-| Public IP | reachable/identifiable on the internet | exposed to internet, needs protection |
-| Private IP | used inside a LAN, assigned by router | not directly accessible from internet |
+| Public IP | globally routable on the internet | a firewall can still block incoming traffic |
+| Private IP | routable between internal subnets | not routed on the public internet, but internal access still needs controls |
 
 #### Exam-style answer
 
-> A public IP address allows the router to be visible and accessible by other devices on the internet.
+> A web server can have a public IP address and accept web requests while its firewall blocks other services.
 
 #### Exam-style answer
 
-> A private IP address can only be accessed by devices in the same LAN and is assigned by the router within the LAN.
+> A school laptop on one campus can reach a printer on a different campus subnet if internal routes and access rules allow it. Both addresses can be private. The laptop can receive its address from a DHCP server while an administrator sets the printer's address manually.
 
 ---
 
@@ -963,9 +963,9 @@ DNS translates a human-readable domain name into an IP address.
 
 1. User enters a URL/domain name in the browser.
 2. Browser/computer checks local cache.
-3. If not found, a DNS server is queried.
+3. If there is no cached address, the computer queries DNS for the hostname `www.example.com`.
 4. DNS server returns the matching IP address.
-5. Browser uses the IP address to contact the web server.
+5. The browser contacts the server at that address, establishes a secure HTTPS connection and requests `/revision/chapter2.html`.
 6. Web server sends the requested web page/resource.
 
 #### Exam-style answer
@@ -987,7 +987,7 @@ DNS translates a human-readable domain name into an IP address.
 | Bus | central cable/backbone; collisions; cheap; cable failure affects network |
 | Star | central switch; all devices connected directly; easy fault isolation |
 | Mesh | multiple paths; robust; expensive/complex |
-| Switch | stores MAC addresses; forwards packets to intended recipient |
+| Switch | learns MAC-to-port mappings and uses the destination MAC address to forward frames |
 | Router | connects networks; uses IP address; forwards packets; default gateway |
 | Modem | converts digital to analogue / analogue to digital |
 | Dedicated line | direct/private connection; faster transmission |
@@ -996,8 +996,8 @@ DNS translates a human-readable domain name into an IP address.
 | Compression | reduce file size; less bandwidth; less buffering |
 | IPv4 | 32 bits; four 8-bit groups; full stops |
 | IPv6 | 128 bits; eight groups; hexadecimal; colons; `::` for zeros |
-| Public IP | accessible/visible on internet |
-| Private IP | only accessible within LAN; assigned by router |
+| Public IP | globally routable on the internet, subject to access controls |
+| Private IP | routed internally across permitted subnets, configured manually or via DHCP |
 | Dynamic IP | can change when reconnecting |
 | DNS | translates domain name to IP address |
 | URL | locates resource on WWW |
@@ -1011,11 +1011,11 @@ DNS translates a human-readable domain name into an IP address.
 | Saying WAN is always wireless | WAN can be wired/wireless | WAN covers large geographical area |
 | Saying LAN is always one room | too narrow | LAN covers small area such as building/site |
 | Drawing star topology as a chain | wrong topology | every device connects directly to central switch |
-| Saying switch sends data to all devices | confused with hub | switch forwards to intended recipient using MAC address |
+| Saying a switch always sends data to every port | confused with a hub | look up the destination MAC address and distinguish known from unknown destinations |
 | Saying router connects devices in same LAN | incomplete | router connects different networks / LAN to internet |
 | Saying modem “gives internet” only | too vague | converts digital/analogue signals for transmission |
 | Saying IPv6 is just “newer” | does not state an examinable difference | 128 bits, 8 groups, hex, colons |
-| Saying private IP is safer only | vague | private IP is only accessible within same LAN |
+| Saying a private IP guarantees security | ignores internal access | private addresses are not routed on the public internet, but internal traffic may still need filtering |
 | Saying DNS “stores websites” | wrong | DNS maps domain names to IP addresses |
 | Saying streaming downloads whole file first | wrong | data is played from a continuous stream/buffer |
 | Saying lossless is best for video calls | usually wrong | lossy reduces file size more and lowers bandwidth/buffering |
@@ -1054,7 +1054,7 @@ DNS translates a human-readable domain name into an IP address.
 
 ### Router has public IP address
 
-> The router needs a public IP address so that it can be identified and accessed by other devices on the internet. It allows packets from the internet to be routed to the correct network.
+> When a router uses a public IP address for NAT, replies from the internet are routed to that address. The router uses its translation table to forward them to the correct internal device.
 
 ### DNS used when entering a URL
 
@@ -1109,22 +1109,28 @@ R --> I[Internet]
 ## Targeted Syllabus Drill
 
 1. Compare client-server and peer-to-peer networks. Include the role of a client, server and peer, one benefit and one drawback of each model, and explain why a large network may be divided into subnetworks. **[10]**
-2. Describe bus, star, mesh and hybrid topologies. For a mesh, explain how packet routing and alternative routes provide resilience. **[8]**
+2. For bus, star, mesh and hybrid topologies, describe the layout and explain how data travels between two hosts. For the mesh, include what happens if a link fails. For the hybrid, use two switched stars joined by a backbone. **[8]**
 3. Distinguish public and private cloud storage, then give two benefits and two drawbacks of storing organisational data in the cloud. **[6]**
 4. Compare copper cable, fibre-optic cable, radio/Wi-Fi, microwave and satellite as transmission media. Give one relevant strength or limitation for each. **[5]**
 5. State the purpose of each LAN component: switch, server, network interface card, wireless network interface card, wireless access point, cables, bridge and repeater. **[8]**
 6. Explain how a modem, the PSTN, a dedicated line and a cellular network can support access to the internet. **[4]**
-7. For IP addressing, distinguish IPv4 from IPv6, explain the purposes of subnetting and associating an address with a device, compare public and private addresses in terms of internet visibility/security, and distinguish static from dynamic allocation. **[10]**
+7. For IP addressing, compare the lengths and written formats of IPv4 and IPv6 addresses, explain the purposes of subnetting and associating an address with a device, compare public and private addresses in terms of internet visibility/security, and distinguish static from dynamic allocation. **[10]**
+8. For `https://maps.example.org/routes/blue.html`, explain what the browser looks up using DNS, what it receives and how it locates the correct resource on the server. Assume an empty cache. **[3]**
 
 ### Targeted Syllabus Drill Answers
 
-1. A client requests a service/resource and a server provides/manages it centrally **[2]**. Central administration, security or backup is a benefit, while server cost/dependence or a bottleneck is a drawback **[2]**. In peer-to-peer networking, each peer can request and provide resources **[1]**. Low setup cost/direct sharing is a benefit, while inconsistent security, backup or availability is a drawback **[2]**. Subnetworks divide a larger network into manageable broadcast/address groups, reducing unnecessary traffic or separating departments/security zones **[2]**. One further developed comparison earns **[1]**. **[10]**
-2. A bus uses one shared backbone **[1]**; a star gives each node a separate link to a central device **[1]**; a mesh provides multiple interconnections/routes **[1]**; a hybrid combines two or more topology types **[1]**. A packet carries destination information **[1]**, an intermediate device selects a next hop/route **[1]**, and different packets or later transmissions may use different routes **[1]**. If one link fails, an alternative route can remain available **[1]**. **[8]**
+1. A client requests a service/resource and a server provides/manages it centrally **[2]**. Central administration, security or backup is a benefit, while server cost/dependence or a bottleneck is a drawback **[2]**. In peer-to-peer networking, each peer can request and provide resources **[1]**. Low setup cost/direct sharing is a benefit, while inconsistent security, backup or availability is a drawback **[2]**. Subnetworks divide a larger network into manageable broadcast/address groups, reducing unnecessary traffic or separating departments/security zones **[2]**. One developed comparison **[1]** could explain that one central backup schedule covers shared server files while each peer’s files may need separate arrangements. **[10]**
+2. Each layout earns one mark and the corresponding journey earns one more. **[8]**
+   - **Bus:** nodes share a backbone. All attached hosts receive the signal and the addressed host accepts the frame.
+   - **Star:** each node has its own link to the centre. A switch uses a learned destination MAC address to forward the frame to the receiving host's port.
+   - **Mesh:** interconnected nodes provide multiple routes. A router can select a different next hop towards the packet's destination when a link fails and an alternative route is available.
+   - **Hybrid:** two or more topology types are combined. Between these stars, data goes via the first switch, across the shared backbone and through the second switch to the destination.
 3. Public cloud infrastructure is shared between customers and operated by a provider, whereas a private cloud is dedicated to one organisation **[2]**. Benefits include access from different locations, scalable capacity, provider-managed maintenance or off-site resilience **[2]**. Drawbacks include dependence on connectivity/provider availability, recurring cost, migration/lock-in, or confidentiality/control concerns **[2]**. **[6]**
 4. Copper is inexpensive and simple but has lower bandwidth/more electromagnetic interference than fibre **[1]**. Fibre has high bandwidth, low attenuation and immunity to electromagnetic interference but can cost more to install/terminate **[1]**. Radio/Wi-Fi supports mobility without cabling but is affected by interference, range and interception **[1]**. Terrestrial microwave can provide a high-capacity point-to-point link but normally needs line of sight **[1]**. Satellite covers remote/wide areas but has high latency, weather effects or high cost **[1]**. **[5]**
 5. Switch: forwards frames to the appropriate LAN port **[1]**. Server: provides centrally managed services/resources to clients **[1]**. NIC: provides a device's wired network interface **[1]**. WNIC: provides its wireless network interface **[1]**. Wireless access point: connects wireless devices to the LAN **[1]**. Cables: carry signals between wired devices **[1]**. Bridge: connects/filters traffic between LAN segments **[1]**. Repeater: regenerates a weakened signal to extend distance **[1]**. **[8]**
 6. A modem converts between the signalling required by the access link and the computer/network's digital data **[1]**. The PSTN can carry an internet connection over the public telephone network **[1]**. A dedicated line provides an always-available link reserved for the customer **[1]**. A cellular network provides internet access using a mobile radio connection to a base station **[1]**. **[4]**
-7. IPv4 uses 32-bit addresses; IPv6 uses 128-bit addresses and supplies a much larger address space **[2]**. Subnetting divides an address/network into smaller logical networks for management, routing, traffic or security **[2]**. An IP address identifies/locates a network interface so packets can be delivered **[1]**. A public address is globally routable on the internet; a private address is used internally and is not directly routed across the public internet, reducing direct exposure but not replacing security controls **[3]**. A static address remains assigned unless changed; a dynamic address is allocated for a period, commonly by DHCP **[2]**. **[10]**
+7. IPv4 uses 32 bits, IPv6 uses 128 **[1]**. IPv4 normally uses dotted decimal and IPv6 uses colon-separated hexadecimal groups **[1]**. Subnetting divides an address/network into smaller logical networks for management, routing, traffic or security **[2]**. An IP address identifies/locates a network interface so packets can be delivered **[1]**. A public address is globally routable **[1]**. A private address can be routed between internal subnets but not across the public internet **[1]**. This reduces direct exposure but does not replace access controls **[1]**. A static address, such as a manually configured printer address, stays assigned until changed **[1]**. A dynamic address is leased for a period, commonly by DHCP, and may change **[1]**. **[10]**
+8. The browser queries DNS for the hostname `maps.example.org` **[1]**. It receives a matching IP address **[1]**, contacts that server over HTTPS and requests `/routes/blue.html` **[1]**. **[3]**
 
 ## Required Ideas and Exam Language
 
@@ -1148,7 +1154,7 @@ The worked calculations, process templates and scenario answers above model the 
 1. State one difference between a thin client and a thick client. [1]
 2. State one difference between client-server and peer-to-peer networking. [1]
 3. Distinguish a public cloud from a private cloud and state one drawback of cloud computing. [2]
-4. Explain how CSMA/CD responds when two Ethernet devices transmit at the same time. [2]
+4. Explain how CSMA/CD handles a collision on shared, half-duplex Ethernet. [2]
 5. State one difference between the internet and the World Wide Web. [1]
 6. State one difference between IPv4 and IPv6. [1]
 7. What does DNS do? [1]
@@ -1159,7 +1165,7 @@ The worked calculations, process templates and scenario answers above model the 
 1. A thin client depends mainly on server processing/storage; a thick client performs more processing and storage locally.
 2. Client-server uses dedicated central servers; in peer-to-peer, devices provide resources directly to one another without a dedicated central server.
 3. A public cloud is shared infrastructure supplied to customers, whereas a private cloud is dedicated to one organisation **[1]**; one drawback such as dependence on network/provider availability, ongoing fees, migration difficulty or reduced direct control **[1]**. **[2]**
-4. Each device listens before transmitting [1]; after detecting a collision, both stop, wait for a random back-off time and try again [1].
+4. Both stations detect the collision and stop sending the frame [1]. Each waits for a random back-off interval, then checks the medium and retries when idle [1].
 5. The internet is the global network infrastructure; the WWW is a collection of linked web resources accessed over it.
 6. IPv4 is 32 bits; IPv6 is 128 bits / IPv4 uses full stops; IPv6 uses colons.
 7. Translates domain names into IP addresses.
@@ -1176,7 +1182,7 @@ The worked calculations, process templates and scenario answers above model the 
 A delivery company has offices in three cities. Drivers use smartphones to connect to the company network while travelling.
 
 **(a)** State two ways a WAN is different from a LAN. [2]  
-**(b)** Explain how data is transmitted from a smartphone using the cell phone network. [3]
+**(b)** A driver's phone is uploading a delivery photo through cell A. As the van moves, the signal from tower A weakens and tower B can serve the phone. Explain how the network can keep the upload going, including the link from the phone and the route onward. [3]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -1188,43 +1194,26 @@ A delivery company has offices in three cities. Drivers use smartphones to conne
 + WAN may use external / non-company-owned transmission media; LAN usually uses dedicated / company-owned hardware or media.
 + WAN may connect several LANs.
 
-**(b)** Suggested allocation: up to 3 marks:
-
-+ Land/area is divided into cells.
-+ Each cell has a tower/base station/antenna.
-+ Smartphone communicates wirelessly with the tower.
-+ Low-power radio signals/frequencies are used.
-+ Tower receives/transmits data to wider network.
-+ Multiple devices can communicate with the tower.
+**(b)** The phone uses radio to send the photo data to tower A [1]. The network hands the connection over to tower B as coverage changes [1]. Tower B relays the remaining data via the mobile network to the company network [1].
 
 ---
 
 ### Question 2 — Star topology and switch [8]
 
-A school office has six computers, one server, two printers and one router for internet access. The network uses a star topology.
+A school office has six computers, one server, two network printers and one router for internet access. All ten devices are separate nodes on one wired star LAN.
 
 **(a)** Describe how the devices are connected in this topology. [3]  
-**(b)** Describe the role of the switch in this network. [3]  
+**(b)** A computer on port 2 sends a unicast frame to the printer on port 6. The switch has just restarted with an empty address table. The printer replies. Explain how the switch handles the first frame, the reply and a second frame from that computer to the printer. Assume all ports are in one LAN and forwarding. [3]
+
 **(c)** Give one drawback of using a star topology and explain why it is nevertheless suitable for this office. [2]
 
 <span id="question-2-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 2 Indicative Marking Points
 
-**(a)** Suggested allocation: up to 3 marks:
+**(a)** A switch is at the centre [1]. Each of the six computers has a separate link to the switch [1]. The server, both network printers and the router also have their own direct links to the switch [1]. Connecting a printer via a computer or the router via the server loses the last mark.
 
-+ Switch is central device.
-+ Each computer connects directly to the switch.
-+ Server/printers connect directly to switch or server/computer as appropriate.
-+ Router/modem connects to switch/server for internet access.
-
-**(b)** Suggested allocation: up to 3 marks:
-
-+ Stores MAC addresses of connected devices.
-+ Receives packets/frames from devices.
-+ Forwards packets directly to intended recipient.
-+ Provides central point of connection.
-+ Allows connected devices to communicate.
+**(b)** The printer's MAC address is unknown, so the switch floods the first frame to all other ports, including port 6 [1]. It learned the computer's source address on port 2 from that frame, so it sends the reply only to port 2 [1]. The reply's source address identifies port 6 as the printer's port, so only port 6 receives the second frame [1].
 
 **(c)** Suggested allocation: 1 mark for a drawback:
 
@@ -1235,13 +1224,15 @@ Suggested allocation: 1 mark for a contextual justification, such as a cable fai
 
 ---
 
-### Question 3 — IP addresses, DNS and URL [4]
+<span id="question-3-ip-addresses-dns-and-url-4" class="legacy-anchor" aria-hidden="true"></span>
+
+### Question 3 — IP addresses, DHCP and subnetting [4]
 
 **(a)** Complete the following statements. [3]
 
-IPv4 is made of four groups separated by __________.  
-IPv6 is made of eight groups of __________ numbers.  
-DHCP can associate a __________ IP address with a device when it joins a network.
++ In the usual decimal notation, the four parts of an IPv4 address are separated by __________.
++ In full, uncompressed notation, an IPv6 address has eight groups of __________ digits.
++ DHCP can lease a __________ IP address from a pool. This address may change when the device reconnects.
 
 **(b)** Explain one purpose of subnetting. [1]
 
@@ -1252,7 +1243,7 @@ DHCP can associate a __________ IP address with a device when it joins a network
 **(a)** Suggested allocation: 1 mark each:
 
 + full stops
-+ hexadecimal
++ hexadecimal (also accept “four hexadecimal” for each full group)
 + dynamic
 
 **(b)** Subnetting divides a network into smaller subnetworks to reduce local traffic or allow security/access controls between subnets. [1]

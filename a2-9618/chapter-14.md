@@ -1,6 +1,6 @@
 # A2 9618 Chapter 14: Communication and Internet Technologies
 
-<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -24,7 +24,7 @@ Use this overview to trace the TCP/IP stack, compare switching, route packets an
 <span lang="zh-CN">发送时从应用层向下封装，接收时按相反顺序处理。</span>
 
 - The application layer provides network services to user applications.
-- The transport layer segments, sequences and reassembles end-to-end data.
+- At the transport layer, TCP segments, sequences and reassembles data.
 - The internet and link layers address, route, frame and transmit data across networks.
 
 **Exam cue:** Name the layer and describe the operation performed there.
@@ -167,12 +167,9 @@ Transport Layer <span lang="zh-CN">负责</span> source host <span lang="zh-CN">
 #### Exam-style phrasing
 + **end-to-end delivery**
 + **logical communication between applications running on different hosts**
-+ **breaks data into segments / packets**
-+ **adds sequence numbers**
-+ **reassembles segments at destination**
-+ **reliable, ordered delivery when TCP is used**
-+ **flow control**
-+ **retransmits lost packets**
++ **TCP divides the byte stream into segments and adds sequence numbers**
++ **TCP reconstructs the byte stream in order at the destination**
++ **TCP provides flow control and retransmits missing data**
 
 #### Strong answer
 > The Transport Layer delivers data between application processes on different hosts. For TCP communication, it segments and sequences data, reconstructs it at the destination and provides error recovery and flow control. These reliability features are not a claim that every transport protocol guarantees delivery.
@@ -298,7 +295,7 @@ IMAP is also for receiving email, but it keeps messages on the server and synchr
 Sources: [9618/32 · October/November 2025 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=8); [9618/32 · May/June 2024 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=4); [9618/33 · October/November 2025 · Q4](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_33.pdf#page=8); [9618/32 · October/November 2024 · Q5(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=7); [9618/31 · October/November 2023 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_31.pdf#page=3).
 
 #### Exam-style answer
-> BitTorrent shares a file across peers. A torrent descriptor supplies metadata; in the tracker-based model, peers contact a tracker to locate members of the swarm. Initially, at least one peer holds the entire file, divided into equal-sized pieces. A peer downloads pieces from other peers and can upload pieces already received; a peer sharing the complete file is a seed.
+> BitTorrent shares a file across peers. A torrent descriptor supplies metadata; in the tracker-based model, peers contact a tracker to locate members of the swarm. Initially, at least one peer holds the entire file, divided into equal-sized pieces except that the final piece may be shorter. A peer downloads pieces from other peers and can upload pieces already received; a peer sharing the complete file is a seed.
 
 #### Important ideas
 + users act as **peers**
@@ -347,7 +344,7 @@ Sources: [9618/32 · October/November 2025 · Q4(a)](https://pastpapers.papacamb
 | Benefit | Exam-style phrasing |
 | --- | --- |
 | stable communication | suitable for long continuous transmission |
-| high / steady rate | whole bandwidth is available |
+| predictable capacity | the reserved bandwidth is available to the circuit |
 | ordered delivery | data follows same path and arrives in order |
 | little/no packet management | no need to reorder packets |
 | real-time suitability | good for voice / video where continuous stream matters |
@@ -364,7 +361,7 @@ Sources: [9618/32 · May/June 2025 · Q4](https://pastpapers.papacambridge.com/d
 | Drawback | Exam-style phrasing |
 | --- | --- |
 | setup delay | dedicated connection must be established before transmission starts |
-| inefficient bandwidth | bandwidth cannot be shared while the circuit is reserved |
+| inefficient bandwidth | other users cannot use the capacity reserved for this circuit |
 | not flexible | no alternative route if a line fails |
 | resource waste | circuit remains reserved even when little/no data is being sent |
 | difficult to scale | many dedicated circuits are costly / hard to manage |
@@ -390,12 +387,12 @@ Sources: [9618/31 · May/June 2023 · Q5(a), 5(b)](https://pastpapers.papacambri
 ## Packet Switching
 ### What is packet switching?
 
-Sources: [9618/32 · May/June 2023 · Q7(a), 7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=7); [9618/32 · October/November 2025 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=10); [9618/32 · October/November 2024 · Q1(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=4); [9618/31 · May/June 2025 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=8); [9618/31 · October/November 2025 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_31.pdf#page=8).
+Sources: [9618/32 · May/June 2023 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=7); [9618/32 · May/June 2023 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=8); [9618/32 · October/November 2025 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=10); [9618/32 · October/November 2024 · Q1(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=4); [9618/31 · May/June 2025 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=8); [9618/31 · October/November 2025 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_31.pdf#page=8).
 
 Packet switching <span lang="zh-CN">是把</span> message <span lang="zh-CN">拆成很多</span> packets，<span lang="zh-CN">每个</span> packet <span lang="zh-CN">有</span> header。Packets <span lang="zh-CN">可以独立走不同路线</span>，<span lang="zh-CN">到达后再重新组合</span>。
 
 #### Exam-style answer
-> In packet switching, data are broken into packets. Each packet has a header containing information such as the sender and receiver IP addresses. Packets are sent independently and may take different routes. They are reassembled in the correct order at the destination, and missing or damaged packets can be resent.
+> In packet switching, data are broken into packets. Each packet has a header containing information such as the sender and receiver IP addresses. Packets are sent independently and may take different routes. For a TCP transfer, the receiver reconstructs the byte stream in order and the sender can retransmit missing data. UDP alone provides neither guarantee.
 
 ---
 
@@ -406,20 +403,21 @@ Sources: [9618/32 · May/June 2023 · Q7(b)](https://pastpapers.papacambridge.co
 ```mermaid
 flowchart TD
 A[Original message] --> B[Split into packets]
-B --> C[Add packet headers<br/>destination IP / sequence / error data]
+B --> C[Add headers including the destination IP address]
 C --> D[Packets sent independently]
 D --> E[Routers choose routes]
 E --> F[Packets may arrive out of order]
-F --> G[Destination reassembles packets]
-G --> H[Missing/damaged packets resent]
+F --> G[Transport protocol handles delivery]
+G --> H[TCP can recover missing data and deliver in order]
+G --> I[UDP alone does not order or retransmit data]
 ```
 
 #### Key packet header data
 | Header information | Why it matters |
 | --- | --- |
 | destination IP address | router knows where packet should go |
-| source IP address | response / resend request can be sent back |
-| sequence number | destination can reorder packets |
+| source IP address | identifies where to send a response |
+| TCP sequence number | receiver can place bytes in order |
 | error-checking data | damaged packets can be detected |
 | hop count / TTL | prevents packets circulating forever |
 
@@ -427,14 +425,14 @@ G --> H[Missing/damaged packets resent]
 
 ### Benefits of packet switching
 
-Sources: [9618/32 · May/June 2023 · Q7(a), 7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=7); [9618/32 · October/November 2025 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=9); [9618/32 · October/November 2024 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=4); [9618/31 · October/November 2025 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_31.pdf#page=8).
+Sources: [9618/32 · May/June 2023 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=7); [9618/32 · May/June 2023 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=8); [9618/32 · October/November 2025 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=9); [9618/32 · October/November 2024 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=4); [9618/31 · October/November 2025 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_31.pdf#page=8).
 
 | Benefit | Exam-style phrasing |
 | --- | --- |
 | efficient bandwidth use | bandwidth can be shared between transmissions |
 | flexible routing | packets can take different routes |
 | fault tolerance | if a route fails, packets can be rerouted |
-| resending possible | missing/damaged packets can be resent |
+| recovery with TCP | the sender can retransmit data that was lost or discarded after a failed check |
 | suitable for internet data | good for emails, files, web pages, messages |
 
 #### Strong answer
@@ -449,13 +447,13 @@ Sources: [9618/32 · October/November 2024 · Q1(b)](https://pastpapers.papacamb
 | Drawback | Exam-style phrasing |
 | --- | --- |
 | variable delay | packets may take different routes and arrive at different times |
-| reassembly needed | packets can arrive out of order and must be reconstructed |
+| ordering overhead | a service that needs ordered data may have to buffer out-of-order arrivals |
 | overhead | each packet needs a header |
 | congestion possible | packets may be delayed or lost in busy networks |
 | less predictable for real-time | delay/jitter can affect live audio/video |
 
 #### Strong answer
-> A drawback is that packets may arrive out of order or be delayed, so they must be reassembled at the destination. Packet headers also add extra overhead.
+> Out-of-order arrivals can delay delivery to an application. For example, TCP buffers later bytes while waiting for a gap to be filled. Packet headers also add extra overhead.
 
 ---
 
@@ -498,21 +496,21 @@ Better:
 
 ## Circuit Switching vs Packet Switching
 
-Sources: [9618/32 · October/November 2025 · Q4(a), 4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=9); [9618/32 · October/November 2024 · Q1(a), 1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=4); [9618/32 · May/June 2023 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=8); [9618/31 · October/November 2024 · Q3(a), 3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=5); [9618/32 · May/June 2025 · Q4](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=6).
+Sources: [9618/32 · October/November 2025 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=9); [9618/32 · October/November 2025 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=10); [9618/32 · October/November 2024 · Q1(a), 1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=4); [9618/32 · May/June 2023 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=8); [9618/31 · October/November 2024 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=5); [9618/31 · October/November 2024 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=6); [9618/32 · May/June 2025 · Q4](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=6).
 
 | Feature | Circuit switching | Packet switching |
 | --- | --- | --- |
 | Path | dedicated path established first | no dedicated path needed |
 | Data format | message usually remains as a stream | data split into packets |
 | Route | all data follows same route | packets may take different routes |
-| Bandwidth | whole bandwidth reserved | bandwidth shared |
+| Bandwidth | capacity reserved for the circuit | bandwidth shared |
 | Order | data arrives in same order | packets may arrive out of order |
-| Fault tolerance | failure may break connection | packets may be rerouted / resent |
+| Fault tolerance | failure may break connection | later packets may take another available route |
 | Setup time | setup needed before transmission | no dedicated setup path required |
 | Best for | continuous real-time communication | internet data, file transfer, email, web traffic |
 
 ### 4-mark compare answer
-> Circuit switching establishes a dedicated path before data transfer begins, whereas packet switching does not require a dedicated path. In circuit switching, all data follows the same route, but in packet switching, packets may take different routes. Circuit switching reserves the whole bandwidth, whereas packet switching shares bandwidth. Packet switching may require packets to be reassembled at the destination.
+> Circuit switching establishes a dedicated path before data transfer begins, whereas packet switching does not require a dedicated path. In circuit switching, all data follows the same route, but in packet switching, packets may take different routes. Circuit switching reserves bandwidth for the selected channel, whereas packet switching shares bandwidth. Packet switching may require packets to be reassembled at the destination.
 
 ---
 
@@ -541,11 +539,9 @@ Sources: [9618/32 · October/November 2025 · Q4(a), 4(b)](https://pastpapers.pa
 ### Transport Layer
 + **end-to-end delivery**
 + **logical communication between applications**
-+ **breaks data into segments**
-+ **sequence numbers**
-+ **reassembles data at destination**
-+ **error-free delivery**
-+ **retransmits lost packets**
++ **TCP segments and sequence numbers**
++ **TCP reconstructs the byte stream in order**
++ **TCP retransmits missing data**
 
 ### Packet Switching
 + **data broken into packets**
@@ -553,17 +549,17 @@ Sources: [9618/32 · October/November 2025 · Q4(a), 4(b)](https://pastpapers.pa
 + **source and destination IP address**
 + **sent independently**
 + **different routes**
-+ **optimum path**
++ **next hop selected using a routing table**
 + **arrive out of order**
-+ **reassembled at destination**
-+ **missing / damaged packets resent**
++ **TCP can restore byte order and retransmit missing data**
++ **UDP alone does not provide these guarantees**
 
 ### Circuit Switching
 + **dedicated path / channel**
 + **established before transmission**
 + **same path for whole communication**
-+ **whole bandwidth available**
-+ **bandwidth cannot be shared**
++ **allocated bandwidth available**
++ **reserved capacity unavailable to others, even when idle**
 + **setup delay**
 + **no alternative route if failure occurs**
 
@@ -584,10 +580,10 @@ Sources: [9618/32 · October/November 2025 · Q4(a), 4(b)](https://pastpapers.pa
 | TCP/IP layers | wrong order | Application → Transport → Internet → Link |
 | Layer interaction | “all layers communicate together” | “each layer accepts input from adjacent higher/lower layer” |
 | Application Layer | “the layer with apps” | “provides services/protocols used by applications to exchange data” |
-| Transport Layer | “moves data” | “provides end-to-end delivery, breaks data into segments, sequences and reassembles” |
+| Transport Layer | “moves data” | “provides end-to-end delivery. TCP segments, sequences and reassembles data” |
 | SMTP/POP3/IMAP | mixing send/receive | SMTP sends; POP3/IMAP receive; IMAP synchronises across devices |
 | BitTorrent | “downloads files” | “peer-to-peer file sharing; users share directly” |
-| Packet switching | “data goes different ways” | “message split into packets with headers; packets sent independently and reassembled” |
+| Packet switching | “data goes different ways” | “each packet has a header and is routed independently” |
 | Circuit switching | “uses one route” | “dedicated path established before transmission and used for whole communication” |
 | Router | “connects internet” | “reads destination IP and forwards packet using routing table” |
 | Benefits | generic “faster” | state exact reason: shared bandwidth / rerouting / steady rate / ordered delivery |
@@ -598,9 +594,9 @@ Sources: [9618/32 · October/November 2025 · Q4(a), 4(b)](https://pastpapers.pa
 | Scenario | Best answer direction |
 | --- | --- |
 | A company wants stable long continuous voice communication | circuit switching; dedicated path; steady rate; same route |
-| A website sends pages over the internet | packet switching; data split into packets; routed independently; reassembled |
-| A route between two networks fails | packet switching better; packets can be rerouted / resent |
-| Live call needs predictable delay | circuit switching may be suitable; whole bandwidth and same route |
+| A website sends pages over the internet | packet switching; packets routed independently; a reliable transport can restore the byte stream |
+| A route between two networks fails | routers can forward later packets along an available alternative route. TCP can retransmit missing data |
+| Live call needs predictable delay | circuit switching may be suitable; reserved capacity and same route |
 | Many users share network bandwidth | packet switching; bandwidth can be shared efficiently |
 | Email client sends email | SMTP |
 | Email client receives and downloads email | POP3 |
@@ -614,14 +610,14 @@ Sources: [9618/32 · October/November 2025 · Q4(a), 4(b)](https://pastpapers.pa
 
 ## Protocol Selection Drill
 
-For each situation, name the most suitable protocol from HTTP, FTP, SMTP, POP3, IMAP and BitTorrent, and explain its role. Use each once. **[12]**
+For each situation, name the most suitable protocol and explain its role. Choose from IMAP, BitTorrent, FTP, SMTP, HTTP and POP3. **[12]**
 
-1. A browser requests a web page from a web server.
-2. A user transfers files between a client and a remote file server.
-3. An outgoing mail server passes a message towards its recipient's mail server.
-4. A client downloads messages for local storage; synchronising server folders is not required.
-5. A user needs consistent server folders and read/unread states on a phone and laptop.
-6. Peers exchange pieces of a large shared file, with clients also uploading pieces they hold.
+1. An outgoing mail server passes a message towards its recipient's mail server.
+2. A user needs consistent server folders and read/unread states on a phone and laptop.
+3. A client downloads messages for local storage; synchronising server folders is not required.
+4. A browser requests a web page from a web server.
+5. Peers exchange pieces of a large shared file, with clients also uploading pieces they hold.
+6. A user transfers files between a client and a remote file server.
 
 **Total: 12 marks**
 
@@ -629,12 +625,12 @@ For each situation, name the most suitable protocol from HTTP, FTP, SMTP, POP3, 
 
 Suggested allocation: one mark for each protocol and one for its linked role.
 
-1. HTTP: client requests and server responses transfer web resources; HTTPS adds TLS protection.
-2. FTP: a client sends/retrieves files using a file-transfer service.
-3. SMTP: sends/relays outgoing email between mail systems.
-4. POP3: downloads mailbox messages to a client; server copies may be retained or removed according to settings.
-5. IMAP: manages messages/folders on the server and synchronises their state across clients.
-6. BitTorrent: peers download and upload file pieces within a swarm, distributing transfer load.
+1. SMTP: sends/relays outgoing email between mail systems.
+2. IMAP: manages messages/folders on the server and synchronises their state across clients.
+3. POP3: downloads mailbox messages to a client; server copies may be retained or removed according to settings.
+4. HTTP: client requests and server responses transfer web resources; HTTPS adds TLS protection.
+5. BitTorrent: peers download and upload file pieces within a swarm, distributing transfer load.
+6. FTP: a client sends/retrieves files using a file-transfer service.
 
 ## TCP/IP Message Transfer Drill
 
@@ -645,7 +641,7 @@ A browser sends an HTTP request to a server on another network. Trace the reques
 - Sender application layer: HTTP creates the request and passes application data down. **[1]**
 - Sender transport layer: TCP divides data into segments and adds port/control information for end-to-end delivery. **[1]**
 - Sender internet layer: IP adds logical source/destination addresses and selects delivery between networks. **[1]**
-- Sender link layer: the segment/datagram is placed in a frame for transfer over the current local link. **[1]**
+- Sender link layer: the IP datagram carrying the TCP segment is placed in a frame for the current link. **[1]**
 - Receiver link layer: receives the frame, checks/removes link information and passes the contained data up. **[1]**
 - Receiver internet layer: checks the destination IP information and passes the payload to the required transport protocol. **[1]**
 - Receiver transport layer: TCP checks, orders and reassembles segments and uses the port to select the application. **[1]**
@@ -682,9 +678,9 @@ The worked calculations, process templates and scenario answers above model the 
 2. Application, Transport, Internet, Link. Suggested allocation: [1] for two/three in correct relative order, [2] for all four.
 3. SMTP sends email messages / transfers email to or between mail servers. [1]  
 4. POP3 downloads/receives email; IMAP allows email to be accessed/synchronised across devices without removing it from server. [1]  
-5. Breaks data into segments / adds sequence numbers / provides end-to-end delivery / reassembles data / retransmits lost packets. [1]  
-6. Data is split into packets [1], packets are sent independently and reassembled at destination [1].  
-7. Dedicated path must be set up first / bandwidth cannot be shared / no alternative route if line fails / inefficient use of resources. [1]  
+5. Provides end-to-end delivery between processes. Accept one TCP function, such as using sequence numbers to restore byte order or retransmitting missing data. [1]
+6. Data is split into packets [1]. Packets are routed independently and may take different routes to the destination [1].
+7. Dedicated path must be set up first / other users cannot use the reserved capacity / no alternative route if line fails / inefficient use of resources. [1]
 8. Reads destination IP address and forwards packet using routing table / chooses next hop. [1]
 
 ---
@@ -693,18 +689,26 @@ The worked calculations, process templates and scenario answers above model the 
 
 **Total: 20 marks**
 ### Question 1: TCP/IP stack and protocols [7]
-(a) Explain why protocols are essential for communication between computers. [2]  
-(b) State the four layers of the TCP/IP stack in correct order from top to bottom. [2]  
-(c) Describe the purpose of the Transport Layer. [2]  
-(d) Name the protocol used to send email. [1]
+A student uses a laptop to submit a report by email over Wi-Fi. The mail server runs a different operating system and also hosts a website. Assume the mail connection uses TCP.
+
+(a) Explain why the laptop and server can exchange the report despite their different operating systems. [2]
+
+(b) A technician replaces Wi-Fi with a wired Ethernet connection. Identify which layer must now build a different frame and explain why the mail application can keep using its existing protocol. [2]
+
+(c) Explain how the server directs incoming TCP data to the correct service and restores byte order if two segments arrive in reverse order. [2]
+
+(d) The student later wants the same read status and folder changes on a phone. Name the mail retrieval protocol to use. [1]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 1 Indicative Marking Points
-(a) Protocols establish a standard set of rules [1] so devices on different platforms / from different manufacturers can communicate successfully [1].  
-(b) Application → Transport → Internet → Link. [2] Suggested allocation: [1] for two or three layers in correct order.
-(c) Provides end-to-end delivery / logical communication between hosts [1]; breaks data into segments / adds sequence numbers / reassembles data / retransmits lost packets [1].  
-(d) SMTP. [1]
+(a) The software on both devices follows common rules for message formats and exchanges [1]. Each can therefore interpret the other device's requests and responses independently of its operating system [1].
+
+(b) The link layer constructs the Ethernet frame [1]. The application still uses the same lower-layer services because the framing details are handled below it [1].
+
+(c) The destination port identifies the service [1]. TCP uses sequence numbers to place the bytes in the correct order before delivery [1].
+
+(d) IMAP [1].
 
 ---
 
@@ -718,22 +722,26 @@ A student sends a large file across the internet.
 <span id="question-2-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 2 Indicative Marking Points
-(a) File/data is split into packets [1]. Each packet has a header containing information such as source/destination IP address or sequence number [1]. Packets are sent independently and may take different routes [1]. Packets are reassembled in the correct order at the destination / missing or damaged packets are resent [1].  
-(b) Any two: bandwidth can be shared; packets can be rerouted if a link fails; efficient for high-volume internet data; missing/damaged packets can be resent. [2]  
+(a) File/data is split into packets [1]. Each packet has a header containing information such as source and destination IP addresses [1]. Packets are sent independently and may take different routes [1]. For a TCP transfer, missing data can be retransmitted and the byte stream reassembled in order [1].
+
+(b) Any two: bandwidth can be shared; packets can be rerouted if a link fails; efficient for high-volume internet data; with TCP, only the missing data need to be retransmitted. [2]
+
 (c) Packets may arrive out of order / variable delay / headers add overhead / packets may be lost or delayed. [1]
 
 ---
 
 ### Question 3: Circuit switching and routers [6]
 (a) Describe circuit switching. [3]  
-(b) Give one benefit and one drawback of circuit switching. [2]  
+(b) Give one benefit for a live audio stream and one drawback of circuit switching. [2]
+
 (c) Describe the function of a router in packet switching. [1]
 
 <span id="question-3-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 3 Indicative Marking Points
 (a) A dedicated path/channel is established before data transmission begins [1]. The same path is used for the whole communication [1]. The path is released when communication ends [1].  
-(b) Benefit: steady data rate / whole bandwidth available / data follows same path / suitable for continuous real-time communication. [1] Drawback: setup delay / bandwidth cannot be shared / inefficient if not fully used / no alternative route if line fails. [1]  
+(b) Reserved capacity allows a steady audio stream, or the fixed path keeps samples in order [1]. Give the effect on delivery to earn this mark. Repeating the path description from (a) alone is insufficient. A drawback is the setup delay, loss of the circuit if a link fails or the inability of others to use reserved capacity even when it is idle [1].
+
 (c) Router reads destination IP address and forwards packet to next hop / best available route using routing table. [1]
 
 ---

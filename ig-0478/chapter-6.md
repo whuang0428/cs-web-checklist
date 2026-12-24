@@ -83,7 +83,7 @@ Exam-style answer:
 
 ### 6.1.4 Advantages and Disadvantages of Automated Systems
 
-Sources: [0478/11 · May/June 2024 · Q8(d), Q8(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_11.pdf#page=9); [0478/12 · October/November 2023 · Q11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_12.pdf#page=9); [0478/13 · October/November 2024 · Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_13.pdf#page=7); [0478/13 · May/June 2025 · Q6(d), Q6(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_13.pdf#page=14); [0478/13 · May/June 2024 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=7).
+Sources: [0478/11 · May/June 2024 · Q8(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_11.pdf#page=9); [0478/11 · May/June 2024 · Q8(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_11.pdf#page=10); [0478/12 · October/November 2023 · Q11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_12.pdf#page=9); [0478/13 · October/November 2024 · Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_13.pdf#page=7); [0478/13 · May/June 2025 · Q6(d), Q6(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_13.pdf#page=14); [0478/13 · May/June 2024 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=7).
 
 #### General Advantages
 | Advantage | Exam-style explanation |
@@ -148,9 +148,8 @@ A robot should usually have several of these features:
 
 
 > **Important exam trap**
-A device can be “smart” but still **not** be a robot if it has no mechanical structure, no actuator and cannot move itself.
-Example: a smart speaker can use AI, but it is normally not a robot.
 >
+> A smart speaker can recognise speech and vibrate a cone to produce sound. That alone does not give it a mechanism for moving around or manipulating objects. A fixed factory arm can move its joints to position a tool.
 
 ---
 
@@ -232,9 +231,7 @@ Good answers:
 #### Q2. Explain why a smart speaker may not be a robot.
 Good answer:
 
-+ It does not have a **mechanical structure**.
-+ It does not have **actuators**.
-+ It cannot **move itself**.
++ A typical speaker responds to commands, but its output is sound. It has no powered arm, gripper or drive system for moving objects or changing its position.
 
 #### Q3. Explain one benefit of using robots in a factory.
 Good answer:
@@ -414,7 +411,7 @@ Use these points:
 
 ### 6.3.5 Expert System vs Machine Learning
 
-Sources: [0478/13 · October/November 2023 · Q10(a), Q10(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_13.pdf#page=8); [0478/12 · October/November 2025 · Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_12.pdf#page=12); [0478/12 · May/June 2024 · Q10(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_12.pdf#page=11); [0478/11 · October/November 2024 · Q9(a), Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_11.pdf#page=13).
+Sources: [0478/13 · October/November 2023 · Q10(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_13.pdf#page=8); [0478/13 · October/November 2023 · Q10(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_13.pdf#page=9); [0478/12 · October/November 2025 · Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_12.pdf#page=12); [0478/12 · May/June 2024 · Q10(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_12.pdf#page=11); [0478/11 · October/November 2024 · Q9(a), Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_11.pdf#page=13).
 
 | Feature | Expert system | Machine learning |
 | --- | --- | --- |
@@ -446,7 +443,7 @@ Describe how the sensor and microprocessor are used.
 
 Answer
 
- - A sensor collects environmental data. - The sensor sends the data to the microprocessor. - The microprocessor compares the data with the preset value of 40. - If the data is greater than 40, the microprocessor sends a signal to trigger the alert.
+A sensor measures the environmental value and sends it to the microprocessor [1]. The microprocessor compares the reading with 40 [1]. It triggers the alert only if the reading exceeds 40 [1].
 
 ---
 
@@ -455,7 +452,7 @@ Explain why a smart speaker is not normally considered a robot.
 
 Answer
 
- - It does not have a mechanical structure. - It does not have actuators. - It cannot move itself.
+The speaker can recognise a voice command and select a response [1]. The cone vibrates to produce sound, but that motion does not move the speaker around its surroundings [1]. The speaker has no controlled mechanism for manipulating external objects, so following a voice command alone does not make it a robot [1].
 
 ---
 
@@ -464,7 +461,7 @@ Describe how an expert system can help a doctor diagnose an illness.
 
 Answer
 
- - The doctor enters symptoms into the interface. - The inference engine decides which questions to ask based on previous answers. - The inference engine compares symptoms with facts in the knowledge base. - It applies rules from the rule base. - A diagnosis is output through the interface.
+The doctor enters symptoms through the interface [1]. The inference engine checks them against facts in the knowledge base [1] and applies rules from the rule base [1]. It reports a possible diagnosis to the doctor [1].
 
 ---
 
@@ -473,7 +470,7 @@ Explain how machine learning can improve the movement of a game enemy.
 
 Answer
 
- - It collects data about the player’s actions. - It analyses patterns in the player’s movements. - It predicts the player’s next movement. - It adapts its own movements to match the player. - It stores successful and unsuccessful moves.
+The game records where the player moves after each attack [1]. From past moves it learns a pattern and predicts a likely escape route [1]. The enemy moves to block that route [1].
 
 ---
 
@@ -482,7 +479,10 @@ Explain two benefits of using a robot for remote surgery.
 
 Answer
 
- - A specialist doctor does not need to travel, so surgery can happen sooner. - The robot can improve precision, so smaller incisions can be made. - Smaller incisions may reduce recovery time. - The doctor may not need to be near an infectious patient, so the surgery can be safer or more hygienic.
+Give a distinct benefit and a linked effect for each pair.
+
+- A specialist can operate without travelling [1], so a distant patient may receive treatment sooner [1].
+- The robot can scale down the surgeon's hand movements [1], allowing finer adjustments near delicate tissue [1].
 
 ---
 
@@ -554,12 +554,12 @@ Before the exam, students should be able to answer:
 ## Targeted Syllabus Drill
 
 1. Define robotics, then name the three syllabus characteristics of a robot. **[4]**
-2. Explain why a programmable factory arm with a mechanical frame, sensors and motors is a robot. **[3]**
+2. A factory arm sorts parcels by destination. Give three features that make it a robot and link each to the sorting task. **[3]**
 
 ### Targeted Syllabus Drill Answers
 
 1. Robotics is the branch of computer science concerned with the design, construction and operation of robots **[1]**; a robot has a mechanical structure/framework **[1]**, electrical components such as sensors, a processor and actuators **[1]**, and is programmable **[1]**. **[4]**
-2. It has a mechanical framework **[1]**, electrical sensing/processing/actuating components **[1]**, and programmable control **[1]**. **[3]**
+2. Its jointed frame supports a gripper that holds a parcel **[1]**. Electric motors turn the joints to reach the bins **[1]**. Its program can be changed to route a destination to a different bin **[1]**. Require each feature to be applied to sorting. **[3]**
 
 ---
 ## Required Ideas and Exam Language
@@ -579,16 +579,16 @@ The worked calculations, process templates and scenario answers above model the 
 
 **Total: 10 marks**
 
-1. State the three main stages of an automated control system. **[2]**
+1. State the three main stages of an automated control system in order. **[2]**
 2. Describe how an automated greenhouse responds when its temperature rises above a stored maximum. **[3]**
-3. Give two characteristics that distinguish a robot from a simple smart device. **[2]**
+3. A delivery robot has powered wheels and a gripper. A fixed doorbell sounds when its sensor detects a visitor. Compare the two devices in terms of movement and handling objects. **[2]**
 4. Describe how a medical expert system uses a knowledge base, rule base and inference engine. **[3]**
 
 ## Quick Check Answers
 
-1. Sensor/input, microprocessor/controller and actuator/output. Suggested allocation: any two correctly ordered stages. **[2]**
+1. Sensor (input) → microprocessor (processing) → actuator (output). Give one mark for naming at least two different stages and a second mark only for all three in the correct order. **[2]**
 2. A sensor measures temperature and sends the reading to the microprocessor **[1]**; the reading is compared with the stored maximum **[1]**; the processor signals an actuator such as a fan or vent to reduce the temperature **[1]**. **[3]**
-3. Any two: mechanical structure, electrical components, programmable control, movement or manipulation, sensing its environment. **[2]**
+3. The wheels let the robot travel while the doorbell stays in place **[1]**. The gripper lets the robot pick up a parcel while the doorbell can only sound an alert **[1]**. Each mark needs a difference between the two devices. Sensing or following instructions alone earns no credit. **[2]**
 4. The knowledge base stores facts **[1]**; the rule base stores conditional expert rules **[1]**; the inference engine matches the entered symptoms to facts/rules to produce questions and a possible diagnosis **[1]**. **[3]**
 
 ## 20-Mark Exam Practice
@@ -597,9 +597,9 @@ The worked calculations, process templates and scenario answers above model the 
 
 ### Question 1 — Automated Warehouse [6]
 
-A warehouse uses a light sensor and motorised lamps to maintain a minimum light level.
+A warehouse uses a light sensor, a microprocessor and dimmable lamps to maintain a minimum light level.
 
-(a) Describe the complete feedback process. **[4]**
+(a) The light level falls below the minimum. Describe how the system responds and uses feedback to check the effect of its action. **[4]**
 
 (b) Explain one benefit and one limitation of using this automated system rather than relying on a worker to control every lamp. **[2]**
 
@@ -623,7 +623,7 @@ A water company wants an artificial-intelligence system to predict pipe failures
 
 ### Question 1 Indicative Marking Points [6]
 
-**(a)** Any four: sensor repeatedly measures light level; analogue reading is converted to digital if required; data is sent to the microprocessor; reading is compared with the stored minimum; if below the minimum, a signal switches/brightens the lamps; new readings provide feedback and lamps are reduced/switched off when the target is reached. **[4]**
+**(a)** The sensor measures the light level and sends the reading to the microprocessor **[1]**. The microprocessor compares it with the stored minimum **[1]**. If the reading is too low, the microprocessor signals the lamps to brighten **[1]**. The sensor measures the light again and the microprocessor uses the new reading to decide whether to increase the brightness further **[1]**. **[4]**
 
 **(b)** One contextual benefit, such as consistent continuous control or reduced routine labour **[1]**; one contextual limitation, such as sensor failure, setup cost or the need for maintenance/manual override **[1]**. **[2]**
 

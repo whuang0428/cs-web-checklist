@@ -81,14 +81,14 @@ A type of integrated circuit on a single chip.
 
 ### 3.1.2 CPU Components｜CU, ALU, Registers and Buses
 
-Sources: [0478/12 · May/June 2025 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_12.pdf#page=11); [0478/13 · May/June 2024 · Q8(b)(i), Q8(b)(ii), Q8(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=10); [0478/11 · October/November 2024 · Q5(a), Q5(b), Q5(c), Q5(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_11.pdf#page=9); [0478/13 · May/June 2025 · Q3(a), Q3(b), Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_13.pdf#page=7); [0478/13 · May/June 2023 · Q2(c)(i), Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_13.pdf#page=4).
+Sources: [0478/12 · May/June 2025 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_12.pdf#page=11); [0478/13 · May/June 2024 · Q8(b)(i), Q8(b)(ii), Q8(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=10); [0478/11 · October/November 2024 · Q5(a), Q5(b), Q5(c), Q5(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_11.pdf#page=9); [0478/13 · May/June 2025 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_13.pdf#page=7); [0478/13 · May/June 2025 · Q3(b), Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_13.pdf#page=8); [0478/13 · May/June 2023 · Q2(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_13.pdf#page=4); [0478/13 · May/June 2023 · Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_13.pdf#page=5).
 
 #### CPU Units
 | Component | Full name | Exam function |
 | --- | --- | --- |
 | **CU** | Control Unit | sends control signals and manages the flow of data through the CPU |
 | **ALU** | Arithmetic and Logic Unit | performs arithmetic calculations and logic operations |
-| **Clock** | System clock | controls the timing / number of FDE cycles performed per second |
+| **Clock** | System clock | sends regular pulses to synchronise processor operations |
 
 
 #### CPU Registers
@@ -123,8 +123,9 @@ Sources: [0478/11 · May/June 2024 · Q5(d)](https://pastpapers.papacambridge.co
 ```mermaid
 flowchart TD
 A[PC stores address of next instruction] --> B[Address copied from PC to MAR]
-B --> C[Instruction fetched from RAM address in MAR]
-C --> D[Instruction copied to MDR]
+B --> C[Address bus carries MAR value to RAM]
+C --> R[Control bus carries read signal]
+R --> D[Data bus carries instruction from RAM to MDR]
 D --> E[Instruction copied from MDR to CIR]
 E --> F[PC is incremented]
 F --> G[CU decodes instruction in CIR]
@@ -137,8 +138,8 @@ J --> K[Result may be stored in ACC / memory]
 #### Fetch Stage
 1. The **PC** stores the address of the next instruction.
 2. The address is copied from **PC to MAR**.
-3. The instruction is fetched from **RAM** at the address stored in MAR.
-4. The instruction is copied into the **MDR**.
+3. The **address bus** carries the address in the MAR to RAM. The processor signals a read on the **control bus**.
+4. The **data bus** carries the instruction from RAM to the **MDR**.
 5. The instruction is copied from **MDR to CIR**.
 6. The **PC is incremented** to point to the next instruction.
 
@@ -192,13 +193,13 @@ ALU --> ACC2[ACC stores result]
 
 ### 3.1.5 Core, Cache and Clock｜CPU Performance
 
-Sources: [0478/11 · May/June 2025 · Q5(a), Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_11.pdf#page=9); [0478/12 · October/November 2025 · Q4(b), Q4(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_12.pdf#page=8); [0478/12 · February/March 2024 · Q2(b)(i), Q2(b)(ii), Q2(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_12.pdf#page=5); [0478/12 · February/March 2025 · Q3(c)(i), Q3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m25_ms_12.pdf#page=7); [0478/13 · May/June 2024 · Q8(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=10).
+Sources: [0478/11 · May/June 2025 · Q5(a), Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_11.pdf#page=9); [0478/12 · October/November 2025 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_12.pdf#page=8); [0478/12 · October/November 2025 · Q4(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_12.pdf#page=9); [0478/12 · February/March 2024 · Q2(b)(i), Q2(b)(ii), Q2(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_12.pdf#page=5); [0478/12 · February/March 2025 · Q3(c)(i), Q3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m25_ms_12.pdf#page=7); [0478/13 · May/June 2024 · Q8(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=10).
 
 | Factor | Definition | How it affects performance |
 | --- | --- | --- |
 | **Core** | independent processing unit in the CPU that can perform FDE cycle | more cores can process more instructions simultaneously |
 | **Cache** | very fast memory storing frequently used data/instructions | larger cache means more frequently used data can be accessed faster than RAM |
-| **Clock speed** | number of FDE cycles / clock pulses per second | higher clock speed means more instructions can be processed per second |
+| **Clock speed** | number of clock pulses per second | a higher rate may reduce execution time on the same processor |
 
 
 #### Core Exam Template
@@ -208,7 +209,7 @@ Sources: [0478/11 · May/June 2025 · Q5(a), Q5(c)](https://pastpapers.papacambr
 Use paired points:
 
 + Increase the **number of cores** → more instructions can be processed **simultaneously**.
-+ Increase the **clock speed** → more FDE cycles / instructions can be processed **per second**.
++ Increase the **clock speed** → more clock cycles per second. An instruction may take several cycles.
 + Increase the **cache size** → more frequently used data/instructions can be stored and accessed faster than RAM.
 
 > **Common trap**：<span lang="zh-CN">不要只写</span> “more cores = faster”。<span lang="zh-CN">必须补充</span> **more instructions can be processed simultaneously**。
@@ -304,13 +305,13 @@ Sources: [0478/12 · February/March 2022 · Q4(a)(i), Q4(a)(ii)](https://pastpap
 
 #### Touchscreen types
 
-Sources: [0478/12 · May/June 2015 · Q2(i), Q2(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s15_ms_12.pdf#page=3); [0478/12 · October/November 2022 · Q1(c)(i), Q1(c)(ii), Q1(c)(iii), Q1(c)(iv)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w22_ms_12.pdf#page=4).
+Sources: [0478/12 · May/June 2015 · Q2(i), Q2(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s15_ms_12.pdf#page=3); [0478/12 · October/November 2022 · Q1(c)(i), Q1(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w22_ms_12.pdf#page=4); [0478/12 · October/November 2022 · Q1(c)(iii), Q1(c)(iv)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w22_ms_12.pdf#page=5).
 
 
 | Type | How the touch is detected | Suitable feature / context |
 | --- | --- | --- |
 | **Resistive** | pressure brings conductive layers together; the change in current identifies the touch position | works with a finger, glove or stylus |
-| **Capacitive** | touching the screen changes its electrical current; the touch position is calculated | supports multi-touch; ordinary gloves may prevent input |
+| **Capacitive** | a conductive finger changes the capacitance at the touch position | supports multi-touch; ordinary gloves may prevent input |
 | **Infra-red** | sensors locate a break in the grid of infra-red beams across the screen | works with a finger, glove or stylus; dirt may obstruct beams |
 
 
@@ -330,7 +331,7 @@ A **sensor** is an input device that measures physical properties from the envir
 | **Infra-red** | infra-red radiation / interruption of an infra-red beam | security alarm, automatic door |
 | **Proximity** | presence / distance of a nearby object | parking sensor, welcome screen |
 | **Pressure** | pressure / force | weighing, mats in games, gas pressure |
-| **Moisture** | water level in soil | plant watering, greenhouse |
+| **Moisture** | water content of soil | plant watering, greenhouse |
 | **Humidity** | water vapour in air | greenhouse, factory air control |
 | **Gas** | specific gas level | pollution monitoring, greenhouse gas levels |
 | **pH** | acidity / alkalinity | soil acidity, chemical process |
@@ -377,7 +378,7 @@ Sources: [0478/12 · October/November 2023 · Q7(b)](https://pastpapers.papacamb
 
 ```mermaid
 flowchart TD
-A[Sensor takes reading] --> B[ADC converts analogue to digital]
+A[Sensor takes reading] --> B[Convert analogue input to digital if needed]
 B --> C[Microprocessor receives data]
 C --> D[Compares data with stored / preset value]
 D --> E{Data outside range?}
@@ -387,14 +388,15 @@ E -->|Yes - control| H[Send signal to actuator]
 H --> I[Actuator changes physical condition]
 I --> A
 F --> A
+G --> A
 ```
 
 #### Monitoring System Template
 Use this for **hospital patient**, **pollution**, **car engine**, **burglar alarm**.
 
 1. The sensor constantly measures the physical property.
-2. The sensor sends data to the microprocessor.
-3. Analogue data is converted to digital using an **ADC**.
+2. If the reading is analogue, an **ADC** converts it to digital.
+3. The microprocessor receives the digital reading.
 4. The microprocessor compares the data with a **stored / preset value**.
 5. If the value is outside the acceptable range, a warning / alarm / message is output.
 6. If the value is within range, the system continues monitoring.
@@ -404,8 +406,8 @@ Use this for **hospital patient**, **pollution**, **car engine**, **burglar alar
 Use this for **greenhouse**, **street light**, **air conditioning**, **water bowl**, **automatic door**.
 
 1. The sensor constantly measures the physical property.
-2. The sensor sends data to the microprocessor.
-3. Analogue data is converted to digital using an **ADC**.
+2. If the reading is analogue, an **ADC** converts it to digital.
+3. The microprocessor receives the digital reading.
 4. The microprocessor compares the data with a **stored / preset value**.
 5. If the value is outside the required range, the microprocessor sends a signal to an **actuator**.
 6. The actuator changes the physical condition, e.g. opens a window / turns on a motor / switches on a light.
@@ -415,7 +417,7 @@ Use this for **greenhouse**, **street light**, **air conditioning**, **water bow
 
 ### 3.2.5 Scenario Templates
 #### A. Proximity / Infra-red Sensor Welcome Screen
-+ A proximity / infra-red sensor detects a person near the screen.
++ An infra-red proximity sensor detects light reflected by a person near the screen.
 + The sensor continually sends data to the microprocessor.
 + The microprocessor uses the sensor data to calculate distance.
 + The microprocessor compares the data with the stored value, e.g. 1 metre.
@@ -439,9 +441,9 @@ Use this for **greenhouse**, **street light**, **air conditioning**, **water bow
 + The process repeats continuously.
 
 #### D. Animal Water Bowl / Tank Level Control
-+ A level / pressure / moisture sensor measures the water level.
-+ Sensor data is sent to the microprocessor.
-+ Data is converted to digital using an ADC.
++ A level sensor measures the height of the water. Alternatively, a pressure sensor at the bottom of an open tank can measure water pressure so the system can estimate the depth.
++ If the sensor output is analogue, an ADC converts it to digital.
++ The microprocessor receives the digital reading.
 + The microprocessor compares the data with the stored value.
 + If the value is below the stored value, a signal is sent to an actuator / valve to release water.
 + The bowl is filled for a set time or to a set level.
@@ -487,8 +489,8 @@ Sources: [0478/13 · October/November 2018 · Q1](https://pastpapers.papacambrid
 | --- | --- | --- |
 | **DLP projector** | reflects light using many microscopic mirrors to project an image | large bright presentation image |
 | **LCD projector** | passes light through liquid-crystal panels to project an image | classroom or meeting-room display |
-| **LCD screen** | displays images and text | monitor or portable display |
-| **LED screen** | displays images and text | visual display; follow the device specified in the question |
+| **LCD screen** | liquid crystals control how much light passes through each pixel | a monitor, which may use LEDs for its backlight |
+| **LED screen** | on a direct-view LED screen, the light-emitting diodes form the visible pixels | a large outdoor scoreboard |
 | **Speaker** | converts an electrical signal into sound waves | music, speech, alarms |
 | **3D printer** | produces a physical object by adding material layer by layer | prototype, model or customised component |
 
@@ -632,21 +634,20 @@ Sources: [0478/12 · February/March 2022 · Q4(c)](https://pastpapers.papacambri
 
 Sources: [0478/13 · May/June 2023 · Q10](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_13.pdf#page=10); [0478/13 · October/November 2025 · Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_13.pdf#page=6); [0478/11 · May/June 2025 · Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_11.pdf#page=11); [0478/11 · October/November 2024 · Q2(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_11.pdf#page=6); [0478/12 · May/June 2024 · Q9(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_12.pdf#page=10).
 
-Virtual memory is an area of **secondary storage** used as an extension of RAM when RAM is full.
+When RAM is full, the operating system can use space reserved on **secondary storage** to hold pages that are not currently needed in RAM. This use of virtual memory lets programs run even when their pages do not all fit in RAM at once.
 
 ```mermaid
 flowchart LR
-A[RAM becomes full] --> B[Secondary storage is partitioned]
-B --> C[Virtual memory is created]
-C --> D[Pages not currently needed are moved from RAM to virtual memory]
-D --> E[When needed again, pages are moved back to RAM]
+A[Reserve space on secondary storage] --> B[RAM becomes full]
+B --> C[Move inactive pages to the reserved space]
+C --> D[Bring pages back into RAM when needed]
 ```
 
 #### Core Exam Template
 > **Describe how virtual memory is created and used.**
 >
 
-+ The secondary storage device is partitioned to create virtual memory.
++ The operating system reserves space on secondary storage, for example in a file or a dedicated partition.
 + Virtual memory acts as an extension to RAM.
 + When RAM is full, pages of data not currently required are moved from RAM to virtual memory.
 + When the data is needed again, the pages are transferred back to RAM.
@@ -667,7 +668,7 @@ D --> E[When needed again, pages are moved back to RAM]
 
 Sources: [0478/12 · October/November 2024 · Q4(d)(i), Q4(d)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_12.pdf#page=6); [0478/13 · October/November 2023 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_13.pdf#page=6); [0478/12 · October/November 2025 · Q7(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_12.pdf#page=13); [0478/12 · May/June 2023 · Q4(b)(ii), Q4(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_12.pdf#page=6).
 
-Cloud storage is storage where data is stored on **remote servers** and accessed using a network, often the internet.
+Local storage holds files on a device's own drive or a directly attached drive. Cloud storage holds them on a provider's physical **remote servers**, accessed over a network, usually the internet.
 
 #### Benefits
 + Files can be accessed from any device with internet access.
@@ -733,6 +734,8 @@ Sources: [0478/13 · May/June 2023 · Q9(a), Q9(b)](https://pastpapers.papacambr
 
 An **IP address** identifies where a device is connected on a network / internet.
 
+An office laptop might use a **private** address such as `192.168.1.25` internally. Another office can reuse that address on its own network. A **public** address on the router's internet connection is globally routable. Public or private describes where the address can be routed. Static or dynamic describes whether its assignment can change.
+
 #### IPv4 vs IPv6
 | IPv4 | IPv6 |
 | --- | --- |
@@ -746,8 +749,8 @@ An **IP address** identifies where a device is connected on a network / internet
 | Static IP address | Dynamic IP address |
 | --- | --- |
 | does not change | can change each time device connects |
-| useful for servers | gives greater privacy |
-| assigned manually / by ISP | assigned automatically by DHCP |
+| useful for servers | useful for reusing addresses as devices join and leave |
+| set manually or reserved for a device | commonly leased from a DHCP pool |
 | consistent location | temporary address |
 
 
@@ -775,9 +778,9 @@ A **router** sends data packets between different networks and directs packets t
 #### Core Exam Sentences
 + A router connects a local network to another network / the internet.
 + A router sends data packets towards their destination.
-+ A router uses the IP address to decide where to send packets.
-+ A router can assign IP addresses to devices.
-+ A router can choose the most suitable route for a packet.
++ It checks the destination IP address against the destination networks in its routing table.
++ The matching route specifies an outgoing interface and, if needed, the next router (next hop). A default route can be used if no more specific route matches.
++ A home router may also provide a DHCP service to assign local IP addresses.
 
 ```mermaid
 flowchart LR
@@ -802,7 +805,7 @@ D --> E[Destination network]
 
 ### Template 2｜Explain how CPU performance can be improved
 + Increase the number of cores so more instructions can be processed simultaneously.
-+ Increase the clock speed so more FDE cycles can be performed per second.
++ Increase the clock speed so the same number of clock cycles takes less time.
 + Increase the cache size so more frequently used data/instructions can be accessed faster than RAM.
 
 ### Template 3｜Describe how sensors are used in a control system
@@ -814,7 +817,7 @@ D --> E[Destination network]
 + The process repeats continuously.
 
 ### Template 4｜Describe how virtual memory is used
-+ Secondary storage is partitioned to create virtual memory.
++ The operating system sets aside space on secondary storage for pages moved out of RAM.
 + Virtual memory acts as an extension to RAM.
 + When RAM is full, pages not currently needed are transferred from RAM to virtual memory.
 + When needed again, pages are transferred back to RAM.
@@ -869,24 +872,86 @@ D --> E[Destination network]
 1. State the role of the CPU and define a microprocessor. **[2]**
 2. Explain how a higher clock speed can improve CPU performance and state one reason why it does not guarantee that every program completes proportionally faster. **[2]**
 3. Define an instruction set and explain how the control unit uses it during decoding. **[2]**
-4. For each context, select a suitable output device and justify it: a cinema image for a large audience; a physical prototype from a digital model; opening a greenhouse vent automatically. **[6]**
-5. Name the data captured by an acoustic sensor, a pH sensor and an accelerometer, then select one suitable use for each. **[6]**
+4. Select a suitable output device for each task and explain how it works. A cinema needs a projector that uses microscopic mirrors. A designer needs a physical prototype from a digital model. A greenhouse controller must open a vent automatically. **[6]**
+5. A research team needs to measure how loud a pump is, check whether a water sample is acidic and detect sudden changes in the speed of a moving platform. Choose a sensor for each task and state what it measures. **[6]**
 6. Explain why RAM and ROM are primary storage and why a computer needs both. **[4]**
 7. Describe how an HDD, an optical disc and solid-state flash memory store or read data. **[6]**
 8. Explain the purpose and structure of a MAC address, including when it is assigned. **[3]**
 9. Explain the purpose of an IP address, distinguish static from dynamic allocation, and give one structural difference between IPv4 and IPv6. **[4]**
+10. In a simple CPU, `PC = 40` and `ACC = 7`. Location 40 contains `ADD 90`, which adds the value at address 90 to the accumulator. Location 90 contains `5`. Trace fetch, decode and execution, naming the registers, units and three buses used. Give the final PC and ACC. Each instruction occupies one location. **[8]**
+11. A museum needs to scan flat letters and capture the shape of sculptures for replica models. Select a type of scanner for each task and explain what it captures. **[4]**
+12. Select a sensor to decide when dry soil needs watering and another to detect a tank nearing overflow. State the quantity each measures. **[4]**
+13. A photographer saves one copy of a photograph locally and another in cloud storage. Distinguish where the copies are stored and how each is accessed. **[2]**
+14. A visitor centre needs nine input devices. Choose a suitable device for each task and explain what it captures or how it detects the input. For (g)–(i), specify the touchscreen technology. **[18]**
+    - (a) Read the parallel black bars and spaces on a souvenir label.
+    - (b) Decode a square pattern with three large corner markers on a visitor pass.
+    - (c) Take a colour photograph of a group outdoors.
+    - (d) Record a spoken commentary for playback.
+    - (e) Type an email address using physical keys.
+    - (f) Move a pointer by sliding a handheld device across a desk. It tracks the surface using light.
+    - (g) Register a signature when a plastic stylus presses on a flexible screen film.
+    - (h) Detect a two-finger zoom on a glass screen that relies on conductive fingertips.
+    - (i) Detect a finger just above a display using emitters and receivers in its frame.
+15. Choose a sensor for each monitoring task and state the physical quantity or change detected. **[18]**
+    - (a) Check how many litres of coolant pass a point each minute.
+    - (b) Warn when the carbon dioxide concentration in a room becomes too high.
+    - (c) Check how damp the air is inside a drying cabinet.
+    - (d) Count boxes that break a beam from an infra-red emitter.
+    - (e) Adjust a display as the room gets brighter or darker.
+    - (f) Detect a magnet on a rotating wheel each time it passes a fixed point.
+    - (g) Warn when a vehicle tyre is underinflated.
+    - (h) Stop a robot as it approaches an obstacle without touching it.
+    - (i) Check whether a vaccine refrigerator is within the range 2°C to 8°C.
+16. For each installation, choose the output device that meets the requirement and explain how it produces the output. **[12]**
+    - (a) A classroom needs a projector that uses panels rather than moving mirrors.
+    - (b) A photographer wants a few colour prints from a printer with liquid ink cartridges.
+    - (c) A school needs hundreds of worksheets from a printer with a toner cartridge.
+    - (d) A shop needs a flat monitor with a backlight behind the image-forming layer.
+    - (e) A stadium needs a scoreboard whose individual points of light form the image directly.
+    - (f) A station needs passengers to hear recorded announcements.
 
 ### Targeted Syllabus Drill Answers
 
 1. The CPU processes instructions and data so results can be produced **[1]**; a microprocessor is a CPU implemented on a single integrated-circuit chip **[1]**. **[2]**
-2. A higher clock speed allows more clock/FDE cycles per second **[1]**; performance also depends on factors such as the task, number of cores, cache, memory and architecture **[1]**. **[2]**
+2. At a higher clock speed the same number of clock cycles takes less time **[1]**; performance also depends on factors such as the task, number of cores, cache, memory and architecture **[1]**. **[2]**
 3. An instruction set is the list of machine-code commands the CPU can process **[1]**; the control unit matches/decodes the current instruction using that set **[1]**. **[2]**
-4. DLP or LCD projector because it projects a large image **[2]**; 3D printer because it builds the physical model layer by layer **[2]**; actuator because it converts the control signal into physical movement of the vent **[2]**. **[6]**
-5. Acoustic: sound level, for example monitoring noise **[2]**; pH: acidity/alkalinity, for example monitoring soil or water **[2]**; accelerometer: acceleration/orientation/change in motion, for example detecting device movement **[2]**. **[6]**
+4. A DLP projector directs light with microscopic mirrors. A 3D printer builds the model layer by layer. An actuator such as a motor converts the control signal into movement of the vent. Give one mark per device and one for each linked explanation. **[6]**
+5. An acoustic sensor measures sound level. A pH sensor measures acidity or alkalinity. An accelerometer measures acceleration. For each task, give one mark for the sensor and one for its measured quantity. **[6]**
 6. Both are directly accessed by the CPU **[1]**; RAM provides volatile working storage for current programs/data **[1]**; ROM provides non-volatile start-up instructions/firmware **[1]**; both working data and retained start-up instructions are required **[1]**. **[4]**
 7. HDD: magnetic fields on platter tracks/sectors, read/written by a head **[2]**; optical: laser distinguishes pits and lands **[2]**; flash: charge is stored using transistor cells with control/floating gates using NAND or NOR technology **[2]**. **[6]**
 8. A MAC address identifies the network interface **[1]**; it is assigned at manufacture and normally written in hexadecimal **[1]**; it contains a manufacturer code and serial/unique device code **[1]**. **[3]**
 9. An IP address identifies a network location and is used for routing **[1]**; static remains fixed while dynamic can change/is assigned automatically **[1]**; IPv4 is 32-bit/four denary groups whereas IPv6 is 128-bit/eight hexadecimal groups **[2]**. **[4]**
+10. The PC supplies `40` to the MAR **[1]**. The address bus carries 40 and the control bus carries a read signal **[1]**. The instruction travels back on the data bus to the MDR and on to the CIR **[1]**. The PC advances to `41` **[1]**. The CU decodes ADD and identifies the operand address 90 **[1]**. The MAR takes 90 and a second memory read returns 5 to the MDR **[1]**. The ALU adds 5 to the old ACC value 7 **[1]**. The ACC now holds `12` **[1]**. **[8]**
+11. A 2D scanner **[1]** captures the text and layout of each page as an image **[1]**. A 3D scanner **[1]** captures surface coordinates to reconstruct the sculpture's shape **[1]**. **[4]**
+12. A soil moisture sensor **[1]** measures water content in the soil **[1]**. A level sensor **[1]** measures the height of the water in the tank **[1]**. **[4]**
+13. The local copy is on the photographer's own drive and can be opened directly **[1]**. The cloud copy is on remote servers and is retrieved over a network **[1]**. **[2]**
+14. For each task, give one mark for the device or touchscreen type and one for the linked explanation. **[18]**
+    - (a) A barcode scanner decodes the bars and spaces to obtain the product code.
+    - (b) A QR code scanner decodes the two-dimensional pattern to read the pass data.
+    - (c) A digital camera captures the scene as an image made of pixels.
+    - (d) A microphone converts the sound waves of speech into an electrical signal.
+    - (e) A keyboard sends key codes as the address is typed.
+    - (f) An optical mouse uses changes in reflected light to track movement across the desk.
+    - (g) A resistive touchscreen uses pressure to make conducting layers meet at the touch position.
+    - (h) A capacitive touchscreen detects changes in capacitance at both finger positions.
+    - (i) An infra-red touchscreen locates the touch from the beams interrupted across the screen.
+15. For each task, give one mark for a suitable sensor and one for the matching measurement. Accept equivalent technologies with a valid explanation. **[18]**
+    - (a) Flow sensor — volume of coolant passing per unit time.
+    - (b) Gas sensor — concentration of carbon dioxide in the air.
+    - (c) Humidity sensor — water vapour in the air, for example relative humidity.
+    - (d) Infra-red sensor — interruption of the infra-red beam.
+    - (e) Light sensor — ambient light level.
+    - (f) Magnetic field sensor — change in field strength as the magnet passes.
+    - (g) Pressure sensor — air pressure inside the tyre.
+    - (h) Proximity sensor — presence or distance of a nearby object.
+    - (i) Temperature sensor — air temperature inside the refrigerator.
+16. Give one mark for each device and one for the linked explanation. **[12]**
+    - (a) An LCD projector passes light through liquid-crystal panels to project the image.
+    - (b) An inkjet printer sprays small droplets of ink onto the paper.
+    - (c) A laser printer forms an image on a drum, transfers toner to the paper and fuses it with heat.
+    - (d) An LCD screen uses liquid crystals to control how much light passes through each pixel.
+    - (e) A direct-view LED screen uses light-emitting diodes as the pixels of the scoreboard.
+    - (f) A speaker converts the electrical signal into sound waves.
 
 ---
 
@@ -938,17 +1003,11 @@ A CPU uses a Von Neumann architecture. Describe how the CPU fetches and decodes 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 1 Indicative Marking Points
-Any five from:
-
-+ PC stores the address of the next instruction.
-+ Address is copied from PC to MAR.
-+ Instruction is fetched from RAM address stored in MAR.
-+ Instruction is stored in MDR.
-+ Instruction is copied from MDR to CIR.
-+ PC is incremented.
-+ CU decodes the instruction in CIR.
-+ Instruction is decoded using an instruction set.
-+ Instruction is split into opcode and operand.
++ To **fetch** an instruction, the CPU copies its address from the PC to the MAR. `[1]`
++ The CPU reads the instruction at that address in RAM into the MDR. `[1]`
++ The instruction is copied from the MDR to the CIR. `[1]`
++ During the fetch, the PC advances to the address of the next instruction. `[1]`
++ To **decode** the instruction, the control unit interprets the opcode in the CIR to determine which operation to perform. `[1]`
 
 ---
 
@@ -958,49 +1017,39 @@ Explain how increasing the number of cores and increasing the cache size can imp
 <span id="question-2-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 2 Indicative Marking Points
-+ Increasing the number of cores can improve performance. `[1]`
-+ More instructions can be processed simultaneously. `[1]`
-+ Increasing cache size can improve performance. `[1]`
-+ More frequently used data/instructions can be stored and accessed faster than RAM. `[1]`
++ **More cores** can execute independent parts of a task at the same time `[1]`, so a task that can be split between cores may finish sooner `[1]`.
++ **A larger cache** can hold more frequently used data and instructions `[1]`, so the CPU may spend less time waiting for slower RAM accesses `[1]`.
 
 ---
 
 ### Question 3｜Control System `[4]`
-A greenhouse uses a temperature sensor and a microprocessor to keep the temperature between 20°C and 28°C. Describe how this system works.
+A greenhouse uses a temperature sensor and a microprocessor to maintain a temperature of 20°C to 28°C inclusive. Describe the feedback loop, including how the system responds above and below this range.
 
 <span id="question-3-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 3 Indicative Marking Points
-Any four from:
-
-+ Temperature sensor measures the temperature.
-+ Sensor data is sent to the microprocessor.
-+ Analogue data is converted to digital using ADC.
-+ Microprocessor compares the data with stored values / range 20–28.
-+ If temperature is above 28, signal sent to actuator to open window / turn cooling on / turn heater off.
-+ If temperature is below 20, signal sent to actuator to close window / turn heater on.
-+ If temperature is within range, no action is taken.
-+ The process repeats continuously.
++ After any necessary analogue-to-digital conversion, the microprocessor compares the sensor reading with the stored limits of 20°C and 28°C. `[1]`
++ Above 28°C, the microprocessor signals an actuator to cool the greenhouse, for example by opening a vent. `[1]`
++ Below 20°C, it signals an actuator to warm the greenhouse, for example by switching on a heater. `[1]`
++ The sensor takes new readings so the microprocessor can stop heating or cooling when the temperature returns to the target range. `[1]`
 
 ---
 
 ### Question 4｜Virtual Memory `[3]`
-Describe how virtual memory is created and used.
+Explain why virtual memory may be needed and describe how it is created and used.
 
 <span id="question-4-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 4 Indicative Marking Points
-Any three from:
-
-+ Secondary storage is partitioned to create virtual memory.
-+ Virtual memory acts as an extension to RAM.
-+ When RAM is full, pages not currently needed are transferred from RAM to virtual memory.
-+ When needed again, pages are transferred back to RAM.
++ The operating system reserves space on secondary storage, for example in a file or a dedicated partition. `[1]`
++ When the programs' pages cannot all fit in RAM, the operating system moves pages that are less in demand to that space to free RAM for current work. Give the need and the action for this mark. `[1]`
++ It transfers the pages back into RAM when they are needed again. `[1]`
 
 ---
 
 ### Question 5｜Network Hardware `[4]`
 (a) Describe two features of a MAC address. `[2]`
+
 (b) Explain how a router uses an IP address and a routing table to forward a packet. `[2]`
 
 <span id="question-5-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
@@ -1035,7 +1084,7 @@ PC → MAR → RAM → MDR → CIR → PC+1 → CU decodes → opcode/operand �
 
 ### CPU Performance
 + More cores → more instructions simultaneously.
-+ Higher clock speed → more FDE cycles per second.
++ Higher clock speed → more clock pulses per second.
 + Larger cache → more frequently used data accessed faster than RAM.
 
 ### Sensors

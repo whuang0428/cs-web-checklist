@@ -7,10 +7,11 @@
     .wire { fill: none; stroke: #183153; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
     .bubble { fill: #ffffff; stroke: #183153; stroke-width: 4; }
     .title { fill: #183153; font: 700 28px system-ui, sans-serif; }
-    .subtitle { fill: #425466; font: 18px system-ui, sans-serif; }
-    .label { fill: #183153; font: 700 24px system-ui, sans-serif; }
-    .gate-label { fill: #183153; font: 700 18px system-ui, sans-serif; }
-    .note { fill: #425466; font: 17px system-ui, sans-serif; }
+    .subtitle { fill: #425466; font: 22px system-ui, sans-serif; }
+    .label { fill: #183153; font: 700 28px system-ui, sans-serif; }
+    .gate-label { fill: #183153; font: 700 22px system-ui, sans-serif; }
+    .note { fill: #425466; font: 21px system-ui, sans-serif; }
+    .feedback { stroke: #00665e; }
   </style>
 
   <rect width="760" height="1080" fill="#ffffff"/>
@@ -18,29 +19,30 @@
   <rect class="panel" x="20" y="550" width="720" height="510" rx="18"/>
 
   <text class="title" x="50" y="65">SR latch using two NOR gates</text>
-  <text class="subtitle" x="50" y="95">The outputs are cross-coupled to retain one bit.</text>
+  <text class="subtitle" x="50" y="95">Dots join wires. The crossing in the middle has no junction.</text>
 
-  <text class="label" x="58" y="160">R</text>
-  <line class="wire" x1="92" y1="153" x2="245" y2="153"/>
-  <path class="gate" d="M245 120 Q278 175 245 230 Q330 230 390 175 Q330 120 245 120 Z"/>
-  <circle class="bubble" cx="402" cy="175" r="12"/>
-  <line class="wire" x1="414" y1="175" x2="540" y2="175"/>
-  <text class="gate-label" x="292" y="183">NOR</text>
-  <text class="label" x="500" y="160">Q</text>
+  <text class="label" x="58" y="155">R</text>
+  <path class="wire" d="M92 145 H285"/>
+  <path class="gate" d="M270 115 Q310 175 270 235 Q360 235 424 175 Q360 115 270 115 Z"/>
+  <circle class="bubble" cx="436" cy="175" r="12"/>
+  <path class="wire" d="M448 175 H630"/>
+  <text class="gate-label" x="312" y="183">NOR</text>
+  <text class="label" x="648" y="185">Q</text>
 
-  <text class="label" x="58" y="370">S</text>
-  <line class="wire" x1="92" y1="363" x2="245" y2="363"/>
-  <path class="gate" d="M245 330 Q278 385 245 440 Q330 440 390 385 Q330 330 245 330 Z"/>
-  <circle class="bubble" cx="402" cy="385" r="12"/>
-  <line class="wire" x1="414" y1="385" x2="540" y2="385"/>
-  <text class="gate-label" x="292" y="393">NOR</text>
-  <text class="label" x="488" y="420">Q'</text>
+  <text class="label" x="58" y="425">S</text>
+  <path class="wire" d="M92 415 H285"/>
+  <path class="gate" d="M270 325 Q310 385 270 445 Q360 445 424 385 Q360 325 270 325 Z"/>
+  <circle class="bubble" cx="436" cy="385" r="12"/>
+  <path class="wire" d="M448 385 H630"/>
+  <text class="gate-label" x="312" y="393">NOR</text>
+  <text class="label" x="648" y="395">Q'</text>
 
-  <path class="wire" d="M470 175 H550 V415 H245 V405"/>
-  <path class="wire" d="M470 385 H530 V270 H220 V195 H245"/>
-  <circle cx="470" cy="175" r="5" fill="#183153"/>
-  <circle cx="470" cy="385" r="5" fill="#183153"/>
-  <text class="note" x="52" y="485">R=0, S=0: the feedback keeps the previous value of Q.</text>
+  <path class="wire feedback" d="M490 175 V245 L175 315 V355 H285"/>
+  <path fill="none" stroke="#f7f9fc" stroke-width="14" d="M490 315 L175 245"/>
+  <path class="wire" d="M490 385 V315 L175 245 V205 H285"/>
+  <circle cx="490" cy="175" r="6" fill="#183153"/>
+  <circle cx="490" cy="385" r="6" fill="#183153"/>
+  <text class="note" x="52" y="488">When R and S are both 0, feedback keeps the stored bit.</text>
 
   <g transform="translate(-550 530)">
   <text class="title" x="650" y="65">JK flip-flop block symbol</text>
@@ -48,7 +50,7 @@
 
   <rect class="block" x="805" y="135" width="250" height="300" rx="8"/>
   <text class="title" x="904" y="185">JK</text>
-  <text class="note" x="865" y="215">edge-triggered</text>
+  <text class="note" x="930" y="215" text-anchor="middle">edge-triggered</text>
 
   <text class="label" x="675" y="200">J</text>
   <line class="wire" x1="710" y1="192" x2="805" y2="192"/>
@@ -64,7 +66,7 @@
   <line class="wire" x1="1055" y1="374" x2="1130" y2="374"/>
   <text class="label" x="1080" y="410">Q'</text>
 
-  <text class="note" x="690" y="472">J=K=0 hold · J=1,K=0 set · J=0,K=1 reset</text>
-  <text class="note" x="795" y="500">J=K=1 toggle</text>
+  <text class="note" x="930" y="472" text-anchor="middle">J=K=0 hold · J=1,K=0 set · J=0,K=1 reset</text>
+  <text class="note" x="930" y="503" text-anchor="middle">J=K=1 toggle</text>
   </g>
 </svg>

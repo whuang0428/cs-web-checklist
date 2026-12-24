@@ -1,6 +1,6 @@
 # A2 9618 Chapter 13: Data Representation
 
-<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -90,16 +90,16 @@ Sources: [9618/31 · May/June 2024 · Q3(a)](https://pastpapers.papacambridge.co
 
 | Type | Meaning | Examples |
 | --- | --- | --- |
-| Non-composite data type | Defined without referencing another data type / contains one data type | enumerated, pointer |
-| Composite data type | Refers to other data types in its definition / contains multiple elements | record, set, class/object |
+| Non-composite data type | Holds one value, such as one address or one enumerated option | enumerated, pointer |
+| Composite data type | Groups component values under one identifier | record, set, class/object |
 
 #### Exam-style wording
-> A non-composite data type can be defined without referencing another data type. A composite data type is a collection of data that may contain multiple elements of the same or different data types, grouped under one identifier.
+> A non-composite value is a single item. A pointer stores one address even though its declaration names the type it points to. A composite data type is a collection of data that may contain multiple elements of the same or different data types, grouped under one identifier.
 
 #### Common mistake
 | Mistake | Correction |
 | --- | --- |
-| saying composite means “harder data type” | composite means it is made from / refers to other type(s) |
+| saying composite means “harder data type” | a composite type groups components, which may all have the same type |
 | saying non-composite cannot be user-defined | enumerated and pointer can be user-defined non-composite types |
 | saying a record is non-composite | record is composite because it contains fields |
 
@@ -172,7 +172,7 @@ DECLARE CurrentName : TNamePointer
 
 ### Record type
 
-Sources: [9618/41 · October/November 2023 · Q2(c)(i), 2(c)(ii), 2(c)(iii), 2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_41.pdf#page=16); [9618/42 · May/June 2025 · Q2(a), 2(b)(i), 2(b)(ii), 2(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=19); [9618/41 · October/November 2025 · Q3(a), 3(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=26); [9618/32 · October/November 2024 · Q3(a), 3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=5); [9618/42 · October/November 2024 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=18).
+Sources: [9618/41 · October/November 2023 · Q2(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_41.pdf#page=16); [9618/41 · October/November 2023 · Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_41.pdf#page=17); [9618/41 · October/November 2023 · Q2(c)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_41.pdf#page=18); [9618/41 · October/November 2023 · Q2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_41.pdf#page=21); [9618/42 · May/June 2025 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=19); [9618/42 · May/June 2025 · Q2(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=21); [9618/42 · May/June 2025 · Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=22); [9618/42 · May/June 2025 · Q2(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=28); [9618/41 · October/November 2025 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=26); [9618/41 · October/November 2025 · Q3(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=31); [9618/32 · October/November 2024 · Q3(a), 3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=5); [9618/42 · October/November 2024 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=18); [9618/42 · October/November 2024 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=19).
 
 #### Definition
 > A record is a user-defined composite data type that contains a fixed number of fields, where the fields may be of different data types.
@@ -232,7 +232,7 @@ Flight1.Airline ← "Cambridge Airways"
 
 ### Set type
 
-Sources: [9618/31 · October/November 2024 · Q6(a), 6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=7); [9618/32 · May/June 2024 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=5).
+Sources: [9618/31 · October/November 2024 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=7); [9618/31 · October/November 2024 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=8); [9618/32 · May/June 2024 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=5).
 
 #### Definition
 > A set is a user-defined composite data type that contains an unordered collection of distinct elements. Set theory operations such as union and intersection can be applied. All elements are of the same data type.
@@ -268,7 +268,7 @@ DEFINE Operators ('+', '–', '*', '/', '^') : SymbolSet
 
 ### Class and object types
 
-Sources: [9618/42 · May/June 2025 · Q3(a)(i), 3(b)(i), 3(b)(ii), 3(c)(i), 3(c)(ii), 3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=33); [9618/41 · October/November 2024 · Q2(a)(i), 2(a)(ii), 2(b)(i), 2(c)(i), 2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=12); [9618/41 · May/June 2023 · Q2(a)(i), 2(a)(ii), 2(a)(iii), 2(b)(i), 2(b)(ii), 2(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_41.pdf#page=12); [9618/41 · October/November 2025 · Q2(a)(i), 2(a)(ii), 2(b), 2(c)(i), 2(c)(ii), 2(c)(iii), 2(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=15); [9618/43 · October/November 2025 · Q1(a)(i), 1(a)(ii), 1(a)(iii), 1(b)(i), 1(b)(ii), 1(b)(iii), 1(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=7); [9618/32 · October/November 2024 · Q10(a), 10(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=11).
+Sources: [9618/42 · May/June 2025 · Q3(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=33); [9618/42 · May/June 2025 · Q3(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=37); [9618/42 · May/June 2025 · Q3(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=39); [9618/42 · May/June 2025 · Q3(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=40); [9618/42 · May/June 2025 · Q3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=42); [9618/42 · May/June 2025 · Q3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=43); [9618/41 · October/November 2024 · Q2(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=12); [9618/41 · October/November 2024 · Q2(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=13); [9618/41 · October/November 2024 · Q2(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=14); [9618/41 · October/November 2024 · Q2(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=15); [9618/41 · October/November 2024 · Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=17); [9618/41 · May/June 2023 · Q2(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_41.pdf#page=12); [9618/41 · May/June 2023 · Q2(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_41.pdf#page=14); [9618/41 · May/June 2023 · Q2(a)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_41.pdf#page=16); [9618/41 · May/June 2023 · Q2(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_41.pdf#page=18); [9618/41 · May/June 2023 · Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_41.pdf#page=20); [9618/41 · May/June 2023 · Q2(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_41.pdf#page=24); [9618/41 · October/November 2025 · Q2(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=15); [9618/41 · October/November 2025 · Q2(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=16); [9618/41 · October/November 2025 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=17); [9618/41 · October/November 2025 · Q2(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=18); [9618/41 · October/November 2025 · Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=20); [9618/41 · October/November 2025 · Q2(c)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=21); [9618/41 · October/November 2025 · Q2(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=22); [9618/43 · October/November 2025 · Q1(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=7); [9618/43 · October/November 2025 · Q1(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=8); [9618/43 · October/November 2025 · Q1(a)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=9); [9618/43 · October/November 2025 · Q1(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=10); [9618/43 · October/November 2025 · Q1(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=11); [9618/43 · October/November 2025 · Q1(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=12); [9618/43 · October/November 2025 · Q1(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=15); [9618/32 · October/November 2024 · Q10(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=11); [9618/32 · October/November 2024 · Q10(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=12).
 
 A class defines the properties and methods shared by its objects. Each object is one instance of the class and stores its own property values.
 
@@ -305,7 +305,7 @@ OUTPUT CurrentReading.GetValue()
 
 ### File organisation overview
 
-Sources: [9618/32 · May/June 2024 · Q7(a), 7(b)(i), 7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=8); [9618/31 · May/June 2024 · Q4(a), 4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=7); [9618/31 · October/November 2023 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_31.pdf#page=4); [9618/32 · May/June 2023 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=4); [9618/32 · October/November 2024 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=5).
+Sources: [9618/32 · May/June 2024 · Q7(a), 7(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=8); [9618/32 · May/June 2024 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=9); [9618/31 · May/June 2024 · Q4(a), 4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=7); [9618/31 · October/November 2023 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_31.pdf#page=4); [9618/32 · May/June 2023 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=4); [9618/32 · October/November 2024 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=5).
 
 | File organisation | How records are stored | Common access method | Good for |
 | --- | --- | --- | --- |
@@ -381,22 +381,31 @@ Sources: [9618/31 · May/June 2024 · Q4(a), 4(b)](https://pastpapers.papacambri
 > Sequential access searches records one after another from the physical start of the file until the record is found or the end of file is reached.
 
 #### Pseudocode idea
+
+Each line of `Customer.txt` contains an integer ID, a comma and a name, for example `12,Patel`. The search key `SearchID` is an integer. For this example, `FirstField(Line : STRING) RETURNS STRING` returns the text before the first comma and `STRING_TO_INTEGER(Text : STRING) RETURNS INTEGER` converts a valid decimal string.
+
 ```text
-OPENFILE "Customer.dat" FOR READ
-WHILE NOT EOF("Customer.dat") AND Found = FALSE
-    READFILE "Customer.dat", CurrentRecord
-    IF CurrentRecord.ID = SearchID THEN
+DECLARE Line : STRING
+DECLARE CurrentID : INTEGER
+DECLARE Found : BOOLEAN
+Found ← FALSE
+OPENFILE "Customer.txt" FOR READ
+WHILE NOT EOF("Customer.txt") AND Found = FALSE
+    READFILE "Customer.txt", Line
+    CurrentID ← STRING_TO_INTEGER(FirstField(Line))
+    IF CurrentID = SearchID THEN
         Found ← TRUE
     ENDIF
 ENDWHILE
-CLOSEFILE "Customer.dat"
+CLOSEFILE "Customer.txt"
+OUTPUT Found
 ```
 
 ---
 
 ### Direct access
 
-Sources: [9618/32 · May/June 2024 · Q7(a), 7(b)(i), 7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=8); [9618/33 · May/June 2025 · Q11](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=14); [9618/31 · May/June 2025 · Q12](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=15); [9618/32 · May/June 2025 · Q13](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=12); [9618/32 · May/June 2023 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=7). The question distinguishes indexed sequential access from random-file hashing.
+Sources: [9618/32 · May/June 2024 · Q7(a), 7(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=8); [9618/32 · May/June 2024 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=9); [9618/33 · May/June 2025 · Q11](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=14); [9618/31 · May/June 2025 · Q12](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=15); [9618/32 · May/June 2025 · Q13](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=12); [9618/32 · May/June 2023 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=7). The question distinguishes indexed sequential access from random-file hashing.
 
 **Distinguish the organisation:** in indexed sequential access, search the key index for the record address. In random access, calculate an address from the key and follow the collision-resolution rule if that location holds another record. Do not describe every direct-access file as an unindexed sequential scan.
 
@@ -415,10 +424,12 @@ GETRECORD "AccountRecords.dat", Customer
 
 ### Hashing algorithm
 
-Sources: [9618/41 · October/November 2025 · Q3(c), 3(d), 3(f)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=28); [9618/32 · May/June 2024 · Q7(a), 7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=8); [9618/42 · May/June 2025 · Q2(c), 2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=24); [9618/31 · October/November 2024 · Q5(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=7); [9618/31 · May/June 2023 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=4).
+Sources: [9618/41 · October/November 2025 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=28); [9618/41 · October/November 2025 · Q3(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=29); [9618/41 · October/November 2025 · Q3(f)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=33); [9618/32 · May/June 2024 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=8); [9618/32 · May/June 2024 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=9); [9618/42 · May/June 2025 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=24); [9618/42 · May/June 2025 · Q2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=25); [9618/31 · October/November 2024 · Q5(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=7); [9618/31 · May/June 2023 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=4).
 
 #### Definition
-> A hashing algorithm takes a record key as input and calculates the storage location / address for that record in the file.
+> A hashing algorithm maps a record key to an initial slot in a random file or a separate index. Compare keys and resolve any collisions before using the slot.
+
+**Hash index for a sequential file:** keep fixed-length records in key order. In a separate table, hash each key and store its `(key, record number)` pair. For a lookup, probe the table until the key matches and use the stored record number to read the file directly. If an insertion moves records, update their index entries or rebuild the index. The hash slot and file record number can differ.
 
 #### Example
 ```text
@@ -436,7 +447,7 @@ Location ← AccountNumber MOD 1000
 
 ### Collision and collision resolution
 
-Sources: [9618/32 · October/November 2023 · Q3(a), 3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_32.pdf#page=3); [9618/31 · May/June 2023 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=4); [9618/41 · October/November 2025 · Q3(d), 3(f)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=29); [9618/42 · May/June 2025 · Q2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=25); [9618/32 · May/June 2024 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=9). Storage seeks a free slot; retrieval seeks the matching key. These are different stopping conditions.
+Sources: [9618/32 · October/November 2023 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_32.pdf#page=3); [9618/32 · October/November 2023 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_32.pdf#page=4); [9618/31 · May/June 2023 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=4); [9618/41 · October/November 2025 · Q3(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=29); [9618/41 · October/November 2025 · Q3(f)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=33); [9618/42 · May/June 2025 · Q2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=25); [9618/32 · May/June 2024 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=9). Storage seeks a free slot; retrieval seeks the matching key. These are different stopping conditions.
 
 #### Definition
 > A collision occurs when two different record keys are processed by the hashing algorithm and produce the same hash value / storage location.
@@ -461,7 +472,7 @@ Sources: [9618/32 · October/November 2023 · Q3(a), 3(b)](https://pastpapers.pa
 
 ### Format of floating-point representation
 
-Sources: [9618/32 · May/June 2025 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=4); [9618/32 · October/November 2024 · Q4(a), 4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=6); [9618/31 · May/June 2024 · Q1(a), 1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=4); [9618/32 · October/November 2025 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=7); [9618/31 · October/November 2024 · Q1(a), 1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=4).
+Sources: [9618/32 · May/June 2025 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=4); [9618/32 · May/June 2025 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=5); [9618/32 · October/November 2024 · Q4(a), 4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=6); [9618/31 · May/June 2024 · Q1(a), 1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=4); [9618/32 · October/November 2025 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=7); [9618/31 · October/November 2024 · Q1(a), 1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=4).
 
 A binary floating-point number is stored using:
 
@@ -486,10 +497,10 @@ Example mantissa:
 
 ### Normalisation
 
-Sources: [9618/33 · May/June 2025 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=7); [9618/31 · October/November 2025 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_31.pdf#page=6); [9618/31 · May/June 2025 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=7); [9618/31 · May/June 2023 · Q1(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=3); [9618/32 · October/November 2024 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=6); [9618/31 · October/November 2021 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w21_ms_31.pdf#page=3). Recent questions apply normalisation; the older question supplies the maximum-precision explanation.
+Sources: [9618/33 · May/June 2025 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=7); [9618/31 · October/November 2025 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_31.pdf#page=6); [9618/31 · October/November 2025 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_31.pdf#page=7); [9618/31 · May/June 2025 · Q2(a), 2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=7); [9618/31 · May/June 2023 · Q1(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=3); [9618/32 · October/November 2024 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=6); [9618/31 · October/November 2021 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w21_ms_31.pdf#page=3). Recent questions apply normalisation; the older question supplies the maximum-precision explanation.
 
 #### Rule
-A normalised mantissa uses the available bits efficiently.
+For non-zero numbers a normalised mantissa uses the available bits efficiently. A zero mantissa has no leading change of bit, so zero cannot be normalised. Use all zeros for both fields here unless the question specifies another convention.
 
 | Number type | Normalised mantissa starts with |
 | --- | --- |
@@ -502,7 +513,7 @@ A normalised mantissa uses the available bits efficiently.
 #### Key exam terms
 + **maximum precision**
 + **full use of mantissa bits**
-+ **two most significant bits are different**
++ **two most significant mantissa bits differ for a normalised non-zero value**
 + positive starts **01**
 + negative starts **10**
 
@@ -596,6 +607,8 @@ Sources: [9618/32 · May/June 2025 · Q2(b)](https://pastpapers.papacambridge.co
 3. Convert the mantissa value to denary.  
 4. If mantissa starts with 1, treat it as negative two's complement.
 
+With an 8-bit mantissa and 4-bit exponent, `10100000 1110` means −0.75 × 2⁻² = −0.1875. A negative exponent moves the point left. Extend the sign bit on the left when needed. A zero mantissa gives zero for every exponent and cannot be normalised by shifting.
+
 #### Example: 12-bit mantissa, 4-bit exponent
 
 ```text
@@ -633,9 +646,9 @@ Sources: [9618/32 · May/June 2024 · Q1(a)](https://pastpapers.papacambridge.co
 
 | Concept | Meaning | Exam phrase |
 | --- | --- | --- |
-| Precision | Accuracy / detail of the stored number | more mantissa bits gives greater precision |
+| Precision | Level of detail the format can represent | more mantissa bits give finer spacing at a fixed exponent |
 | Range | Size of numbers that can be represented | more exponent bits gives greater range |
-| Rounding error | Binary representation is an approximation | fixed bits means value may be rounded/truncated |
+| Rounding error | Difference between the exact value and its stored approximation | a value between two representable numbers must be rounded or truncated |
 | Overflow | Number too large to be represented | exponent / storage range not enough |
 | Underflow | Number too close to zero to be represented | very small value cannot be stored |
 
@@ -722,14 +735,14 @@ A set has no order and contains no duplicate elements. Union includes elements i
 1. Define an enumerated type for states `Waiting`, `Running` and `Complete`; declare a variable and assign `Running` to it. **[2]**
 2. Define a pointer to `REAL`, declare `Price` and two pointers to it, initialise `Price` to 8.5, and use the second pointer to increase the referenced value by 1.5. State the final value read through each pointer. **[6]**
 3. Define an integer set type and sets `A={2,4,6}` and `B={4,7}`. Give `A ∪ B`, `A ∩ B`, `A − B`, and the truth value of `7 ∈ A`. **[5]**
-4. Select file organisation for (a) appending events in arrival order, (b) processing all customer records in customer-ID order, and (c) locating one fixed-size record directly from a key. Explain the order/access distinction between the first two choices. **[4]**
+4. Select file organisation for (a) appending events in arrival order, (b) processing all customer records in customer-ID order, and (c) locating one fixed-size record directly from a key. For (b) and (c), choose sequential or direct access and justify each choice. **[4]**
 
 **Total: 17 marks**
 
 ### Type Operations and File Selection Drill Answers
 
 1. `TYPE JobState = (Waiting, Running, Complete)` **[1]**; `DECLARE State : JobState` and `State <- Running` **[1]**.
-2. A suitable solution is below. Pointer type **[1]**; variable/pointer declarations **[1]**; initial value and correct address assignment **[1]**; pointer copy **[1]**; update through dereference **[1]**; both final dereferences equal 10.0 **[1]**.
+2. A suitable solution is below. Define the pointer type **[1]** and declare the variable and both pointers **[1]**. Initialise `Price` and point `First` at it **[1]**. Point `Second` at the same variable, using either `Second <- First` or `Second <- ^Price` **[1]**. Increase the value through `Second^` **[1]**. Both final dereferences give 10.0 **[1]**.
 
 ```text
 TYPE TRealPointer = ^REAL
@@ -743,56 +756,94 @@ OUTPUT First^, Second^
 ```
 
 3. `TYPE IntSet = SET OF INTEGER`, `DEFINE A (2, 4, 6) : IntSet`, `DEFINE B (4, 7) : IntSet` **[1]**. Union `{2,4,6,7}` **[1]**; intersection `{4}` **[1]**; difference `{2,6}` **[1]**; membership is FALSE **[1]**. Set display order is irrelevant; the union contains 4 only once.
-4. (a) Serial **[1]**; (b) sequential **[1]**; (c) random, with a key-to-location calculation and a collision policy where hashing is used **[1]**. Serial stores arrival order whereas sequential stores key order; both can be read from the start in sequence **[1]**.
+4. (a) Serial **[1]**; (b) sequential **[1]**; (c) random, with a key-to-location calculation and a collision policy where hashing is used **[1]**. Read the whole customer file sequentially to follow key order. Use direct access to jump to a single target record. Both access choices with reasons **[1]**.
 
 ## Ordered File Processing Drill
 
 `Keys.txt` contains unique integer keys, one per line, in ascending order. `NewKey` is an integer that is not already present. The input may be empty.
 
+For this drill, use the supplied functions `STRING_TO_INTEGER(Text : STRING) RETURNS INTEGER` and `INTEGER_TO_STRING(Value : INTEGER) RETURNS STRING` to convert between decimal text and integers.
+
 1. Write pseudocode to create `UpdatedKeys.txt`, inserting `NewKey` while preserving ascending order. Process the input sequentially; do not load all keys into an array. Close both files. **[6]**
 2. A random file has slots 0–9. Its hash is `Key MOD 10`; collisions use linear probing with wrap-around. Starting empty, trace writes of keys 18, 28 and 38, then a read of key 38. Give the stored slots and the complete read probe sequence. **[4]**
+3. A sequential file contains fixed-length records with keys 18 and 38 in that order. Insert key 28 in key order. Rebuild a separate, empty hash index in file order using the rule in part 2. Show each slot used and its `(key, record number)` pair, numbering records from zero. Trace a lookup of 38 to the record in the file. **[2]**
 
-**Total: 10 marks**
+**Total: 12 marks**
 
 ### Ordered File Processing Drill Answers
 
-1. Opens both files in appropriate modes **[1]**; initialises insertion flag and reads to EOF **[1]**; writes new key before the first greater key **[1]**; copies every original key once **[1]**; handles insertion at the end or into an empty file **[1]**; closes both files **[1]**.
+1. Opens both files in appropriate modes **[1]**. Reads each line as a string to EOF and converts the key to an integer for comparison **[1]**. Writes the new key as text once before the first greater key **[1]**. Copies each original line once **[1]**. Writes the new key as text at the end if still needed, including for empty input **[1]**. Closes both files **[1]**.
 
 ```text
 DECLARE Key : INTEGER
+DECLARE Line, NewLine : STRING
 DECLARE Inserted : BOOLEAN
 Inserted <- FALSE
+NewLine <- INTEGER_TO_STRING(NewKey)
 OPENFILE "Keys.txt" FOR READ
 OPENFILE "UpdatedKeys.txt" FOR WRITE
 WHILE NOT EOF("Keys.txt")
-    READFILE "Keys.txt", Key
+    READFILE "Keys.txt", Line
+    Key <- STRING_TO_INTEGER(Line)
     IF Inserted = FALSE AND NewKey < Key THEN
-        WRITEFILE "UpdatedKeys.txt", NewKey
+        WRITEFILE "UpdatedKeys.txt", NewLine
         Inserted <- TRUE
     ENDIF
-    WRITEFILE "UpdatedKeys.txt", Key
+    WRITEFILE "UpdatedKeys.txt", Line
 ENDWHILE
 IF Inserted = FALSE THEN
-    WRITEFILE "UpdatedKeys.txt", NewKey
+    WRITEFILE "UpdatedKeys.txt", NewLine
 ENDIF
 CLOSEFILE "Keys.txt"
 CLOSEFILE "UpdatedKeys.txt"
 ```
 
-Test empty input; insertion before, between and after existing keys. For input `12, 31, 47` and new key 25, output is `12, 25, 31, 47`. Writing a new file avoids overwriting unread source data.
+If the two input lines contain `2` and `10`, inserting `7` produces three lines in the order `2, 7, 10`. Comparing the strings `"7"` and `"10"` would put the new key last. Also test empty input and insertion before the first or after the last key. Writing a new file avoids overwriting unread source data.
 
 2. 18 → slot 8 **[1]**; 28 → slot 9 **[1]**; 38 → slot 0 **[1]**. Reading 38 probes 8, 9, 0 and compares the stored key at each slot **[1]**. A read must use the same hash and probe rule as a write. An unsuccessful search stops at an unused slot or after ten probes; deletions would require a marker that preserves probe chains.
 
+3. Slot 8 stores `(18, 0)`, slot 9 stores `(28, 1)` and slot 0 stores `(38, 2)` **[1]**. Compare the keys at slots 8, 9 and 0, then read file record 2 **[1]**. The old record number 1 now points to key 28.
+
 ## Class Object and Hashing Methods Drill
 
-1. Define a class `Reading` with private properties `SensorID : STRING` and `Value : REAL`, a constructor, a function returning `Value`, and a procedure changing `Value`. Declare and create one object. **[8]**
+1. Write a class `Stock` with two private integer properties for the available and reserved unit counts. Its constructor takes a non-negative initial quantity, all available. A public procedure `Reserve` must move a positive number of available units to reserved stock only if enough are available. A public function `Available` returns the remaining count. Create an object with 12 units, request 5 and then 8, and output the final available count. **[8]**
 2. For key `123456` and 100 file slots, calculate the address using (a) remainder hashing with `Key MOD 100`, and (b) folding into two-digit groups followed by `MOD 100`. Explain one rule that both reading and writing must follow. **[4]**
 
 **Total: 12 marks**
 
 ### Class Object and Hashing Methods Drill Answers
 
-1. `CLASS Reading` and both private typed properties **[2]**; `PUBLIC PROCEDURE NEW` assigns both supplied values **[2]**; public getter returns `Value` **[1]**; public setter assigns `Value` **[1]**; typed declaration and `NEW Reading(...)` object creation **[2]**. The class pattern above is one complete solution. **[8]**
+1. Class with both private integer properties **[1]**. Constructor initialises both counts **[1]**. Public procedure checks positivity and availability, including exact equality **[1]**, decreases available units **[1]** and increases reserved units by the same amount, leaving both unchanged on rejection **[1]**. Function returns the available count **[1]**. Declare and construct the object **[1]**, then make both calls and output 7 **[1]**. **[8]**
+
+   ```text
+   CLASS Stock
+       PRIVATE Units : INTEGER
+       PRIVATE Held : INTEGER
+
+       PUBLIC PROCEDURE NEW(Initial : INTEGER)
+           Units <- Initial
+           Held <- 0
+       ENDPROCEDURE
+
+       PUBLIC PROCEDURE Reserve(Quantity : INTEGER)
+           IF Quantity > 0 AND Quantity <= Units THEN
+               Units <- Units - Quantity
+               Held <- Held + Quantity
+           ENDIF
+       ENDPROCEDURE
+
+       PUBLIC FUNCTION Available() RETURNS INTEGER
+           RETURN Units
+       ENDFUNCTION
+   ENDCLASS
+
+   DECLARE Batch : Stock
+   Batch <- NEW Stock(12)
+   Batch.Reserve(5)
+   Batch.Reserve(8)
+   OUTPUT Batch.Available()
+   ```
+
 2. Remainder hashing gives `123456 MOD 100 = 56` **[1]**. Folding gives `(12 + 34 + 56) MOD 100 = 102 MOD 100 = 2` **[2]**. A read must use the same hashing algorithm and collision-resolution rule as the corresponding write **[1]**. **[4]**
 
 ## Required Ideas and Exam Language
@@ -846,7 +897,7 @@ ENDTYPE
 > In a serial file, records are stored in chronological order, so every record may need to be checked. In a sequential file, records are stored in order of a key field, so the key can be compared and the search can stop when the current key exceeds the target key.
 
 ### Explain hashing
-> A hashing algorithm takes a record key and calculates a hash value that gives the storage location of the record. It is used to provide direct access to records in a random or sequential file.
+> Hash the key to find the initial slot. Resolve collisions and check the stored key. The matching slot holds the record in a random file or its record number in a separate index for a sequential file.
 
 ### Explain collision resolution
 > A collision occurs when two record keys generate the same hash value. It can be resolved by linear probing, by searching an overflow area, or by using a chain of records from the hashed location.
@@ -878,7 +929,9 @@ B -->|Object with attributes and methods| G[Class/Object]
 ```mermaid
 flowchart TD
 A[Read question: mantissa bits + exponent bits] --> B[Convert denary to binary]
-B --> C{Positive or negative?}
+B --> C{Sign of value?}
+C -->|Zero| Z[Use all zeros in both fields]
+Z --> H
 C -->|Positive| D[Normalise so mantissa starts 01]
 C -->|Negative| E[Use two's complement then normalise so mantissa starts 10]
 D --> F[Count binary point movement]
@@ -909,12 +962,12 @@ The worked calculations, process templates and scenario answers above model the 
 
 ## Quick Check Answers
 
-1. Composite data type refers to other data types / contains multiple elements [1]; non-composite does not refer to another data type / contains one type [1].  
+1. A composite type groups components, such as members of a set [1]. A non-composite type holds a single value, such as one address [1].
 2. `TYPE Day = (Monday, Tuesday, Wednesday)` [2].  
 3. It may contain leading zeros / symbols / spaces and is not used for arithmetic [1].  
 4. Records are searched one after another [1] from the physical start of the file until found / EOF [1].  
 5. When two different keys produce the same hash value / storage location [1].  
-6. Precision / accuracy increases [1].  
+6. Precision increases because more significant bits are available. [1]
 7. `01` [1].
 
 ---
@@ -925,18 +978,20 @@ The worked calculations, process templates and scenario answers above model the 
 
 ### Question 1: User-defined data types [8]
 
-A travel company stores booking data. Each booking has:
+A monitoring station records one sample per visit. It stores six items.
 
-+ booking number
-+ destination
-+ client name
-+ client telephone number
-+ departure date
-+ taxi vehicle type, chosen from `M100`, `M230`, `T101`, `T102`
++ station code, including any leading zeros
++ date of the visit
++ number of readings taken
++ mean temperature, which may include a fraction
++ whether the instrument was calibrated
++ sample medium, chosen from `AIR`, `SOIL`, `WATER`
 
-(a) Define an enumerated type `Vehicle` for the taxi vehicle type. [2]  
-(b) Define a record type `Booking` for the booking data. [4]  
-(c) Explain why `Vehicle` is suitable as an enumerated type. [2]
+(a) Define an enumerated type `Medium` for the sample medium. [2]
+
+(b) Define a record type `Sample` for all six items. Declare one sample, assign station code `"007"` and medium `SOIL`, then output both fields. [4]
+
+(c) Explain why `Medium` suits an enumerated type. [2]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -944,22 +999,29 @@ A travel company stores booking data. Each booking has:
 
 (a)
 ```text
-TYPE Vehicle = (M100, M230, T101, T102)
+TYPE Medium = (AIR, SOIL, WATER)
 ```
-`TYPE Vehicle =` [1], correct list of values [1]
+`TYPE Medium =` [1], correct list of values [1]
 
 (b)
 ```text
-TYPE Booking
-    DECLARE BookingNumber : STRING
-    DECLARE Destination : STRING
-    DECLARE ClientName : STRING
-    DECLARE ClientTelephone : STRING
-    DECLARE DepartureDate : DATE
-    DECLARE TaxiUsed : Vehicle
+TYPE Sample
+    DECLARE StationCode : STRING
+    DECLARE VisitDate : DATE
+    DECLARE ReadingCount : INTEGER
+    DECLARE MeanTemperature : REAL
+    DECLARE Calibrated : BOOLEAN
+    DECLARE SampleMedium : Medium
 ENDTYPE
 ```
-`TYPE Booking` and `ENDTYPE` [1], `DECLARE` used correctly [1], four fields correct [1], remaining fields correct [1]
+Record declaration with a code that preserves leading zeros and a date [1], integer count and real mean [1], Boolean calibration flag and enumerated medium [1]. Declare an instance, assign both specified values and read them back [1].
+
+```text
+DECLARE Visit : Sample
+Visit.StationCode ← "007"
+Visit.SampleMedium ← SOIL
+OUTPUT Visit.StationCode, Visit.SampleMedium
+```
 
 (c) Fixed range/list of possible values [1]; restricts values to valid options / makes program less error-prone [1]
 
@@ -977,11 +1039,11 @@ A stock file stores 100 000 records. Each stock item has a unique stock code. Th
 
 #### Question 2 Indicative Marking Points
 
-(a) Random file organisation / direct access file [1]
+(a) Random file organisation [1]. This supports direct access.
 
 (b) The stock code / record key is input to the hashing algorithm [1]; the algorithm calculates a hash value / location [1]; `SEEK` / direct access is used to go to that location and read/update the record [1]
 
-(c) Linear probing: start at the original hash location [1], then search following locations until an empty slot / matching record is found [1]
+(c) Linear probing: start at the original hash location [1], then try successive slots with wrap-around until a match, an empty slot or one complete pass [1]
 
 Alternative: an overflow area or chaining is also valid when explained correctly.
 
@@ -996,7 +1058,7 @@ A number is stored using:
 + two's complement for both mantissa and exponent
 
 (a) Convert `+26.5` into normalised floating-point representation. Show working. [4]  
-(b) Explain the effect of using fewer mantissa bits. [2]
+(b) Keep the exponent at 5 and shorten the mantissa to a sign bit and five fractional bits. Explain how this changes precision and why rounding `26.5` to the nearest representable value causes an error. [2]
 
 <span id="question-3-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -1011,7 +1073,7 @@ Exponent = 000101
 ```
 Convert to binary [1], correct normalisation / exponent 5 [1], correct mantissa [1], correct exponent [1]
 
-(b) Fewer mantissa bits reduce precision / accuracy [1]; this may cause truncation / rounding error / loss of precision [1]
+(b) Fewer fractional bits reduce precision. Adjacent values are now `2^5 × 2^−5 = 1` apart [1]. `26.5` lies midway between `26` and `27`, so either tie rule changes the value by `0.5` [1]. Accept either neighbour with the correct explanation. Repeating that precision falls does not explain the rounding error.
 
 ---
 

@@ -6,6 +6,7 @@
 
 ## Instructions
 
+- Syllabus: **0478, examinations 2026–2028, Version 6**
 - Recommended time: **1 hour 45 minutes**
 - Total: **75 marks**
 - Do not use a calculator.
@@ -24,7 +25,7 @@
 | 3 | Programming and two-dimensional arrays | 12 |
 | 4 | Databases and SQL | 10 |
 | 5 | Boolean logic | 10 |
-| 6 | File handling and maintainability | 8 |
+| 6 | File handling and averages | 8 |
 | 7 | Integrated programming scenario | 15 |
 | **Total** | **Topics 7–10** | **75** |
 
@@ -32,78 +33,64 @@
 
 ## Question 1 — Problem Analysis and Testing [10]
 
-A parcel locker accepts parcels with a mass from 0.10 kg to 20.00 kg inclusive. The user enters a locker code and parcel mass. The system calculates a charge and displays a collection receipt.
+A parcel locker accepts parcels with a mass from 0.10 kg to 20.00 kg inclusive. The user enters a locker code and a mass in steps of 0.01 kg. The system calculates a charge and displays a collection receipt.
 
-1. State one input and one output. **[2]**
-2. Give two suitable subsystems for this solution. **[2]**
-3. State a suitable validation check for:
-   - the parcel mass
-   - the locker code, which must contain exactly six characters. **[2]**
-4. Give four mass test values:
-   - one normal value
-   - the lower extreme value
-   - one value immediately below the lower boundary
-   - one value immediately above the upper boundary.  
-   Label each value with its test type. **[4]**
+1. Distinguish an input from an output. Give one example of each for this locker. **[2]**
+2. Define decomposition. A designer wants to put the charge calculation inside the receipt printer routine. Judge this choice if the tariff changes often. **[2]**
+3. Describe how a range check differs from a length check. Illustrate each with the mass or the six-character locker code. **[2]**
+4. Choose test data for the mass check. Give a normal value, an abnormal value well outside the range and both boundary pairs. For each pair, label the accepted extreme and the nearest rejected value. **[4]**
 
 ---
 
 ## Question 2 — Trace Table [10]
 
-The array contains:
+The user enters the six non-negative integers `4, 7, 2, 9, 6, 3` in that order. The array `Values[1:6]` is initially empty. The numbers on the left are line references.
 
 ```text
-Values = [4, 7, 2, 9, 6, 3]
+01  Total <- 0
+02  Count <- 0
+03  Maximum <- -1
+04  FOR Index <- 1 TO 6
+05      OUTPUT "Value ", Index, ":"
+06      INPUT Values[Index]
+07      IF MOD(Values[Index], 2) = 0
+08      THEN
+09          Total <- Total + Values[Index]
+10          Count <- Count + 1
+11      ENDIF
+12      IF Values[Index] > Maximum
+13      THEN
+14          Maximum <- Values[Index]
+15      ENDIF
+16  NEXT Index
+17  OUTPUT Total
+18  OUTPUT Count
+19  OUTPUT Maximum
 ```
 
-The algorithm is:
+1. Record the prompt and input from lines 05–06, then the state of all three variables each time line 16 is reached. Fill every cell, even if a value is unchanged. **[6]**
 
-```text
-Total <- 0
-Count <- 0
-Maximum <- Values[1]
+   | Index | Prompt | Values[Index] | Total | Count | Maximum |
+   |---:|---|---:|---:|---:|---:|
+   | 1 | | | | | |
+   | 2 | | | | | |
+   | 3 | | | | | |
+   | 4 | | | | | |
+   | 5 | | | | | |
+   | 6 | | | | | |
 
-FOR Index <- 1 TO 6
-    IF MOD(Values[Index], 2) = 0
-    THEN
-        Total <- Total + Values[Index]
-        Count <- Count + 1
-    ENDIF
-
-    IF Values[Index] > Maximum
-    THEN
-        Maximum <- Values[Index]
-    ENDIF
-NEXT Index
-
-OUTPUT Total
-OUTPUT Count
-OUTPUT Maximum
-```
-
-1. Complete the trace table. **[6]**
-
-   | Index | Values[Index] | Total | Count | Maximum |
-   |---:|---:|---:|---:|---:|
-   | 1 | 4 | | | |
-   | 2 | 7 | | | |
-   | 3 | 2 | | | |
-   | 4 | 9 | | | |
-   | 5 | 6 | | | |
-   | 6 | 3 | | | |
-
-2. State the three values output. **[3]**
-3. State the purpose of `Count`. **[1]**
+2. State the three values output by lines 17–19, in order. **[3]**
+3. A tester says `Count` can be replaced by the number of inputs. Judge this claim using the trace. **[1]**
 
 ---
 
 ## Question 3 — Programming with Arrays [12]
 
-`Visitors[1:3, 1:5]` stores the number of visitors to three exhibitions on five days. Every value must be an integer from 0 to 200 inclusive.
+A museum records attendance at three exhibitions over five days. The global array `Visitors[1:3, 1:5]` uses rows for exhibitions and columns for days. Each input is an integer.
 
-1. Write pseudocode to input and validate all 15 values. **[4]**
-2. Write a function `ExhibitionTotal` that receives an exhibition number and returns its five-day total. **[4]**
-3. Write pseudocode that uses the function to output the number of the exhibition with the highest total. If totals are equal, keep the first exhibition. **[4]**
+1. Write pseudocode to enter the 15 counts **one day at a time**. Reject and re-enter counts outside 0 to 200 inclusive. **[4]**
+2. Write a function `DayTotal` that takes a day number and returns the total across all three exhibitions on that day. **[4]**
+3. Use the function to find the highest daily total. Output **every day number** that reaches this total, once each in ascending order. **[4]**
 
 ---
 
@@ -114,15 +101,15 @@ The table `Visits` stores:
 | VisitID | VisitorName | Age | Member | Cost | VisitDate |
 |---|---|---:|---|---:|---|
 | V101 | Lin | 17 | TRUE | 4.50 | 03/06/2026 |
-| V102 | Omar | 22 | FALSE | 8.00 | 04/06/2026 |
-| V103 | Mei | 16 | FALSE | 6.00 | 04/06/2026 |
+| V102 | Omar | 20 | FALSE | 8.00 | 04/06/2026 |
+| V103 | Theo | 19 | FALSE | 4.00 | 04/06/2026 |
 | V104 | Sara | 31 | TRUE | 5.50 | 05/06/2026 |
-| V105 | Theo | 19 | FALSE | 4.00 | 05/06/2026 |
+| V105 | Mei | 16 | FALSE | 6.00 | 05/06/2026 |
 
-1. Identify the primary key and give one reason for your choice. **[2]**
-2. State the data type of `Age` and `Member`. **[2]**
+1. State the two requirements for a field to be a primary key. **[2]**
+2. Distinguish an integer from a Boolean. Name the field that uses each type. **[2]**
 3. Write a query to display `VisitorName` and `Cost` for non-members younger than 20, ordered from highest to lowest cost. **[4]**
-4. Write a query to output the number of members. **[2]**
+4. A report must count visits by members. Judge the proposal `SELECT COUNT(Member) FROM Visits;` without a filter. Give the corrected query. **[2]**
 
 ---
 
@@ -134,8 +121,8 @@ The output is:
 Q = (A XOR B) AND (NOT C)
 ```
 
-1. State the three gates required and describe how they are connected. **[3]**
-2. Complete the final output column. **[4]**
+1. For each of the three gates in this expression, state the input condition that gives a 1 output. **[3]**
+2. Complete both intermediate columns and the final output column for all eight rows. **[4]**
 
    | A | B | C | A XOR B | NOT C | Q |
    |---:|---:|---:|---:|---:|---:|
@@ -148,13 +135,15 @@ Q = (A XOR B) AND (NOT C)
    | 1 | 1 | 0 | | | |
    | 1 | 1 | 1 | | | |
 
-3. A selector should activate when exactly one of buttons A and B is pressed and safety switch C is off. Explain how the expression represents this requirement. **[3]**
+3. A selector must activate only when exactly one button is pressed and the safety switch is off. Two changes are proposed separately: replace XOR with OR, or remove the safety test. Judge each change with a counterexample and recommend a design. **[3]**
 
 ---
 
 ## Question 6 — File Handling [8]
 
-The file `readings.txt` contains one valid real temperature on each line. The number of lines is not known.
+The file `readings.txt` contains one valid real temperature on each line. The number of lines is not known. The file may be empty.
+
+For this question, `EOF(FileName)` returns TRUE when the open file has no unread lines. It is TRUE immediately for an empty file and becomes TRUE just after the last line is read. Testing it does not consume a line.
 
 1. State why a file is needed rather than storing the readings only in variables while the program is running. **[1]**
 2. Write pseudocode to:
@@ -163,7 +152,7 @@ The file `readings.txt` contains one valid real temperature on each line. The nu
    - calculate the total and count
    - close the file
    - if at least one value was read, write the average to `summary.txt` and close that file. **[6]**
-3. Explain why a `WHILE NOT EOF` loop is suitable. **[1]**
+3. Would it be safe to move the only end-of-file test after the first read? Justify your decision. **[1]**
 
 ---
 
@@ -185,7 +174,7 @@ Write one complete solution that:
 - displays `"Code not found"` when the code is absent
 - outputs the final number of books borrowed
 
-Use pseudocode, Python, Visual Basic or Java. **[15]**
+Use pseudocode, Python, Visual Basic or Java. Use clear identifiers and comments to explain important decisions. **[15]**
 
 ---
 
@@ -197,15 +186,10 @@ Use pseudocode, Python, Visual Basic or Java. **[15]**
 
 ### Question 1 Indicative Marking Points [10]
 
-1. Input: locker code or parcel mass **[1]**; output: calculated charge or collection receipt information **[1]**. **[2]**
-2. Any two appropriate decomposed parts, for example input parcel details, validate data, calculate charge, allocate/store locker data, display receipt. **[2]**
-3. Mass: range check from 0.10 to 20.00 inclusive **[1]**; locker code: length check of six characters **[1]**. **[2]**
-4. Example values:
-   - normal: `5.00` kg
-   - lower extreme: `0.10` kg
-   - lower-boundary abnormal: a representable value below 0.10, such as `0.09` kg
-   - upper-boundary abnormal: a representable value above 20.00, such as `20.01` kg  
-   Suggested allocation: one mark for each suitable, correctly labelled value. **[4]**
+1. Input supplies data to a system and output reports a result **[1]**. An example pair is mass entered and charge displayed **[1]**. **[2]**
+2. Decomposition divides a problem into smaller, manageable parts **[1]**. Keep pricing separate so a tariff change can be tested without changing receipt printing, or justify an equivalent decision **[1]**. **[2]**
+3. A range check compares a value with permitted limits, e.g. 0.10 to 20.00 inclusive **[1]**. A length check counts characters, e.g. exactly six in the code **[1]**. **[2]**
+4. Normal, e.g. `5.00` kg **[1]**. Abnormal, e.g. `25.00` kg **[1]**. Lower pair, `0.10` accepted and `0.09` rejected **[1]**. Upper pair, `20.00` accepted and `20.01` rejected **[1]**. Each pair needs both outcomes. **[4]**
 
 ---
 
@@ -215,18 +199,18 @@ Use pseudocode, Python, Visual Basic or Java. **[15]**
 
 1.
 
-   | Index | Values[Index] | Total | Count | Maximum |
-   |---:|---:|---:|---:|---:|
-   | 1 | 4 | 4 | 1 | 4 |
-   | 2 | 7 | 4 | 1 | 7 |
-   | 3 | 2 | 6 | 2 | 7 |
-   | 4 | 9 | 6 | 2 | 9 |
-   | 5 | 6 | 12 | 3 | 9 |
-   | 6 | 3 | 12 | 3 | 9 |
+   | Index | Prompt | Values[Index] | Total | Count | Maximum |
+   |---:|---|---:|---:|---:|---:|
+   | 1 | `Value 1:` | 4 | 4 | 1 | 4 |
+   | 2 | `Value 2:` | 7 | 4 | 1 | 7 |
+   | 3 | `Value 3:` | 2 | 6 | 2 | 7 |
+   | 4 | `Value 4:` | 9 | 6 | 2 | 9 |
+   | 5 | `Value 5:` | 6 | 12 | 3 | 9 |
+   | 6 | `Value 6:` | 3 | 12 | 3 | 9 |
 
-   One mark for each completely correct row. **[6]**
-2. `12`, `3`, `9`, in that order. **[3]**
-3. It counts how many values are even. **[1]**
+   Correct prompts throughout **[1]**, correct inputs in order **[1]**, totals **[1]**, counts **[1]**, maximum for rows 1–3 **[1]**, maximum for rows 4–6 **[1]**. **[6]**
+2. `12`, `3`, `9`, one mark for each correct position. **[3]**
+3. Reject the claim. Only three of the six inputs pass the even-number test on line 07, so line 10 runs three times **[1]**. **[1]**
 
 ---
 
@@ -237,51 +221,58 @@ Use pseudocode, Python, Visual Basic or Java. **[15]**
 1. Example:
 
    ```text
-   FOR Exhibition <- 1 TO 3
-       FOR Day <- 1 TO 5
+   FOR Day <- 1 TO 5
+       FOR Exhibition <- 1 TO 3
            REPEAT
                INPUT Visitors[Exhibition, Day]
            UNTIL Visitors[Exhibition, Day] >= 0
                  AND Visitors[Exhibition, Day] <= 200
-       NEXT Day
-   NEXT Exhibition
+       NEXT Exhibition
+   NEXT Day
    ```
 
-   Suggested allocation: correct outer loop **[1]**, inner loop and indexed input **[1]**, lower limit **[1]**, upper limit and correct repetition **[1]**. **[4]**
+   Visit all five days in the outer loop **[1]**. Read three counts into the correct column for each day **[1]**. Test both inclusive bounds **[1]** and repeat the same entry until valid **[1]**. **[4]**
 
-2. Example:
+2. Define the function before the main program.
 
    ```text
-   FUNCTION ExhibitionTotal(ExhibitionNumber : INTEGER) RETURNS INTEGER
+   FUNCTION DayTotal(DayNumber : INTEGER) RETURNS INTEGER
+       DECLARE Exhibition : INTEGER
+       DECLARE Total : INTEGER
        Total <- 0
-       FOR Day <- 1 TO 5
-           Total <- Total + Visitors[ExhibitionNumber, Day]
-       NEXT Day
+       FOR Exhibition <- 1 TO 3
+           Total <- Total + Visitors[Exhibition, DayNumber]
+       NEXT Exhibition
        RETURN Total
    ENDFUNCTION
    ```
 
-   Function header and parameter **[1]**, initialise total **[1]**, traverse and total correct row **[1]**, return total **[1]**. **[4]**
+   Correct function header **[1]**, fresh total **[1]**, sum all three rows of the chosen column **[1]**, return the total **[1]**. **[4]**
 
 3. Example:
 
    ```text
-   HighestExhibition <- 1
-   HighestTotal <- ExhibitionTotal(1)
-
-   FOR Exhibition <- 2 TO 3
-       CurrentTotal <- ExhibitionTotal(Exhibition)
-       IF CurrentTotal > HighestTotal
+   DECLARE Totals : ARRAY[1:5] OF INTEGER
+   Highest <- -1
+   FOR Day <- 1 TO 5
+       Totals[Day] <- DayTotal(Day)
+       IF Totals[Day] > Highest
        THEN
-           HighestTotal <- CurrentTotal
-           HighestExhibition <- Exhibition
+           Highest <- Totals[Day]
        ENDIF
-   NEXT Exhibition
+   NEXT Day
 
-   OUTPUT HighestExhibition
+   FOR Day <- 1 TO 5
+       IF Totals[Day] = Highest
+       THEN
+           OUTPUT Day
+       ENDIF
+   NEXT Day
    ```
 
-   Initialise from exhibition 1 **[1]**, loop remaining exhibitions and call function **[1]**, update both values only for a strictly greater total **[1]**, output exhibition number **[1]**. **[4]**
+   Use `DayTotal` for all days **[1]**. Find the maximum even if all totals are zero **[1]**. Select exactly the days tied at the final maximum **[1]** and output all of their day numbers once in ascending order **[1]**. Recalculating the totals on a second pass also works. **[4]**
+
+   For daily totals of `120, 450, 60, 450, 450` the output is `2, 4, 5`. If all totals are zero, all five days qualify.
 
 ---
 
@@ -289,8 +280,8 @@ Use pseudocode, Python, Visual Basic or Java. **[15]**
 
 ### Question 4 Indicative Marking Points [10]
 
-1. `VisitID` **[1]** because it uniquely identifies each visit/record **[1]**. **[2]**
-2. `Age`: integer **[1]**; `Member`: Boolean **[1]**. **[2]**
+1. The field must uniquely identify a record **[1]** and must never be null **[1]**. For example, use a required, unique `VisitID`. **[2]**
+2. An integer stores a whole number, e.g. `Age` **[1]**. A Boolean stores TRUE or FALSE, e.g. `Member` **[1]**. **[2]**
 3.
 
    ```sql
@@ -302,23 +293,15 @@ Use pseudocode, Python, Visual Basic or Java. **[15]**
 
    Correct selected fields **[1]**, table **[1]**, both conditions joined by `AND` **[1]**, descending cost order **[1]**. **[4]**
 
-   The result would be Mei at 6.00 followed by Theo at 4.00.
+   The result is Mei at 6.00 followed by Theo at 4.00. Omar is exactly 20 and must be excluded. Only the ordering clause guarantees the requested order.
 
-4.
-
-   ```sql
-   SELECT COUNT(VisitID)
-   FROM Visits
-   WHERE Member = TRUE;
-   ```
-
-   Correct count and table **[1]**, correct condition **[1]**. **[2]**
+4. Reject it because FALSE is a non-null value, so all five visits would be counted **[1]**. Use `SELECT COUNT(VisitID) FROM Visits WHERE Member = TRUE;` to count only the two member visits **[1]**. **[2]**
 
 ---
 
 ### Question 5 Indicative Marking Points [10]
 
-1. Connect `A` and `B` to an `XOR` gate **[1]**; connect `C` to a `NOT` gate **[1]**; connect both intermediate outputs to an `AND` gate **[1]**. **[3]**
+1. XOR requires exactly one input set to 1 **[1]**. NOT requires a 0 input **[1]**. AND requires both inputs set to 1 **[1]**. **[3]**
 2.
 
    | A | B | C | A XOR B | NOT C | Q |
@@ -332,8 +315,8 @@ Use pseudocode, Python, Visual Basic or Java. **[15]**
    | 1 | 1 | 0 | 0 | 1 | 0 |
    | 1 | 1 | 1 | 0 | 0 | 0 |
 
-   Suggested allocation: one mark for each pair of correct final `Q` values. **[4]**
-3. `A XOR B` is 1 only when exactly one button is pressed **[1]**; `NOT C` is 1 only when safety switch C is off **[1]**; the final `AND` requires both conditions **[1]**. **[3]**
+   Correct `A XOR B` column **[1]** and correct `NOT C` column **[1]**. For `Q`, award one mark for all four correct outputs when `A = 0` **[1]** and one for all four when `A = 1` **[1]**. Mark each column or group independently. **[4]**
+3. Reject OR because `110` would activate with both buttons pressed **[1]**. Reject removing the safety test because `101` would activate with the switch on **[1]**. Keep the original because it enforces both conditions, activating only for `010` and `100` **[1]**. Accept equivalent reasoning. **[3]**
 
 ---
 
@@ -368,8 +351,8 @@ Use pseudocode, Python, Visual Basic or Java. **[15]**
    ENDIF
    ```
 
-   Initialise total/count and open the input file for reading **[1]**; loop to end of file **[1]**; read each value **[1]**; total and count correctly **[1]**; close the input file and guard against division by zero **[1]**; open `summary.txt` for writing, write the average and close it **[1]**. **[6]**
-3. The number of records is unknown, and the loop stops when no unread line remains. **[1]**
+   Initialise total/count and open the input file for reading **[1]**; loop while another line is available, including an equivalent end-of-file test **[1]**; read each value **[1]**; total and count correctly **[1]**; close the input file and guard against division by zero **[1]**; open `summary.txt` for writing, write the average and close it **[1]**. **[6]**
+3. No. An empty file would be read before the program could detect that no line is available. **[1]**
 
 ---
 
@@ -380,48 +363,47 @@ Use pseudocode, Python, Visual Basic or Java. **[15]**
 Example pseudocode:
 
 ```text
-CONSTANT MaxLoans = 3
-Borrowed <- 0
+CONSTANT MaxLoans <- 3
 
-// Obtain a non-empty member code before processing requests.
+FUNCTION FindBook(Code : STRING) RETURNS INTEGER
+    DECLARE Position : INTEGER
+    FOR Position <- 1 TO 20
+        IF BookCode[Position] = Code
+        THEN
+            RETURN Position
+        ENDIF
+    NEXT Position
+    RETURN 0
+ENDFUNCTION
+
+Borrowed <- 0
 REPEAT
     INPUT MemberCode
 UNTIL LENGTH(MemberCode) > 0
 
-REPEAT
-    INPUT RequestedCode
-
-    IF RequestedCode <> "END"
+INPUT RequestedCode
+WHILE RequestedCode <> "END" AND Borrowed < MaxLoans DO
+    Index <- FindBook(RequestedCode)
+    // Check for a missing book before indexing Available.
+    IF Index = 0
     THEN
-        // Find the matching index so the two arrays remain associated.
-        Found <- FALSE
-        Index <- 1
-
-        WHILE Index <= 20 AND Found = FALSE DO
-            IF BookCode[Index] = RequestedCode
-            THEN
-                Found <- TRUE
-            ELSE
-                Index <- Index + 1
-            ENDIF
-        ENDWHILE
-
-        IF Found = TRUE
+        OUTPUT "Code not found"
+    ELSE
+        IF Available[Index] = TRUE
         THEN
-            IF Available[Index] = TRUE
-            THEN
-                // Only a successful loan changes availability and the count.
-                Available[Index] <- FALSE
-                Borrowed <- Borrowed + 1
-                OUTPUT "Loan recorded"
-            ELSE
-                OUTPUT "Not available"
-            ENDIF
+            Available[Index] <- FALSE
+            Borrowed <- Borrowed + 1
+            OUTPUT "Loan recorded"
         ELSE
-            OUTPUT "Code not found"
+            OUTPUT "Not available"
         ENDIF
     ENDIF
-UNTIL RequestedCode = "END" OR Borrowed = MaxLoans
+    // No further input is needed once the borrowing limit is reached.
+    IF Borrowed < MaxLoans
+    THEN
+        INPUT RequestedCode
+    ENDIF
+ENDWHILE
 
 OUTPUT Borrowed
 ```
@@ -429,6 +411,8 @@ OUTPUT Borrowed
 Assess this response using the [IGCSE scenario levels](../exam-technique.md#igcse-15-mark-scenario-assessment): AO2 /9 and AO3 /6.
 
 Look for evidence of: non-empty member input; both stopping conditions; a bounded search; matched book/availability arrays; separate absent/unavailable outcomes; updates only after a successful loan; final count. Use these requirements to judge completeness, not as an additive point scheme.
+
+For example, a solution with a working search, state update and count but no member check or three-loan limit might reach AO2 6/9 for its methods and AO3 4/6 if the working parts are clearly named and partly commented. The missing checks leave two required behaviours incomplete. Judge each area independently.
 
 The following Python version uses the same data and decisions. Arrays must already contain twenty corresponding entries. Save the block as a file and run it to check invalid member input, absent and unavailable codes, the three-loan limit and immediate termination.
 

@@ -1,6 +1,6 @@
 # A2 9618 Chapter 17: Security
 
-<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -53,7 +53,7 @@ Use this overview to choose encryption, protect or verify messages, establish tr
 
 <span lang="zh-CN">评价量子密钥分发时同时考虑窃听检测和现实限制。</span>
 
-- Quantum states can reveal interception because measurement changes the transmitted state.
+- Measuring the transmitted quantum states can disturb them and reveal possible interception.
 - The method can distribute key material with evidence of eavesdropping.
 - High cost, specialist hardware, noise and distance limit practical deployment.
 
@@ -238,9 +238,9 @@ sequenceDiagram
     participant S as Sender / Organisation
     participant P as Public / Receiver
     S->>S: Create hash/digest of message
-    S->>S: Encrypt/sign digest using sender's private key
+    S->>S: Sign digest using sender's private key
     S->>P: Send message + digital signature
-    P->>P: Use sender's public key to verify signature
+    P->>P: Verify signature with sender's authenticated public key
 ```
 
 #### Exam-style answer
@@ -288,7 +288,7 @@ Sources: [9618/32 · May/June 2023 · Q5(b)](https://pastpapers.papacambridge.co
 
 Sources: [9618/32 · May/June 2025 · Q10](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=10); [9618/33 · May/June 2025 · Q7](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=11); [9618/31 · May/June 2025 · Q9(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=13).
 
-SSL means **Secure Socket Layer**. TLS means **Transport Layer Security**.
+SSL means **Secure Sockets Layer**. Modern secure connections use TLS, **Transport Layer Security**.
 
 TLS is the newer protocol. If a question uses the combined term SSL/TLS, follow that terminology while keeping the protocols distinct in your explanation.
 
@@ -332,7 +332,7 @@ Sources: [9618/31 · May/June 2025 · Q9(b)](https://pastpapers.papacambridge.co
 
 Sources: [9618/33 · May/June 2025 · Q7](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=11); [9618/32 · May/June 2025 · Q10](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=10). Handshake and Record are distinct protocols; modern key agreement details are supplementary.
 
-TLS has two main parts: the **Handshake Protocol** authenticates parties and agrees the encryption/session parameters; the **Record Protocol** protects and transfers application data, including encryption and integrity checking.
+The **Handshake Protocol** authenticates the server and agrees session parameters. The **Record Protocol** protects application data in transit. For example, the receiver checks an authentication tag for each protected record and rejects the record if this integrity check fails.
 
 You do not need full industry-level TLS detail, but you should know the logic.
 
@@ -480,7 +480,7 @@ A digital signature is used to prove:
 flowchart TD
 A[Original message] --> B[Hash algorithm]
 B --> C[Message digest]
-C --> D[Encrypt digest with sender private key]
+C --> D[Sign digest with sender private key]
 D --> E[Digital signature]
 E --> F[Send message + signature]
 ```
@@ -490,16 +490,17 @@ E --> F[Send message + signature]
 ```mermaid
 flowchart TD
 A[Receiver gets message + signature] --> B[Receiver hashes received message]
-C[Receiver decrypts signature using sender public key] --> D[Original digest]
-B --> E{Digests match?}
-D --> E
-E -->|Yes| F[Sender verified + message unchanged]
-E -->|No| G[Invalid signature / message altered]
+C[Authenticated public key of sender] --> D[Verify signature against digest]
+A --> D
+B --> D
+D --> E{Signature valid?}
+E -->|Yes| F[Origin and integrity supported]
+E -->|No| G[Reject verification]
 ```
 
 #### Exam-style answer
 
-> The sender creates a hash of the message and encrypts the hash using their private key to create a digital signature. The receiver decrypts the signature using the sender's public key and compares the result with a newly calculated hash of the received message. If they match, the message has not been changed and the sender is verified.
+> The sender signs a message digest with their private key. The receiver computes the digest of the received message and checks the signature using the sender's authenticated public key. Successful verification supports the origin and integrity of the message. The message itself may still be readable.
 
 #### Common mistakes
 
@@ -527,10 +528,8 @@ Quantum cryptography is used to create highly secure communication, especially f
 
 | Benefit | Exam-style explanation |
 | --- | --- |
-| eavesdropping can be detected | observing quantum states changes them, so interception can be noticed |
-| very high security | security is based on physics rather than only mathematical difficulty |
-| useful for sensitive data | suitable for government / financial / military data |
-| supports secure key exchange | keys can be exchanged with detection of interception |
+| evidence of possible eavesdropping | measuring transmitted quantum states can disturb them and raise the observed error rate |
+| decision before using a key | the parties can discard suspect key material before using it to protect sensitive data |
 
 ### Drawbacks
 
@@ -544,7 +543,7 @@ Quantum cryptography is used to create highly secure communication, especially f
 
 #### Exam answer: benefit and drawback
 
-> A benefit of quantum cryptography is that eavesdropping can be detected because measuring quantum states changes them. A drawback is that it requires expensive specialist equipment and is not yet widely practical over long distances.
+> Measuring the transmitted states can introduce detectable errors during key distribution. A drawback is the cost of specialist equipment.
 
 ---
 
@@ -655,7 +654,7 @@ Quantum cryptography is used to create highly secure communication, especially f
 
 ### A software company signs an update
 
-> The software company creates a hash of the update and encrypts the hash using its private key to create a digital signature. The user's computer uses the company's public key to verify the signature. If the calculated hash matches the decrypted hash, the update is verified as coming from the company and not being altered.
+> The company signs the update digest with its private key. The user's computer checks the signature against the received update using a verified public key for that company. A valid signature supports both the origin and the integrity of the update.
 
 ---
 
@@ -667,7 +666,7 @@ Quantum cryptography is used to create highly secure communication, especially f
 
 ### A government department considers quantum cryptography
 
-> Quantum cryptography may be suitable because it can detect eavesdropping and offers very high security for sensitive data. However, it can be expensive, requires specialist equipment and may have distance limitations, so it may not be suitable for every network.
+> A department could use quantum key distribution between two nearby offices with a suitable fibre link. If the measured error rate is too high, the offices discard the key material. They still need to authenticate each other and protect the computers at each end.
 
 ---
 
@@ -689,12 +688,12 @@ E --> F[Plaintext recovered]
 ```mermaid
 flowchart TD
 A[Sender writes message] --> B[Hash message]
-B --> C[Encrypt hash with sender private key]
+B --> C[Sign digest with sender private key]
 C --> D[Digital signature created]
 D --> E[Message + signature sent]
 E --> F[Receiver hashes received message]
-E --> G[Receiver decrypts signature with sender public key]
-F --> H{Hashes match?}
+E --> G[Receiver obtains authenticated sender public key]
+F --> H{Does signature verify for this digest and key?}
 G --> H
 H -->|Yes| I[Authentic and unchanged]
 H -->|No| J[Invalid / altered]
@@ -716,14 +715,14 @@ E --> F[Data transferred securely]
 ## Certificate Acquisition and Signature Drill
 
 1. Describe how an organisation obtains a digital certificate from a Certificate Authority. **[4]**
-2. Explain how the certificate supports verification of a digital signature on a software update. **[4]**
+2. A museum sends a signed, unencrypted inventory to a lender. Explain how the lender uses the museum's certificate to check the inventory and whether an observer could read it. **[4]**
 
 **Total: 8 marks**
 
 ### Certificate Acquisition and Signature Drill Answers
 
 1. The organisation generates a public/private key pair **[1]** and sends a certificate request containing its identity and public key to a CA **[1]**. The CA verifies the identity/domain ownership **[1]**, then issues and digitally signs a certificate binding that identity to the public key **[1]**. **[4]**
-2. The manufacturer hashes the update and signs the digest with its private key **[1]**. The device validates the certificate's CA signature, identity and validity **[1]**, obtains the authenticated manufacturer public key from it **[1]**, and uses that key to verify the signed digest against a fresh hash of the received update **[1]**. **[4]**
+2. The lender checks the certificate's trust chain, validity and museum identity **[1]**. It takes the museum's authenticated public key from the certificate **[1]** and uses it to verify the signature against a fresh digest of the received inventory **[1]**. An observer can read the inventory because signing alone provides no confidentiality **[1]**. **[4]**
 
 ## Required Ideas and Exam Language
 
@@ -759,8 +758,8 @@ The worked calculations, process templates and scenario answers above model the 
 3. The company's / receiver's public key. [1]  
 4. Any two: owner's identity/domain name, public key, issuer/CA, validity period, CA digital signature. [2]  
 5. To provide secure encrypted client-server communication / authenticate a server / protect data integrity. [1]  
-6. Eavesdropping can be detected / very high security / based on quantum properties. [1]  
-7. The sender signs a hash of the message. The receiver recalculates the hash and compares it with the decrypted signature; if they match, the message has not changed. [2]
+6. Measurement can disturb the transmitted states and reveal eavesdropping. [1]
+7. The receiver calculates the message digest [1] and verifies the signature against it using the sender's authenticated public key [1].
 
 ---
 
@@ -772,38 +771,34 @@ The worked calculations, process templates and scenario answers above model the 
 
 A hospital wants patients to send confidential medical information through a web portal.
 
-Explain how asymmetric cryptography can be used so that only the hospital can read the message.
+Explain how the patient sends a confidential message using the hospital’s authenticated public key. Include the operations at both ends and explain why someone intercepting the message cannot read it.
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 1 Indicative Marking Points
 
-One mark per point, max 5:
+One mark for each of these five steps:
 
-+ Hospital has a public/private key pair.  
-+ The public key is made available to the patient / through a certificate.  
-+ The patient encrypts the plaintext using the hospital's public key.  
-+ The encrypted message / ciphertext is sent to the hospital.  
-+ Only the hospital can decrypt it using the hospital's private key.  
-+ The private key is kept secret by the hospital.  
++ The hospital creates a public/private key pair. [1]
++ The patient obtains the hospital’s public key and checks its identity binding, for example through a trusted certificate. [1]
++ The patient encrypts the message using that public key. [1]
++ The hospital decrypts the received ciphertext using its matching private key. [1]
++ The hospital keeps that private key secret, so an interceptor who has only the ciphertext and public key cannot recover the message. [1]
 
 ---
 
 ### Question 2 — Symmetric vs asymmetric cryptography [4]
 
-Compare symmetric key cryptography and asymmetric key cryptography.
+A film studio must send a very large file to a new partner. They have no shared secret, but the studio has verified the partner's public key. Compare the keys used by symmetric and asymmetric methods and explain how to use both efficiently for this transfer.
 
 <span id="question-2-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 2 Indicative Marking Points
 
-One mark per comparison, max 4:
-
-+ Symmetric uses the same shared key for encryption and decryption, whereas asymmetric uses a public/private key pair.  
-+ Symmetric is usually faster / more efficient, whereas asymmetric is slower / needs more processing.  
-+ Symmetric has a key distribution problem, whereas asymmetric allows the public key to be shared openly.  
-+ Symmetric requires both parties to know the shared secret key, whereas asymmetric requires the private key to be kept only by the owner.  
-+ Symmetric is often used for bulk/session data, while asymmetric is often used for key exchange or digital signatures.  
++ Symmetric encryption and decryption use the same shared secret key. [1]
++ Asymmetric encryption uses a public key and the matching private key for decryption. [1]
++ For example, protect a fresh session key using the partner's public key so the partner can recover it using its private key. Accept an appropriate authenticated key agreement. [1]
++ Encrypt the large file with the shared session key because symmetric encryption is usually faster for bulk data. [1]
 
 ---
 
@@ -811,21 +806,18 @@ One mark per comparison, max 4:
 
 A user logs in to an online banking website using HTTPS.
 
-Explain how SSL/TLS helps protect the communication.
+Explain how TLS authenticates the banking website and protects the confidentiality and integrity of login data.
 
 <span id="question-3-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 3 Indicative Marking Points
 
-One mark per point, max 4:
+Each point links a TLS mechanism to its purpose.
 
-+ SSL/TLS provides secure client-server communication.  
-+ The server sends a digital certificate / proves its identity.  
-+ The certificate is checked using a Certificate Authority.  
-+ A session key is established.  
-+ Data is encrypted during transmission.  
-+ It helps maintain data integrity / detect alteration.  
-+ It protects confidential data such as login or transaction details.  
++ The browser verifies the server certificate chain against a trusted authority and checks the bank’s hostname to detect an impostor. [1]
++ During the handshake the client and server establish shared session keys for this connection. [1]
++ Encryption with session keys prevents eavesdroppers from reading credentials in transit. [1]
++ The receiver checks each protected record for integrity and rejects altered data, for example by verifying an authentication tag. [1]
 
 ---
 
@@ -837,7 +829,7 @@ Explain the difference between a digital certificate and a digital signature.
 
 #### Question 4 Indicative Marking Points
 
-One mark per point, max 4:
+One mark per distinct point, up to two for certificates and two for signatures. Count the identity-to-key link once.
 
 + A digital certificate is an electronic document linking an entity's identity to its public key.  
 + It is issued / signed by a Certificate Authority.  
@@ -850,7 +842,7 @@ One mark per point, max 4:
 
 ### Question 5 — Quantum cryptography [3]
 
-State one benefit and two drawbacks of quantum cryptography.
+A research network is considering quantum key distribution over a long fibre link with high signal loss. State one benefit and two distinct drawbacks for this link.
 
 <span id="question-5-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -860,15 +852,14 @@ Max 3:
 
 Benefit, one mark:
 
-+ Eavesdropping can be detected because measuring quantum states changes them.  
-+ Very secure / based on laws of physics rather than mathematical difficulty.  
++ Measurement can disturb transmitted quantum states and reveal possible eavesdropping.
 
 Drawbacks, one mark each:
 
 + Expensive specialist equipment is required.  
-+ Limited distance / not yet widely practical over long distances.  
++ Signal loss may make the usable key rate too low over this distance.
 + Technology is still developing / not widely available.  
-+ High error rate / affected by transmission conditions.  
++ Noise may raise the error rate enough to require another attempt. Count a repeated explanation of the same link problem only once.
 
 ---
 

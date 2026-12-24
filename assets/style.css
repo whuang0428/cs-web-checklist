@@ -2,7 +2,7 @@
   --theme-color: #2563eb; --course-accent: #2563eb;
   --ig: #2563eb; --as: #0f766e; --a2: #b45309;
   --ink: #122033; --body: #334155; --muted: #59697d;
-  --line: #d9e1ea; --soft: #f6f8fb; --focus: #f59e0b;
+  --line: #d9e1ea; --soft: #f6f8fb; --focus: #b45309;
   --code-bg: #111c2e; --code-text: #e5edf7;
   --code-punctuation: #cbd5e1; --code-tag: #7dd3fc;
   --radius-sm: 6px; --radius: 10px;
@@ -26,7 +26,7 @@ body {
   transition: transform 0.15s ease;
 }
 .skip-link:focus { transform: translateY(0); }
-a:focus-visible, button:focus-visible, input:focus-visible,
+a:focus-visible, button:focus-visible, input:focus-visible, .sidebar .search input:focus-visible,
 summary:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid var(--focus); outline-offset: 3px;
 }
@@ -164,6 +164,15 @@ summary:focus-visible, [tabindex]:focus-visible {
 .page-contents li { min-width: 0; margin: 0 !important; }
 .page-contents a { display: block; padding: .3rem 0; overflow-wrap: anywhere; }
 .markdown-section [id] { scroll-margin-top: 1rem; }
+.practice-print {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin: -1rem 0 1.5rem;
+}
+.practice-print button {
+  padding: .65rem .85rem; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: #fff; color: var(--course-accent); font: inherit; font-weight: 650;
+  cursor: pointer;
+}
+.practice-print button:hover { background: var(--soft); border-color: var(--course-accent); }
 
 .answer-disclosure {
   max-width: var(--prose); margin: 1.5rem 0; border: 1px solid var(--line);
@@ -175,9 +184,10 @@ summary:focus-visible, [tabindex]:focus-visible {
 }
 .answer-disclosure[open] > summary { border-bottom: 1px solid var(--line); }
 .answer-disclosure > :not(summary) { margin-right: 1rem; margin-left: 1rem; }
-.answer-disclosure > h2,
-.answer-disclosure > h3,
-.answer-disclosure > h4 { display: none; }
+.answer-disclosure > .table-scroll { width: auto; }
+@media screen {
+  .answer-disclosure > .answer-heading { display: none; }
+}
 
 /* Sidebar and pagination */
 .sidebar { border-right: 1px solid var(--line); background: var(--soft); }
@@ -343,7 +353,15 @@ summary:focus-visible, [tabindex]:focus-visible {
     animation-duration: .01ms !important; animation-iteration-count: 1 !important;
   }
 }
+/* The theme translates a closed desktop sidebar but leaves its links tabbable. */
+@media screen and (min-width: 769px) {
+  body.close .sidebar { visibility: hidden; }
+}
 @media screen and (max-width: 768px) {
+  body:not(.close) .sidebar { visibility: hidden; }
+  /* Keep the first Tab stop visible throughout drawer dismissal. */
+  body:not(.close) .content:focus-within { transition: none; }
+  .sidebar-toggle:focus-visible { outline-offset: -4px; }
   .page-contents ul { grid-template-columns: minmax(0, 1fr); }
   .content { padding-top: 1rem; }
   .markdown-section { padding: 22px 18px 56px; }
@@ -394,12 +412,17 @@ summary:focus-visible, [tabindex]:focus-visible {
 
 @page { size: A4; margin: 16mm 14mm 18mm; }
 @media print {
-  .page-contents { display: none !important; }
+  /* An empty legacy link or its Docsify paragraph can occupy a page
+     immediately before the forced chapter overview break. */
+  .markdown-section .legacy-anchor,
+  .markdown-section p:has(> .legacy-anchor:only-child) { display: none !important; }
+  .page-contents, .practice-print, .cover:not(.show),
+  .markdown-section hr { display: none !important; }
   body { color: #000; font-size: 10.5pt; }
   .sidebar, .sidebar-toggle, .search,
   .docsify-pagination-container, .skip-link { display: none !important; }
-  .cover {
-    display: block !important; position: static !important;
+  .cover.show {
+    position: static !important;
     min-height: 0 !important; page-break-after: avoid;
   }
   main { position: static !important; width: auto !important; left: 0 !important; }
@@ -415,7 +438,7 @@ summary:focus-visible, [tabindex]:focus-visible {
   .markdown-section h1 { overflow: visible !important; }
   .markdown-section h1 .anchor { margin-left: 0 !important; padding-left: 0 !important; }
   h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
-  table, pre, blockquote, .callout, .answer-disclosure {
+  table, blockquote, .callout {
     break-inside: avoid; page-break-inside: avoid;
   }
   .mermaid {
@@ -431,12 +454,20 @@ summary:focus-visible, [tabindex]:focus-visible {
   .markdown-section :is(h2, h3):has(+ .chapter-overview) { break-before: page; }
   .overview-topic { break-inside: avoid; page-break-inside: avoid; }
   .table-scroll { overflow: visible; border-color: #777; }
-  .table-scroll table { min-width: 0; font-size: 8.5pt; }
+  .table-scroll table { min-width: 0; font-size: 8.5pt; overflow-wrap: anywhere; }
+  .markdown-section pre[data-lang="text"] { break-inside: avoid; }
+  .markdown-section pre::after { display: none; }
+  .markdown-section pre, .markdown-section pre code {
+    white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible;
+    orphans: 3; widows: 3;
+    background: #fff; color: #000;
+  }
+  .markdown-section pre code * { color: inherit !important; }
   .table-scroll.has-overflow::after { display: none; }
   a { color: #000 !important; text-decoration: none !important; }
   a[href^="http"]::after { content: none !important; }
-  .answer-disclosure:not([open]) { display: none !important; }
-  .answer-disclosure[open] { border: 0; }
-  .answer-disclosure[open] > :not(summary) { display: block; }
-  .answer-disclosure[open] > summary { display: none !important; }
+  .markdown-section:not(.print-with-answers) .answer-disclosure,
+  .answer-disclosure > summary { display: none !important; }
+  .answer-disclosure { border: 0; margin: 0; }
+  .answer-disclosure > :not(summary) { margin-inline: 0; }
 }

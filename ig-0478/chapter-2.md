@@ -160,7 +160,7 @@ Sources: [0478/11 · October/November 2024 · Q4(b)(i), Q4(b)(ii), Q4(b)(iii)](h
 
 ### 2.1.4 Serial vs Parallel Transmission
 
-Sources: [0478/12 · October/November 2024 · Q5(b)(i), Q5(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_12.pdf#page=7); [0478/13 · May/June 2024 · Q7(a), Q7(b), Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=8); [0478/11 · May/June 2025 · Q4(a)(i), Q4(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_11.pdf#page=7); [0478/12 · October/November 2023 · Q6](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_12.pdf#page=6); [0478/11 · October/November 2024 · Q4(b)(i), Q4(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_11.pdf#page=8).
+Sources: [0478/12 · October/November 2024 · Q5(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_12.pdf#page=7); [0478/12 · October/November 2024 · Q5(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_12.pdf#page=8); [0478/13 · May/June 2024 · Q7(a), Q7(b), Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=8); [0478/11 · May/June 2025 · Q4(a)(i), Q4(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_11.pdf#page=7); [0478/12 · October/November 2023 · Q6](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_12.pdf#page=6); [0478/11 · October/November 2024 · Q4(b)(i), Q4(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_11.pdf#page=8).
 
 | Feature | Serial transmission | Parallel transmission |
 | --- | --- | --- |
@@ -223,12 +223,12 @@ Sources: [0478/12 · October/November 2025 · Q5(c)(ii), Q5(c)(iii)](https://pas
 
 #### What happens when a USB device is plugged in?
 
-This diagram summarises the automatic-configuration points.
+The computer detects the device and selects a suitable driver. When a USB scanner sends an image, the interface transfers the data in packets. Each serial lane carries bits in sequence.
 
 ```mermaid
 flowchart TD
     A[USB device connected] --> B[Device automatically detected]
-    B --> C[Driver automatically installed]
+    B --> C[Suitable driver loaded]
 ```
 
 #### Benefits of USB
@@ -285,8 +285,7 @@ In parallel transmission, bits may become **skewed**, meaning they arrive out of
 Sources: [0478/11 · May/June 2024 · Q9(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_11.pdf#page=11); [0478/12 · February/March 2024 · Q6(e)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_12.pdf#page=11); [0478/12 · February/March 2023 · Q5(c)(i), Q5(c)(ii), Q5(c)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_12.pdf#page=8); [0478/12 · May/June 2025 · Q3(c)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_12.pdf#page=11); [0478/11 · October/November 2023 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_11.pdf#page=6).
 
 #### Basic idea
-Parity check uses an extra bit called a **parity bit**.  
-The parity bit is added to each byte before transmission.
+A **parity bit** is an extra bit sent with a group of data bits. In these examples, it comes before an 8-bit data byte, so 9 bits are transmitted. Count all 9 bits when checking parity.
 
 There are two types:
 
@@ -297,24 +296,21 @@ There are two types:
 
 
 #### Even parity example
-| Data byte | Number of 1s | Parity bit needed | Final byte |
+| Data byte | 1s in data | Parity bit | Transmitted bits (9) |
 | --- | ---: | ---: | --- |
 | 10110010 | 4 | 0 | 010110010 |
 | 10110011 | 5 | 1 | 110110011 |
 
 
 #### Odd parity example
-| Data byte | Number of 1s | Parity bit needed | Final byte |
+| Data byte | 1s in data | Parity bit | Transmitted bits (9) |
 | --- | ---: | ---: | --- |
 | 10110010 | 4 | 1 | 110110010 |
 | 10110011 | 5 | 0 | 010110011 |
 
 
 #### Parity process template
-> A **parity bit** is added to each byte before transmission.  
-It is added to make the number of 1s **odd/even**, depending on the parity rule.  
-After transmission, the receiving device counts the number of 1s in each byte.  
-If the number of 1s does not match the chosen parity rule, an **error is detected**.
+> The sender chooses a **parity bit** so the total number of 1s is even for even parity or odd for odd parity. The receiver counts the 1s in each received group, **including its parity bit**. A mismatch with the agreed rule indicates an error.
 >
 
 #### Limitation of parity check
@@ -337,8 +333,8 @@ Sources: [0478/12 · February/March 2024 · Q6(e)(ii)](https://pastpapers.papaca
 #### What is parity block?
 A block of data is checked both:
 
-+ horizontally across each byte
-+ vertically down each bit position
++ horizontally across each data row, including its parity bit
++ vertically down each data column, including its bit from the parity byte
 
 A **parity byte** is added at the end for the vertical check.
 
@@ -435,6 +431,8 @@ Used in:
 + identification numbers
 
 #### Errors detected by check digit
+These are possible errors. Which ones the check catches depends on the calculation. A match alone cannot prove that the code was copied correctly.
+
 | Error type | Example |
 | --- | --- |
 | incorrect digit | 5327 instead of 5307 |
@@ -468,24 +466,18 @@ ARQ uses:
 #### Positive ARQ process
 ```mermaid
 flowchart TD
-    A[Sender sends data packet] --> B[Timer starts]
-    B --> C[Receiver checks data for errors]
-    C --> D{Error detected?}
-    D -->|No| E[Receiver sends positive acknowledgement]
-    E --> F[Sender sends next packet]
-    D -->|Yes| G[No acknowledgement or negative acknowledgement]
-    G --> H{Timeout reached?}
-    H -->|Yes| I[Sender resends packet]
-    H -->|No| J[Sender keeps waiting]
+    A[Send packet and start timer] --> B{Reply received?}
+    B -->|ACK| C[Continue to next packet]
+    B -->|NAK| D[Resend same packet and restart timer]
+    B -->|None| E{Timer expired?}
+    E -->|No| F[Keep waiting]
+    F --> B
+    E -->|Yes| D
+    D --> B
 ```
 
 #### Complete ARQ process
-> The sender sends the data and starts a **timer**.  
-The receiver checks the data for errors.  
-If no error is detected, the receiver sends a **positive acknowledgement**.  
-The sender then sends the next packet.  
-If an error is detected, a **negative acknowledgement** may be sent, or no acknowledgement is sent.  
-If no acknowledgement is received before **timeout**, the sender automatically **resends** the data.
+> The sender starts a **timer** when sending a packet. The receiver checks the packet for errors. If the check passes, it returns a positive acknowledgement (ACK). If an error is detected, it may return a negative acknowledgement (NAK) or stay silent. The sender moves on only when it receives the ACK. A NAK triggers an immediate retry. If no reply arrives before timeout, the sender retries even if the original packet arrived and only its ACK was lost. Each retry restarts the timer.
 >
 
 ---
@@ -494,7 +486,7 @@ If no acknowledgement is received before **timeout**, the sender automatically *
 
 ### 2.3.1 Why encryption is needed
 
-Sources: [0478/11 · May/June 2025 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_11.pdf#page=10); [0478/13 · October/November 2024 · Q2(g)(i), Q2(g)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_13.pdf#page=5); [0478/12 · October/November 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_12.pdf#page=7); [0478/12 · May/June 2024 · Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_12.pdf#page=4).
+Sources: [0478/11 · May/June 2025 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_11.pdf#page=10); [0478/13 · October/November 2024 · Q2(g)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_13.pdf#page=5); [0478/13 · October/November 2024 · Q2(g)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_13.pdf#page=6); [0478/12 · October/November 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_12.pdf#page=7); [0478/12 · May/June 2024 · Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_12.pdf#page=4).
 
 Encryption is used to protect data during transmission.
 
@@ -630,11 +622,7 @@ If they do not match, an error is detected and the data is requested again.
 ---
 
 ### Template 5 — ARQ
-> The sender sends data and starts a timer.  
-The receiver checks the data for errors.  
-If no error is found, a positive acknowledgement is sent.  
-If an error is found, a negative acknowledgement may be sent or no acknowledgement is sent.  
-If no acknowledgement is received before timeout, the sender resends the data.
+> Send the packet and start the timer. On ACK, move on. On NAK, resend the same packet immediately. With no reply, wait until timeout and resend. Restart the timer on each retry.
 >
 
 ---
@@ -686,20 +674,29 @@ Only the receiver’s private key can decrypt the cipher text back into plain te
 
 ## Targeted Syllabus Drill
 
+**Received block for Question 4.** The sender used even parity. Exactly one data bit changed in transit. Columns 1 to 8 run from left to right. The last row is the parity byte.
+
+| Row | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Row parity bit |
+|---|---|---|---|---|---|---|---|---|---|
+| A | 1 | 0 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
+| B | 1 | 0 | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| C | 0 | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 1 |
+| Parity byte | 0 | 1 | 0 | 1 | 1 | 0 | 0 | 1 | — |
+
 1. Distinguish simplex, half-duplex and full-duplex transmission and give one suitable use for each. **[6]**
-2. Describe what happens when a USB device is connected, then state one benefit and one drawback of USB. **[4]**
+2. Describe how a computer recognises a USB scanner and how the image data reaches the computer. State one benefit and one drawback of USB. **[4]**
 3. Explain why transmitted data is checked for errors, naming the three possible effects of interference specified by the syllabus. **[4]**
-4. Describe how an even-parity block uses row parity and a parity byte to detect an error. **[4]**
-5. Explain how acknowledgement, negative acknowledgement and timeout can cause ARQ to continue or retransmit data. **[4]**
+4. Explain how the sender set the row parity bits and the parity byte. Use both checks on the received block above to locate the changed data bit. Show your counts. **[4]**
+5. A sender transmits packet 7 at time 0 ms. Its ARQ timeout is 20 ms. A NAK arrives at 8 ms, then there is silence until an ACK for packet 7 at 32 ms. Explain how the timer is used, when and why packet 7 is resent, and which packet is sent next. Assume each transmission starts immediately when due. **[4]**
 6. Explain the purpose of encryption during transmission, then distinguish symmetric from asymmetric encryption. **[5]**
 
 ### Targeted Syllabus Drill Answers
 
 1. Simplex sends in one direction only, for example a sensor sending readings **[2]**; half-duplex sends in both directions but not simultaneously, for example a walkie-talkie **[2]**; full-duplex sends in both directions simultaneously, for example a phone call **[2]**. **[6]**
-2. The computer detects/recognises the device and loads or requests its driver so data can be transferred **[2]**; one benefit such as automatic detection, common standard, power supply or multiple transfer rates **[1]**; one drawback such as limited cable length, port count or transfer rate compared with a suitable alternative **[1]**. **[4]**
+2. The computer detects the scanner and loads its driver **[1]**. Image data travels serially, one bit after another on each lane **[1]**. A common interface lets many peripherals use the same port **[1]**. Cable length limits where the scanner can be placed **[1]**. **[4]**
 3. Interference can change transmitted data, so the receiver may not receive the original **[1]**; it can cause data loss, data gain and data change **[3]**. **[4]**
-4. A parity bit is added to each row/byte so its number of `1` bits is even **[1]**; vertical parity is calculated for each bit position **[1]**; these vertical bits form a parity byte **[1]**; the receiver checks both directions and a parity mismatch detects an error **[1]**. **[4]**
-5. A correct packet produces a positive acknowledgement so transmission can continue **[1]**; an erroneous packet can produce a negative acknowledgement **[1]**; the sender starts a timer and retransmits if the acknowledgement is not received before timeout **[2]**. **[4]**
+4. The sender adds one bit to each data row to make its count of `1` bits even **[1]**. The eight bits of the parity byte each make the corresponding data column even **[1]**. Row B has seven `1` bits including its row parity bit **[1]**. Column 5 has three including its parity bit, so the error is at B5 **[1]**. Changing that `1` back to `0` restores both counts to even. **[4]**
+5. Start the timer at 0 ms and restart it with each retry **[1]**. On NAK at 8 ms, resend packet 7 immediately **[1]**. With no reply, the new timer expires at 8 + 20 = 28 ms, so resend packet 7 then **[1]**. On ACK at 32 ms, move on to packet 8 **[1]**. **[4]**
 6. Encryption makes intercepted data unreadable without the correct key **[2]**; symmetric encryption uses the same shared key to encrypt and decrypt **[1]**; asymmetric encryption uses a public/private key pair **[1]**, with the private key kept secret for decryption in the described process **[1]**. **[5]**
 
 ---
@@ -726,7 +723,7 @@ The worked calculations, process templates and scenario answers above model the 
 3. State one reason why packets may arrive out of order. `[1]`  
 4. State one difference between serial and parallel transmission. `[1]`  
 5. What two things are used in ARQ? `[2]`  
-6. State how a check digit is used to detect a data-entry error. `[1]`
+6. A library card number uses the units digit of the sum of its first three digits as its final check digit. For the entry `5826`, show the check and decide whether to accept the entry. `[1]`
 
 ## Quick Check Answers
 1. Header, payload, trailer.  
@@ -734,13 +731,14 @@ The worked calculations, process templates and scenario answers above model the 
 3. Each packet can take a different route.  
 4. Serial sends one bit at a time; parallel sends multiple bits at the same time.  
 5. Acknowledgement and timeout.  
-6. The check digit is recalculated from the entered digits and compared with the entered/stored check digit; a mismatch indicates an entry error.
+6. `5 + 8 + 2 = 15`. The calculated check digit 5 differs from the entered 6, so reject the entry. The comparison and decision are both required.
 
 ---
 
 ## 20-Mark Exam Practice
 
 **Total: 20 marks**
+
 ---
 
 ### Question 1 — Packet switching `[5]`
@@ -749,6 +747,7 @@ A student sends a large video file to a friend over the internet.
 (a) Explain why the file is divided into packets. `[1]`
 
 (b) Describe the structure of one packet. `[2]`
+
 (c) Describe how packet switching delivers and reconstructs the file. `[2]`
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
@@ -763,7 +762,7 @@ A student sends a large video file to a friend over the internet.
 ---
 
 ### Question 2 — Transmission method `[4]`
-A sensor sends temperature readings to a microprocessor in an automated greenhouse. The microprocessor does not need to send data back to the sensor.
+A sensor sends one short temperature reading per minute to a microprocessor in an automated greenhouse. The microprocessor does not need to send data back to the sensor.
 
 (a) Explain why serial simplex transmission is suitable. `[3]`
 
@@ -772,27 +771,23 @@ A sensor sends temperature readings to a microprocessor in an automated greenhou
 <span id="question-2-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 2 Indicative Marking Points
-**(a)** Any three: serial sends one bit at a time; uses one data channel; is sufficient for small readings; has less skew/crosstalk; simplex is appropriate because readings travel only from sensor to microprocessor. `[3]`
+**(a)** Serial transmission sends one bit at a time over one data channel `[1]`. This can easily carry one short reading per minute `[1]`. Simplex is suitable because readings travel only from the sensor to the microprocessor and no reply is needed `[1]`.
 
 **(b)** One valid benefit, such as automatic device recognition, a common standard connector, high transfer rate, or support for plug-and-play. `[1]`
 
 ---
 
 ### Question 3 — Checksum `[5]`
-Describe how checksum is used to detect errors after data transmission.
+Describe how a checksum is used to detect transmission errors.
 
 <span id="question-3-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 3 Indicative Marking Points
-+ Checksum is calculated from the data.
-+ An algorithm is used.
-+ Checksum value is transmitted with the data.
-+ Receiver recalculates checksum from received data.
-+ Two checksum values are compared.
-+ If values do not match, error is detected.
-+ Data is requested again / resent.
-
-Max 5.
++ The sender calculates a checksum from the original data. `[1]`
++ The sender transmits the checksum with the data. `[1]`
++ The receiver uses the same algorithm to calculate a checksum from the received data. `[1]`
++ The receiver compares its result with the transmitted checksum. `[1]`
++ Different values indicate a transmission error. `[1]`
 
 ---
 
@@ -804,25 +799,21 @@ Describe how parity check works.
 <span id="question-4-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 4 Indicative Marking Points
-+ A parity bit is added to each byte.
-+ It makes the number of 1s even.
-+ The receiver counts/checks the number of 1s in each byte.
-+ If the number of 1s is odd, an error is detected.
++ The sender adds a parity bit to each group of data bits. `[1]`
++ It chooses the bit to make the total number of 1s even. `[1]`
++ The receiver counts the 1s in each group, including the parity bit. `[1]`
++ An odd count indicates an error. `[1]`
 
 ---
 
 ### Question 5 — Encryption `[2]`
-Explain why asymmetric encryption is secure.
+Explain how asymmetric encryption keeps a message confidential during transmission.
 
 <span id="question-5-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 5 Indicative Marking Points
-Any two:
-
-+ It uses a public key and a private key.
-+ Data encrypted with the public key cannot be decrypted with the public key.
-+ Only the receiver’s private key can decrypt the data.
-+ The private key is not shared.
++ The sender encrypts the message with the receiver's public key. `[1]`
++ Decryption requires the matching private key, which the receiver keeps secret. `[1]`
 
 ---
 

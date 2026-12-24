@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 330" role="img" aria-labelledby="title description">
+  <title id="title">Warning circuit</title>
+  <desc id="description">A and B enter a NAND gate. A also enters a NOT gate. Its output and C enter an OR gate. The NAND and OR outputs enter an AND gate to produce W.</desc>
+  <rect width="712" height="330" fill="#fff"/>
+  <g fill="none" stroke="#172e48" stroke-width="4" stroke-linejoin="round">
+    <path d="M45 58H158 M45 112H158 M95 112V205H155 M45 261H311.4"/>
+    <circle cx="95" cy="112" r="4.5" fill="#172e48"/>
+    <path d="M158 35H235A50 50 0 0 1 235 135H158Z"/>
+    <circle cx="293" cy="85" r="8"/>
+    <path d="M155 175L226 205 155 235Z"/>
+    <circle cx="234" cy="205" r="8"/>
+    <path d="M242 205H311.4 M295 167Q335 233 295 299Q370 299 423 233Q370 167 295 167Z"/>
+    <path d="M301 85H458V140H500 M423 233H458V188H500"/>
+    <path d="M500 116H565A48 48 0 0 1 565 212H500Z M613 164H660"/>
+  </g>
+  <g fill="#172e48" font-family="system-ui, sans-serif" font-size="25" font-weight="bold">
+    <text x="12" y="67">B</text>
+    <text x="12" y="121">A</text>
+    <text x="12" y="270">C</text>
+    <text x="672" y="173">W</text>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # AS 9618 Chapter 4: Processor Fundamentals
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -525,7 +525,7 @@ J --> K[Return to previous process]
 
 ## Processor Performance
 
-Sources: [9618/11 · October/November 2023 · Q5(c)(i), Q5(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_11.pdf#page=7); [9618/11 · May/June 2025 · Q6(a)(ii), Q6(a)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_11.pdf#page=10); [9618/12 · May/June 2023 · Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_12.pdf#page=7); [9618/11 · October/November 2025 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=10); [9618/12 · October/November 2025 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=5).
+Sources: [9618/11 · October/November 2023 · Q5(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_11.pdf#page=7); [9618/11 · October/November 2023 · Q5(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_11.pdf#page=8); [9618/11 · May/June 2025 · Q6(a)(ii), Q6(a)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_11.pdf#page=10); [9618/12 · May/June 2023 · Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_12.pdf#page=7); [9618/11 · October/November 2025 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=10); [9618/12 · October/November 2025 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=5).
 
 ### Factors affecting performance
 
@@ -599,7 +599,7 @@ A presentation computer must send picture and sound to a modern projector throug
 
 ## Assembly Language
 
-Sources: [9618/12 · May/June 2025 · Q7(a)(i), Q7(a)(ii), Q7(a)(iii), Q7(b)(i), Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_12.pdf#page=12); [9618/13 · May/June 2025 · Q5(a)(i), Q5(a)(ii), Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_13.pdf#page=9); [9618/11 · October/November 2023 · Q8(b)(i), Q8(b)(ii), Q8(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_11.pdf#page=10); [9618/12 · October/November 2023 · Q9(a), Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=10); [9618/13 · May/June 2024 · Q3(a), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=4).
+Sources: [9618/12 · May/June 2025 · Q7(a)(i), Q7(a)(ii), Q7(a)(iii), Q7(b)(i), Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_12.pdf#page=12); [9618/13 · May/June 2025 · Q5(a)(i), Q5(a)(ii), Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_13.pdf#page=9); [9618/11 · October/November 2023 · Q8(b)(i), Q8(b)(ii), Q8(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_11.pdf#page=10); [9618/12 · October/November 2023 · Q9(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=10); [9618/12 · October/November 2023 · Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=11); [9618/13 · May/June 2024 · Q3(a), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=4).
 
 ### Assembly language vs machine code
 
@@ -655,6 +655,8 @@ ADD #5
 
 ### Current example instruction set
 
+In this example instruction set, `ACC` is the only general-purpose working register available to the programmer. The architecture section classifies it by its dedicated role in arithmetic and logic.
+
 | Instruction | Effect |
 | --- | --- |
 | `LDM #n` | load the immediate denary value `n` into ACC |
@@ -672,13 +674,21 @@ ADD #5
 | `CMI address` | compare ACC with the value reached through indirect addressing |
 | `JPE address` | jump when the preceding comparison was true |
 | `JPN address` | jump when the preceding comparison was false |
-| `IN` | input a character and store its character code in ACC |
-| `OUT` | output the character represented by the code in ACC |
+| `IN` | read one character and place its ASCII code in ACC |
+| `OUT` | display the character whose ASCII code is held in ACC |
 | `LSL #n` | logically shift ACC left by `n` places; zeros enter at the right and outgoing left bits are lost |
 | `LSR #n` | logically shift ACC right by `n` places; zeros enter at the left and outgoing right bits are lost |
 | `END` | return control to the operating system |
 
-Binary and hexadecimal immediate operands may be shown in the form defined by the question. An address may be absolute or symbolic.
+An immediate operand supplies a value. The prefixes `#`, `B` and `&` indicate denary, binary and hexadecimal respectively. For example, `#65`, `B01000001` and `&41` represent the same value. If `IN` reads `A`, ACC becomes 65. After `INC ACC`, `OUT` displays `B`.
+
+An address may be absolute or symbolic. With bitwise `AND`, `OR` and `XOR`, distinguish a literal mask from the contents at an address. Starting each time with ACC = `&2C` and memory location 8 holding `&04`:
+
+| Operation | Immediate mask | Mask from memory |
+| --- | --- | --- |
+| Test | `AND #8` gives `&08` | `AND 8` gives `&04` |
+| Set | `OR B00000010` gives `&2E` | `OR 8` gives `&2C` |
+| Toggle | `XOR &20` gives `&0C` | `XOR 8` gives `&28` |
 
 ---
 
@@ -704,7 +714,7 @@ The operand is the actual value.
 
 + **literal value**
 + **actual value**
-+ `#`
++ A constant such as `#10`, `B00001010` or `&0A` supplies the value 10. Check the whole operand and the operation. In `LDD BUFFER`, `BUFFER` is a symbolic address even though it starts with B.
 
 ---
 
@@ -792,13 +802,13 @@ The contents of memory address 23 are loaded into ACC.
 
 The operand gives an **offset from a base address**. If the base is the program counter, the effective address is PC + offset; use the base stated in the question.
 
-Example:
+Example in a question that specifies PC-relative jumps:
 
 ```text
 JMP +4
 ```
 
-means jump to an address relative to current program counter.
+The target is the stated PC value plus 4. An ordinary `JMP label` in the example instruction set gives a named target.
 
 #### Used for
 
@@ -1153,14 +1163,14 @@ For a cyclic right shift, each bit leaving the right end re-enters at the left. 
 
 ### Worked monitor-and-control mask
 
-Suppose ACC stores eight sensor flags and bit 2 is a door sensor while bit 3 controls an alarm.
+Suppose ACC stores eight sensor flags. Bit 2 is a door sensor and bit 3 controls an alarm. Number bits from 0 on the right. Start each operation with the original byte.
 
 1. Test the door with `ACC AND 00000100`; a non-zero result means the door is open.
 2. Set the alarm with `ACC OR 00001000`.
 3. Clear the alarm with `ACC AND 11110111`.
 4. Toggle the alarm with `ACC XOR 00001000`.
 
-The mask preserves unrelated bits. A monitor-only program may test and report bit 2; a control program can use that result to set or clear the actuator bit.
+Testing with AND clears every other bit in the result. Save or reload the original byte before changing the alarm. For `10110110` the test produces `00000100`. Setting the alarm on the original byte gives `10111110`, keeping all other flags intact.
 
 ---
 
@@ -1293,11 +1303,11 @@ Template:
 
 | Clue | Addressing mode |
 | --- | --- |
-| operand starts with `#` | immediate |
-| operand is a memory address | direct |
-| operand points to address that stores another address | indirect |
-| operand + IX | indexed |
-| operand is offset from PC | relative |
+| the instruction uses a literal value, e.g. `#8`, `B00000010` or `&20` | immediate |
+| the instruction accesses the stated address itself | direct |
+| the instruction reads an address from the stated location, then uses that address | indirect |
+| the instruction adds IX to a base address | indexed |
+| the instruction adds a displacement to the specified base, such as PC | relative |
 
 ---
 
@@ -1329,15 +1339,19 @@ PC->>PC: increment
 
 ### Assembly addressing modes
 
+Read the opcode and operand together. The diagram covers the five modes above. For example, if location 23 contains 21 and location 21 contains 7, `LDD 23` loads 21 but `LDI 23` loads 7. The opcode determines whether to follow the second address.
+
 ```mermaid
 flowchart TD
-A["Operand"] --> B{"Starts with #?"}
-B -- Yes --> C["Immediate addressing<br/>operand is actual value"]
-B -- No --> D{"Uses IX?"}
-D -- Yes --> E["Indexed addressing<br/>address = operand + IX"]
-D -- No --> F{"Operand stores another address?"}
-F -- Yes --> G["Indirect addressing<br/>ACC = Memory(Memory(address))"]
-F -- No --> H["Direct addressing<br/>ACC = Memory(address)"]
+A["Read the instruction definition"] --> B{"Uses a literal as data?"}
+B -- Yes --> C["Immediate<br/>use the value itself"]
+B -- No --> D{"Adds IX to an address?"}
+D -- Yes --> E["Indexed<br/>base address + IX"]
+D -- No --> F{"Uses a relative offset?"}
+F -- Yes --> G["Relative<br/>stated base + offset"]
+F -- No --> H{"Reads a second address<br/>from memory?"}
+H -- Yes --> I["Indirect<br/>follow the stored address"]
+H -- No --> J["Direct<br/>use the given address"]
 ```
 
 ### Bit mask selection
@@ -1365,7 +1379,8 @@ E --> H[Selected bit changes]
 4. Select USB, HDMI or VGA for each requirement: a general-purpose hot-pluggable peripheral; digital video with audio; connection to an older analogue monitor. Justify each choice. **[6]**
 5. Use register-transfer notation to describe a complete fetch, decode and execute cycle. **[8]**
 6. Name the five required instruction groups, then state the effect of every instruction in this example set: `LDM`, `LDD`, `LDI`, `LDX`, `LDR`, `MOV`, `STO`, `ADD`, `SUB`, `INC`, `DEC`, `JMP`, `CMP`, `CMI`, `JPE`, `JPN`, `IN`, `OUT`, `END`. **[24]**
-7. Starting with the 8-bit pattern `10110011`, give the result of: logical left by one; logical right by one; arithmetic left by one; arithmetic right by one; cyclic left by one; cyclic right by one. Then use an AND mask to test bit 2 and an OR mask to set bit 3. **[10]**
+7. For each operation, start again with the 8-bit pattern `10110011`, give the result of: logical left by one; logical right by one; arithmetic left by one; arithmetic right by one; cyclic left by one; cyclic right by one. In a pump controller, bit 5 is 1 when the tank is full and bit 6 switches on a warning lamp. Number bits from 0 on the right. Use an AND mask to determine whether the tank is full. Start again with the original byte and use an OR mask to switch on the lamp. Show each mask and result. **[10]**
+8. Explain the stored-program concept in a Von Neumann computer. State what is stored together and how this lets the computer perform a different task. **[2]**
 
 ### Targeted Syllabus Drill Answers
 
@@ -1387,7 +1402,8 @@ E --> H[Selected bit changes]
    ```
 
 6. Groups: data movement; input/output; arithmetic; unconditional/conditional; compare **[5]**. Effects **[19]**: `LDM` loads an immediate value into ACC; `LDD` loads a directly addressed value; `LDI` follows a stored address and loads the indirectly addressed value; `LDX` loads from address plus IX; `LDR` loads an immediate value into IX; `MOV` copies ACC to the named register; `STO` stores ACC; `ADD` adds to ACC; `SUB` subtracts from ACC; `INC` adds one to ACC/IX; `DEC` subtracts one; `JMP` jumps unconditionally; `CMP` compares ACC with a direct/immediate operand; `CMI` compares ACC with an indirectly addressed value; `JPE` jumps after a true comparison; `JPN` jumps after a false comparison; `IN` inputs a character code to ACC; `OUT` outputs the character whose code is in ACC; `END` returns control to the OS. **[24]**
-7. Logical left: `01100110`; logical right: `01011001`; arithmetic left: `01100110`; arithmetic right: `11011001`; cyclic left: `01100111`; cyclic right: `11011001` **[6]**. `10110011 AND 00000100 = 00000000`, so bit 2 is clear **[2]**. `10110011 OR 00001000 = 10111011`, so bit 3 is set **[2]**. **[10]**
+7. Logical left: `01100110`; logical right: `01011001`; arithmetic left: `01100110` (signed overflow because −154 is out of range); arithmetic right: `11011001`; cyclic left: `01100111`; cyclic right: `11011001` **[6]**. Test with `AND 00100000` **[1]**. The result is `00100000`, so the tank is full **[1]**. Use `OR 01000000` **[1]** on the original byte to get `11110011`, switching on the lamp without changing any other bit **[1]**. **[10]**
+8. Main memory holds both program instructions and data **[1]**. The processor can fetch and execute a different set of stored instructions without rewiring the hardware **[1]**. **[2]**
 
 ## Required Ideas and Exam Language
 
@@ -1417,7 +1433,7 @@ The worked calculations, process templates and scenario answers above model the 
 7. In `LDX 20`, if IX = 3, what effective address is used? [1]  
 8. If the PC contains `120` and a relative branch has operand `-8`, state the target address. [1]
 9. What bitwise operation is commonly used to test a bit using a mask? [1]  
-10. ACC contains `10110110`. State the result after `LSR #2`. [1]
+10. ACC contains `11010111`. State the result after `LSR #3`. [1]
 
 ## Quick Check Answers
 
@@ -1430,7 +1446,7 @@ The worked calculations, process templates and scenario answers above model the 
 7. 23.  
 8. `112`.
 9. AND.  
-10. `00101101`.
+10. `00011010`.
 
 ---
 
@@ -1472,7 +1488,7 @@ The worked calculations, process templates and scenario answers above model the 
 
 ### Question 2: Two-pass assembly and trace [7]
 
-(a) A two-pass assembler receives this source program. Apply the two passes. [3]
+(a) A two-pass assembler receives this source program.
 
 ```text
 00  JMP START
@@ -1578,19 +1594,12 @@ ACC = 15 [1]
 (b) A sensor byte is stored in ACC:
 
 ```text
-ACC = 10110110
+ACC = 11001011
 ```
 
-Bit 2 represents whether a door is open. A value of 1 means open.  
-Use the mask:
+Bit 4 indicates whether a door is open. Number the bits from 0 at the right. A value of 1 means open. Give a mask and show how to use it to determine the state of this door. [2]
 
-```text
-00000100
-```
-
-Explain how the system can test whether the door is open. [2]
-
-(c) ACC contains `11110100`. Give the result of a logical right shift by two and an arithmetic right shift by two. Explain the difference. [2]
+(c) ACC contains `10011010`. Give the result of a logical right shift by two and an arithmetic right shift by two. Explain the difference. [2]
 
 <span id="question-3-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -1600,10 +1609,10 @@ Explain how the system can test whether the door is open. [2]
 
 (b)
 
-+ AND ACC with mask `00000100` to isolate bit 2 [1]
-+ result is non-zero / `00000100`, so bit 2 is 1 and the door is open [1]
++ AND ACC with `00010000` to isolate bit 4 [1]
++ `11001011 AND 00010000 = 00000000`, so the door is closed [1]
 
-(c) Logical right gives `00111101` [1]; arithmetic right gives `11111101` because it copies the original sign bit rather than inserting zeros [1].
+(c) Logical right gives `00100110` [1]. Arithmetic right gives `11100110` because it copies the sign bit into the two vacated positions [1].
 
 ---
 

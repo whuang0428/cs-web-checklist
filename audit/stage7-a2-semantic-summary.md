@@ -9,6 +9,8 @@
 
 ## Authority used
 
+The list below records the original audit. On 2026-12-23 the register's syllabus references were updated to Version 3. The change list on page 48 identifies a web link update on page 43. The original findings, repairs and audit dates are unchanged. See the [previous source identity](stage10-final-acceptance.md#syllabus-history).
+
 - Cambridge International AS & A Level Computer Science 9618 syllabus for 2027–2029, Version 2.
 - Cambridge 9618 Pseudocode Guide for Teachers for 2027–2029, Version 1.
 - Public Cambridge mark schemes for Papers 31 and 41, May/June 2024.

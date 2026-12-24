@@ -1,6 +1,6 @@
 # AS 9618 Chapter 6: Security, Privacy and Data Integrity
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -77,7 +77,7 @@ Use this overview to distinguish key terms, match controls, verify input and pro
 <span lang="zh-CN">安全、隐私和完整性关注的问题不同，不能互换。</span>
 
 - Security protects systems and data from unauthorised access, damage or misuse.
-- Privacy controls who may access personal or sensitive information.
+- Privacy covers who may collect, use or share personal data and for what purpose.
 - Integrity means data remains accurate, complete and changed only when authorised.
 
 **Exam cue:** Define the term named in the question before applying it.
@@ -118,19 +118,19 @@ Use this overview to distinguish key terms, match controls, verify input and pro
 
 ### Security vs Privacy vs Integrity
 
-Sources: [9618/12 · October/November 2023 · Q5(a), Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=5); [9618/13 · October/November 2023 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=8).
+Sources: [9618/12 · October/November 2023 · Q5(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=5); [9618/12 · October/November 2023 · Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=6); [9618/13 · October/November 2023 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=8).
 
 | Term | Meaning | Simple student version |
 | --- | --- | --- |
 | **Security** | protecting data/system from unauthorised access, damage or misuse | <span lang="zh-CN">防止别人乱进</span>、<span lang="zh-CN">乱改</span>、<span lang="zh-CN">乱偷</span> |
-| **Privacy** | controlling who can see personal/sensitive data | <span lang="zh-CN">个人信息不要被不该看的人看到</span> |
+| **Privacy** | appropriate collection, access, use and sharing of personal data | <span lang="zh-CN">个人资料能否用于这个目的</span> |
 | **Integrity** | data remains accurate, complete and unchanged unless authorised | <span lang="zh-CN">数据是准确</span>、<span lang="zh-CN">完整</span>、<span lang="zh-CN">没有被乱改的</span> |
 
 #### Exam-style phrasing
 
 > **Security** protects data and computer systems from unauthorised access / damage / misuse.
 
-> **Privacy** ensures personal or sensitive data is only accessed by authorised people.
+> **Privacy** concerns how personal information is collected, used and shared. Permission to view an appointment to arrange care does not automatically permit using that information for advertising.
 
 > **Integrity** means data is accurate, complete and has not been altered accidentally or maliciously.
 
@@ -423,7 +423,7 @@ Examples:
 
 ## Threats to Computer and Data Security
 
-Sources: [9618/13 · October/November 2023 · Q8(b), Q8(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=8); [9618/12 · October/November 2025 · Q5(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=8); [9618/12 · October/November 2023 · Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=6); [9618/11 · October/November 2025 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=13).
+Sources: [9618/13 · October/November 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=8); [9618/13 · October/November 2023 · Q8(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=9); [9618/12 · October/November 2025 · Q5(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=8); [9618/12 · October/November 2023 · Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=6); [9618/11 · October/November 2025 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=13).
 
 ### Malware
 
@@ -581,7 +581,7 @@ If age `26` is typed as `62`, range check may accept it because `62` is still re
 
 ## Validation Methods
 
-Sources: [9618/23 · October/November 2025 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_23.pdf#page=11); [9618/21 · October/November 2025 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=12); [9618/12 · May/June 2023 · Q2(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_12.pdf#page=4); [9618/23 · May/June 2023 · Q2(b)(i), Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_23.pdf#page=3); [9618/13 · May/June 2023 · Q4(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=7); [9618/13 · October/November 2025 · Q7(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=12).
+Sources: [9618/23 · October/November 2025 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_23.pdf#page=11); [9618/23 · October/November 2025 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_23.pdf#page=12); [9618/21 · October/November 2025 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=12); [9618/21 · October/November 2025 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=13); [9618/12 · May/June 2023 · Q2(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_12.pdf#page=4); [9618/23 · May/June 2023 · Q2(b)(i), Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_23.pdf#page=3); [9618/13 · May/June 2023 · Q4(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=7); [9618/13 · October/November 2025 · Q7(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=12).
 
 ### Range check
 
@@ -829,7 +829,7 @@ sequenceDiagram
     R->>R: Recalculate checksum from received data
     R->>R: Compare recalculated checksum with received checksum
     alt Values match
-        R->>R: Data is accepted / verified
+        R->>R: No error detected by this check
     else Values do not match
         R->>S: Request retransmission
     end
@@ -837,7 +837,7 @@ sequenceDiagram
 
 #### Exam-style answer
 
-> The sender calculates a checksum from the data and sends it with the data. The receiver performs the same calculation on the received data. The receiver compares the calculated checksum with the transmitted checksum. If they match, the data is verified; if they differ, an error is detected and the data may be retransmitted.
+> The sender calculates a checksum from the data block and sends both. The receiver recalculates the checksum and compares it with the received value. A mismatch indicates an error and the receiver can request retransmission. A match means this check detected no error. Different blocks can give the same checksum.
 
 ---
 
@@ -848,7 +848,7 @@ sequenceDiagram
 | Topic | Keywords / phrases |
 | --- | --- |
 | Security | unauthorised access, damage, misuse, protect system/data |
-| Privacy | personal data, sensitive data, authorised users only |
+| Privacy | personal data, permitted purpose, appropriate use and disclosure |
 | Integrity | accurate, complete, consistent, not altered |
 | Authentication | verifies identity, user is who they claim to be |
 | Biometrics | fingerprint, face, iris, biological feature, stored template |
@@ -885,7 +885,7 @@ sequenceDiagram
 | Question type | Weak answer | Better answer |
 | --- | --- | --- |
 | Security definition | "data is safe" | "data/system protected from unauthorised access, damage or misuse" |
-| Privacy definition | "secure data" | "personal/sensitive data only accessed by authorised users" |
+| Privacy definition | "secure data" | "controls how personal information is collected, used and shared" |
 | Integrity definition | "data is private" | "data is accurate, complete, consistent and not altered" |
 | Firewall | "stops viruses" | "monitors/filter traffic and blocks unauthorised access using rules" |
 | Encryption | "stops hackers getting data" | "scrambles data so intercepted data cannot be understood without key" |
@@ -908,10 +908,10 @@ sequenceDiagram
 | Bank protects customer data from outside attackers | firewall filters traffic, blocks unauthorised access, encryption protects intercepted data |
 | User logs into online account | username identifies user; password/biometric authenticates user |
 | Staff should not see all customer records | use access rights; users only access data needed for their role |
-| Data sent between banks | use checksum / parity check to verify transfer; use encryption for confidentiality |
+| Data sent between banks | use a checksum or parity check to detect transfer errors, and encryption for confidentiality |
 | Email asks user to click link and enter card details | phishing; fake email; steals confidential information |
 | User types correct URL but reaches fake site | pharming; redirection; captures data |
-| A form requires age over 16 | range check / limit check |
+| A form requires age over 16 | limit check on the lower bound only |
 | Email must contain `@` | format check |
 | UserID must exist before adding score | existence check |
 | Password field cannot be blank | presence check |
@@ -927,19 +927,32 @@ sequenceDiagram
 
 ## Targeted Syllabus Drill
 
-1. For a networked organisation, explain the protective purpose of user accounts, passwords, digital signatures, biometrics, a firewall, anti-virus software, anti-spyware and encryption. **[8]**
+1. Two people share a standalone laptop used offline. Explain how local user accounts, passwords, biometrics and encryption can protect their files. A networked office exchanges signed documents. Explain how digital signatures, a firewall, anti-virus software and anti-spyware help there. **[8]**
 2. Explain the risk created by each threat and give a suitable restriction/control: virus, spyware, hacker, phishing and pharming. **[10]**
-3. Select and apply an appropriate validation check for each case: an integer from 1 to 12 inclusive; a code of exactly eight characters; a field that cannot be empty; an entered product code that must already be stored; an identifier with a calculated final digit; a value that must be at least 18; a date written as `DD/MM/YYYY`. Name all seven checks. **[7]**
+3. For each row, name the validation check and decide whether to accept or reject the sample. **[7]**
+
+   | Rule | Sample |
+   | --- | --- |
+   | Integer from 1 to 12 inclusive | `13` |
+   | Code of exactly eight characters | `ZP154209` |
+   | Required field | Empty string |
+   | Product must exist in the list `P40`, `P41` | `P04` |
+   | Last digit must equal the units digit of the sum of the first three digits | `2518` |
+   | Value must be at least 18 | `18` |
+   | Date must follow `DD/MM/YYYY` | `31-01-2027` |
 4. Distinguish a range check from a limit check, and distinguish validation from verification. Explain why passing validation does not prove that data is correct. **[5]**
-5. Explain visual checking and double entry during data entry. Then explain how a parity byte/block and a checksum can detect transfer errors. **[8]**
+5. Apply each verification method and explain what the result shows. **[8]**
+   - Compare the original code `XR58` visually with the entry `XR85`. Two independent entries of a second code are `PD4` and `P04`. What action should follow?
+   - A block uses even parity on every row and column. The last column and last row hold parity bits. Received rows from top to bottom are `1010`, `1110`, `1001`, `1111`. Number columns from 1 on the left. Assuming one bit changed, locate and correct it, then verify the repair.
+   - The sender attaches the units digit of the sum of three values as a checksum. The receiver gets values `7, 5, 3` with checksum `4`. Recalculate and compare. Would a matching result guarantee correct data?
 
 ### Targeted Syllabus Drill Answers
 
-1. User accounts identify users and support individual permissions/auditing **[1]**; passwords authenticate using a secret **[1]**; digital signatures authenticate origin and reveal alteration **[1]**; biometrics authenticate a measured physical/behavioural characteristic **[1]**; a firewall filters network traffic using rules **[1]**; anti-virus scans for/prevents/removes viruses and other detected malware **[1]**; anti-spyware detects/blocks software that secretly collects data **[1]**; encryption makes captured data unreadable without the key **[1]**. **[8]**
+1. **Standalone laptop:** separate local accounts restrict which files each person can open **[1]**. A password checks knowledge of the account secret **[1]**. A fingerprint check compares a physical feature with the enrolled template before granting access **[1]**. Encryption keeps files unreadable without the key if the drive is removed **[1]**. **Networked office:** a valid digital signature checked against the sender's trusted public key helps verify origin and detect changes **[1]**. A firewall filters network traffic by rule **[1]**. Anti-virus software scans received files and quarantines detected malware **[1]**. Anti-spyware detects or blocks software that secretly collects staff data **[1]**. **[8]**
 2. Virus: malicious code infects/changes files, restricted by current anti-virus scanning and controlled software/media **[2]**. Spyware: secretly captures activity/data, restricted by anti-spyware, patching and least privilege **[2]**. Hacker: attempts unauthorised access, restricted by strong authentication, access rights and firewall rules **[2]**. Phishing: a deceptive message/site obtains credentials, restricted by user checking/training, filtering and multi-factor authentication **[2]**. Pharming: redirection sends a valid-looking request to a false site, restricted by secure DNS/configuration, certificate checking and patched network software **[2]**. **[10]**
-3. `1..12`: range check **[1]**; exactly eight characters: length check **[1]**; non-empty: presence check **[1]**; value already stored: existence check **[1]**; calculated final digit: check digit **[1]**; at least 18: limit check **[1]**; `DD/MM/YYYY`: format check **[1]**. **[7]**
+3. One mark per correct check **and** decision. In order, range rejects 13, length accepts eight characters, presence rejects the empty string, existence rejects `P04`, the check digit accepts `2518` because `2 + 5 + 1 = 8`, the lower limit accepts 18, and format rejects hyphens where slashes are needed. **[7]**
 4. A range check tests both a lower and upper boundary; a limit check tests one boundary **[2]**. Validation tests whether data follows defined rules/is reasonable, while verification checks whether it was copied or transferred accurately **[2]**. An incorrect value can still satisfy every validation rule **[1]**. **[5]**
-5. A visual check compares the entered value with the source **[1]**; double entry records it independently twice and compares the results **[1]**. For block parity, each row/byte has a parity bit and vertical column checks form an additional parity byte **[2]**; the receiver recalculates parity and a mismatch reveals an error **[1]**. A checksum is calculated from a block before transfer and sent/stored with it **[2]**; the receiver recalculates and compares it, with a mismatch indicating corruption **[1]**. **[8]**
+5. Visual comparison reveals reversed digits, so correct the entry to `XR58` **[1]**. Double entry detects `D` versus `0`. Check the source and re-enter before accepting **[1]**. Row 2 **[1]** and column 3 **[1]** each have three ones. Change their common bit from 1 to 0 to obtain `1100`. Recount to confirm both now have two ones **[1]**. The sum is 15, giving checksum 5 **[1]**. This differs from 4, so report an error and request retransmission **[1]**. A match only means no error was detected, since different inputs can have the same sum **[1]**. **[8]**
 
 ## Required Ideas and Exam Language
 
@@ -973,7 +986,8 @@ The worked calculations, process templates and scenario answers above model the 
 ## Quick Check Answers
 
 1. Protecting data/systems from unauthorised access, damage or misuse.  
-2. Ensuring personal/sensitive data is only accessed by authorised users.  
+2. Controlling how personal data is collected, accessed, used and shared for permitted purposes.
+
 3. Validation checks data is reasonable / follows rules; verification checks data was copied/transferred accurately.  
 4. Fingerprint / face recognition / iris scan / voice recognition.  
 5. It monitors incoming/outgoing traffic [1] and blocks unauthorised/suspicious traffic using rules [1].  
@@ -992,10 +1006,13 @@ The worked calculations, process templates and scenario answers above model the 
 
 A bank allows customers to access accounts using a mobile application. Customer data is transferred between the bank and other banks.
 
-(a) Explain the difference between security, privacy and integrity of data. [3]  
-(b) Explain how a firewall can help protect the bank’s network. [3]  
-(c) Explain how encryption protects customer data during transfer. [2]  
-(d) The bank verifies transferred data using a checksum. Describe how this works. [2]
+(a) Distinguish security, privacy and integrity. For privacy, consider a clerk who may view an address for statements but uses it for unrelated marketing without permission. [3]
+
+(b) Explain why the bank needs to protect its network and how a firewall helps. [3]
+
+(c) Explain why customer records need protection in transit and how encryption helps. [2]
+
+(d) The bank checks transferred data for errors using a checksum. Describe how this works. [2]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -1003,17 +1020,17 @@ A bank allows customers to access accounts using a mobile application. Customer 
 
 (a)  
 - Security protects data/system from unauthorised access / damage / misuse. [1]  
-- Privacy ensures personal/sensitive data is only accessed by authorised users. [1]  
-- Integrity means data is accurate / complete / consistent / not altered. [1]
+- Privacy governs the purpose and use of personal data. Access for statements does not authorise the marketing use. [1]
+- Integrity means that records remain accurate and complete, without unintended changes. [1]
 
 (b)  
 - Monitors incoming and outgoing network traffic. [1]  
 - Applies rules / filters packets by IP/port/protocol/source/destination. [1]  
-- Blocks unauthorised / suspicious traffic to protect customer data. [1]
+- Blocks unauthorised access that could let an intruder change account balances or interrupt banking services. Give a specific possible consequence. [1]
 
 (c)  
 - Data is encoded / scrambled / converted into ciphertext. [1]  
-- If intercepted, it cannot be understood without the correct key. [1]
+- An eavesdropper could read private account details sent in plain text. Without the key, the intercepted ciphertext conceals them. [1]
 
 (d)  
 - Sender calculates checksum from data and sends checksum with data. [1]  
@@ -1031,30 +1048,30 @@ A website lets users create accounts and play quizzes. A user must enter:
 - age
 - quiz score
 
-(a) Identify a suitable validation check for each item. [5]
+(a) Name the check and give a decision for each sample. Where two values appear, give both decisions. [5]
 
-| Data item | Validation check |
+| Rule | Sample |
 | --- | --- |
-| age must be over 16 | |
-| email must contain `@` and domain | |
-| username must not be blank | |
-| password must be at least 8 characters | |
-| quiz score must be 0 to 100 | |
+| Age must be over 16 | `16`, `17` |
+| Email must contain `@` and a domain | `jo@` |
+| Username must not be blank | `jo` |
+| Password must be at least 8 characters | A seven-character password |
+| Quiz score must be 0 to 100 inclusive | `100`, `101` |
 
 (b) Explain why validation cannot guarantee that entered data is correct. [2]  
 (c) Describe two verification methods used during data entry. [2]  
-(d) Give one benefit of using access rights for this website database. [1]
+(d) Give one database permission rule that stops a player changing another player's score. [1]
 
 <span id="question-2-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 2 Indicative Marking Points
 
-(a)  
-- age over 16: limit check / range check. [1]  
-- email pattern: format check. [1]  
-- username not blank: presence check. [1]  
-- password at least 8 characters: length check. [1]  
-- score 0 to 100: range check. [1]
+(a) Require the check and all decisions in the row for each mark.
+- Age over 16 requires a limit check. There is only a lower bound, so 16 fails and 17 passes. [1]
+- Format check rejects `jo@` because the domain is missing. [1]
+- Presence check accepts `jo`. [1]
+- Length check rejects seven characters. [1]
+- Range check accepts 100 and rejects 101. [1]
 
 (b)  
 - Validation only checks data is reasonable / follows rules. [1]  
@@ -1065,7 +1082,7 @@ A website lets users create accounts and play quizzes. A user must enter:
 - Double entry: enter data twice and compare both entries. [1]
 
 (d)  
-- Users/staff can only access data/functions they are authorised to use. [1]
+- Give players read-only access to the scoreboard and restrict score updates to the quiz service. Accept any rule that prevents unauthorised edits. [1]
 
 ---
 

@@ -17,12 +17,12 @@
 
   <path class="gate" d="M250 55 H315 A70 70 0 0 1 315 195 H250 Z"/>
   <circle class="bubble" cx="397" cy="125" r="12"/>
-  <path class="wire" d="M409 125 H520 V110 H584"/>
+  <path class="wire" d="M409 125 H520 V110 H585"/>
   <text class="label" x="445" y="110">X</text>
   <text class="caption" x="270" y="240">NAND</text>
 
-  <text class="label" x="35" y="207">C</text>
-  <line class="wire" x1="80" y1="190" x2="584" y2="190"/>
+  <text class="label" x="35" y="277">C</text>
+  <path class="wire" d="M80 265 H520 V190 H585"/>
 
   <path class="gate" d="M570 70 Q610 150 570 230 Q675 230 755 150 Q675 70 570 70 Z"/>
   <line class="wire" x1="755" y1="150" x2="835" y2="150"/>

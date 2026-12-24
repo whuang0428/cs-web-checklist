@@ -4,13 +4,16 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
 import shutil
+import string
 import subprocess
 import sys
 import tempfile
 import textwrap
 import xml.etree.ElementTree as ET
+from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import unquote
@@ -72,10 +75,13 @@ SOURCE_MANIFEST_COLUMNS = [
     "scope",
     "limitations",
 ]
+SYLLABUS_9618_VERSION = "3"
+SYLLABUS_9618_ID = f"9618-SYL-2027-2029-V{SYLLABUS_9618_VERSION}"
+SYLLABUS_9618_SHA256 = "eac7dddfa6868364b4bf65b5175565ac220ebc61423403a37815882e2c290f4d"
 REQUIRED_SOURCE_IDS = {
     "0478-SYL-2026-2028-V6",
     "0478-UPD-2026-2028-V6",
-    "9618-SYL-2027-2029-V2",
+    SYLLABUS_9618_ID,
     "9618-PSG-2027-2029-V1",
     "0478-MS-11-MJ24",
     "0478-MS-21-MJ24",
@@ -95,7 +101,7 @@ REQUIRED_SOURCE_IDS = {
 CURRENT_AUTHORITY_SOURCE_IDS = {
     "0478-SYL-2026-2028-V6",
     "0478-UPD-2026-2028-V6",
-    "9618-SYL-2027-2029-V2",
+    SYLLABUS_9618_ID,
     "9618-PSG-2027-2029-V1",
 }
 SEMANTIC_AUDIT_FILES = {
@@ -329,6 +335,7 @@ OBJECTIVE_REQUIREMENT_TERMS = {
     "AS-11.2-01b": ("case",),
     "AS-11.2-01c": ("count-controlled", "loops"),
     "AS-11.2-01d": ("post-condition", "loops"),
+    "A2-15.2-04": ("simplify", "benefits of using k-maps"),
     "AS-11.2-01e": ("pre-condition", "loops"),
     "AS-12.2-01a": ("purpose", "structure chart"),
     "AS-12.2-01b": ("construct", "structure chart", "decompose", "parameters", "modules", "procedures", "functions"),
@@ -615,7 +622,7 @@ PHASE4_CHAPTERS = {
 }
 MARKDOWN_REF_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 HTML_REF_RE = re.compile(r"(?:href|src)=[\"']([^\"']+)[\"']")
-HEADING_RE = re.compile(r"^(#{1,6})\s+\S")
+HEADING_RE = re.compile(r"^(#{1,6})\s+(\S.*)$")
 CDN_RE = re.compile(r"//cdn\.jsdelivr\.net/npm/([^/\"']+)")
 EXACT_VERSION_RE = re.compile(r"^[^@]+@\d+\.\d+\.\d+$")
 BOLD_MARK_RE = re.compile(r"\*\*\[(\d+)\]\*\*")
@@ -644,42 +651,173 @@ def check_chapter_inventory(errors: list[str]) -> None:
         errors.append(f"unexpected chapter: {relative(path)}")
 
 
+def markdown_outline(text: str) -> tuple[list[tuple[int, int, str]], dict[int, str], bool]:
+    """Read headings and standalone HTML anchors outside fenced examples."""
+    headings = []
+    anchors = {}
+    fence = ""
+    lines = text.splitlines()
+    for number, line in enumerate(lines, 1):
+        if fence:
+            if re.fullmatch(rf"{fence[0]}{{{len(fence)},}}", line.strip()):
+                fence = ""
+            continue
+        marker = re.match(r"\s*(`{3,}|~{3,})", line)
+        if marker:
+            fence = marker.group(1)
+            continue
+        match = HEADING_RE.match(line)
+        if match:
+            headings.append((number, len(match[1]), match[2].strip()))
+        elif number > 1 and re.fullmatch(r" {0,3}(?:-+|=+)[ \t]*", line):
+            # Docsify renders a paragraph immediately followed by an underline
+            # as a heading. A rule after a blank line or an ATX title is separate.
+            previous = lines[number - 2].strip()
+            if previous and not previous.startswith(("#", "~~~", "```", "<", "|")):
+                headings.append((number - 1, 1 if "=" in line else 2, previous))
+        anchor = re.match(r'''\s*<span\b[^>]*\bid=["']([^"']+)["']''', line)
+        if anchor:
+            anchors[number] = anchor[1]
+    return headings, anchors, bool(fence)
+
+
+def heading_ids(headings: list[tuple[int, int, str]]) -> dict[int, str]:
+    """Mirror Docsify 4.13.1 slugs for this site's ATX headings, in page order."""
+    ids = {}
+    counts = Counter()
+    punctuation = str.maketrans("", "", string.punctuation.replace("-", "").replace("_", ""))
+    for number, _, title in headings:
+        # A renamed answer subpart can preserve its original search/deep link.
+        if explicit := re.search(r" :id=([a-z0-9_-]+)$", title):
+            title = explicit[1]
+        # Docsify strips punctuation after Marked has escaped the heading text.
+        title = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", title)
+        title = re.sub(r"<[^>]+>", "", title)
+        title = re.sub(r"&(?!#?\w+;)", "&amp;", title).replace("'", "&#39;")
+        title = re.sub(r"[A-Z]+", lambda m: m[0].lower(), title)
+        slug = re.sub(r"[\u2000-\u206f\u2e00-\u2e7f]", "", title.translate(punctuation))
+        slug = re.sub(r"[\s-]+", "-", slug)
+        slug = re.sub(r"^(?=[0-9])", "_", slug)
+        count = counts[slug]
+        ids[number] = f"{slug}-{count}" if count else slug
+        counts[slug] += 1
+    return ids
+
+
+def docsify_ids(text: str) -> set[str]:
+    headings, anchors, _ = markdown_outline(text)
+    return set(heading_ids(headings).values()) | set(anchors.values())
+
+
+def check_answer_sections(
+    errors: list[str],
+    path: Path,
+    text: str,
+    headings: list[tuple[int, int, str]],
+    anchors: dict[int, str],
+) -> None:
+    """Check the markdown boundaries used by foldAnswers, including legacy links."""
+    lines = text.splitlines()
+    titles = {(level, title.lower()) for _, level, title in headings}
+    positions = {n: (level, title.lower()) for n, level, title in headings}
+    for line, alias in anchors.items():
+        if "mark-scheme" not in alias:
+            continue
+        # Nothing visible may sit between a legacy answer link and its disclosure.
+        n = line + 1
+        while n <= len(lines) and not lines[n - 1].strip():
+            n += 1
+        level, title = positions.get(n, (0, ""))
+        if level not in (2, 3, 4) or "indicative marking points" not in title:
+            add_error(errors, path, f"unfolded answer after #{alias} on line {line}")
+
+    for index, (n, level, title) in enumerate(headings):
+        name = title.lower()
+        if level <= 3 and (name.endswith(" drill") or name == "file-operation check"):
+            if (level + 1, name + " answers") not in titles:
+                add_error(errors, path, f"missing foldable drill answers for {title} on line {n}")
+        if name == "10-mark quick check" and (2, "quick check answers") not in titles:
+            add_error(errors, path, "missing foldable quick check answers")
+        if (name == "20-mark exam practice" and
+                not any("indicative marking points" in h.lower() for _, _, h in headings[index + 1:])):
+            add_error(errors, path, "missing exam practice answers")
+
+        # The section label itself is visible before the student opens it.
+        caption = name.replace("**", "").replace("`", "")
+        if ("indicative marking points" in name and not re.fullmatch(
+                r"(?:question \d+ |(?:20 marks )?practice |(?:serial|parallel) transmission — )?"
+                r"indicative marking points(?: \[\d+\])?", caption)
+                or re.search(r"(?:quick check|drill|file-operation check) answers\b.+", caption)):
+            add_error(errors, path, f"unexpected text in answer heading on line {n}: {title}")
+        if not ("indicative marking points" in name or name == "quick check answers"
+                or name.endswith(" drill answers") or name == "file-operation check answers"):
+            continue
+        # A heading of the same or a higher rank closes the current <details>.
+        end, depth, following = next(
+            (item for item in headings[index + 1:] if item[1] <= level),
+            (len(lines) + 1, 0, ""),
+        )
+        body = "\n".join(lines[n:end - 1])
+        # Search indexes each heading down to H4 without its parent. A child
+        # inside a closed disclosure must therefore identify itself as an answer.
+        for child, rank, label in headings[index + 1:]:
+            if child >= end:
+                break
+            if (rank <= 4 and "indicative marking points" not in label.casefold()
+                    and not re.match(r"^Answer \([a-z]\)", label, re.I)):
+                add_error(errors, path, f"searchable answer subheading on line {child}: {label}")
+            if re.match(r"^Answer \([a-z]\)", label, re.I):
+                caption = re.sub(r"\s+:id=[\w-]+$", "", label).replace("**", "").replace("`", "")
+                caption = re.sub(r"\s+\[\d+\]$", "", caption)
+                if re.search(r"\b\d+\b|[=<>\[\]]", caption):
+                    add_error(errors, path, f"possible result in answer title on line {child}: {label}")
+        if level not in (2, 3, 4) or not re.search(r"\w", re.sub(r"<[^>]+>", "", body)):
+            add_error(errors, path, f"empty or unfolded answer on line {n}: {title}")
+        if name.endswith(" drill answers") or name == "file-operation check answers":
+            # A peer of the answer heading breaks the disclosure before the next unit.
+            addressing = (name == "addressing transfer drill answers"
+                          and following == "Worked Example 1 — Addressing and Memory Trace")
+            if depth != 2 or not (following.endswith(" Drill") or addressing
+                                  or following in {"Required Ideas and Exam Language", "Key exam terms",
+                                                   "Efficient Pseudocode", "Java Testing Workshop",
+                                                   "Stepwise Refinement", "Maintainable Programs"}):
+                add_error(errors, path, f"drill answer interrupted by {following} on line {end}")
+        if "indicative marking points" in name:
+            closing_sections = {"Final Revision Checklist", "Topic Review Checklist", "Final Check", "Result Review"}
+            next_question = re.match(r"Question (\d+)\b", following)
+            current = re.match(r"Question (\d+)\b", title)
+            if current and next_question and int(next_question[1]) == int(current[1]) + 1 and depth == 3:
+                continue
+            if (name.startswith("serial transmission") and following.startswith("Parallel transmission")
+                    or name.startswith("parallel transmission") and following.startswith("2.1.5 ")):
+                continue
+            if depth and (depth != 2 or following not in closing_sections):
+                add_error(errors, path, f"answer interrupted by {following} on line {end}")
+        if name == "quick check answers" and following != "20-Mark Exam Practice":
+            add_error(errors, path, f"quick check answers interrupted on line {end}")
+
+
 def check_headings_and_fences(errors: list[str]) -> None:
     for path in sorted(CONTENT_PAGES):
-        headings: list[tuple[int, int]] = []
-        in_fence = False
-        fence_type = ""
-
-        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            stripped = line.lstrip()
-            marker_match = re.match(r"(`{3,}|~{3,})", stripped)
-            if marker_match:
-                marker_type = marker_match.group(1)[0]
-                if not in_fence:
-                    in_fence = True
-                    fence_type = marker_type
-                elif marker_type == fence_type:
-                    in_fence = False
-                    fence_type = ""
-                continue
-
-            if in_fence:
-                continue
-
-            heading_match = HEADING_RE.match(line)
-            if heading_match:
-                headings.append((number, len(heading_match.group(1))))
-
+        text = path.read_text(encoding="utf-8")
+        headings, anchors, in_fence = markdown_outline(text)
+        identifiers = Counter(heading_ids(headings).values())
+        identifiers.update(anchors.values())
+        for anchor, count in identifiers.items():
+            if count > 1:
+                add_error(errors, path, f"duplicate rendered id: #{anchor}")
+        if path in EXPECTED_CHAPTERS or path in REVIEW_PAGES:
+            check_answer_sections(errors, path, text, headings, anchors)
         if in_fence:
             add_error(errors, path, "unclosed fenced code block")
 
-        h1_lines = [number for number, level in headings if level == 1]
+        h1_lines = [number for number, level, _ in headings if level == 1]
         if len(h1_lines) != 1:
             add_error(errors, path, f"expected exactly one H1, found {len(h1_lines)}")
         elif not headings or headings[0][1] != 1:
             add_error(errors, path, "the first heading must be the page H1")
 
-        for (previous_line, previous), (number, level) in zip(headings, headings[1:]):
+        for (previous_line, previous, _), (number, level, _) in zip(headings, headings[1:]):
             if level > previous + 1:
                 add_error(
                     errors,
@@ -889,8 +1027,13 @@ def check_navigation(errors: list[str]) -> None:
             index,
             "Docsify subMaxLevel must be explicitly set to 0 so course sidebars stay course-only",
         )
-    if "paths: 'auto'" in index_text or "paths: \"auto\"" in index_text:
+    paths = re.search(r"\bpaths:\s*\[([^]]*)\]", index_text)
+    if not paths:
         add_error(errors, index, "search paths must be an explicit list")
+        return
+    routes = re.findall(r"""['"]([^'"]+)['"]""", paths[1])
+    if len(routes) != len(CONTENT_PAGES) or "/" in routes:
+        add_error(errors, index, "search must index each content route once and exclude the cover")
     for path in sorted(CONTENT_PAGES):
         if path in SHARED_PAGES:
             route = "/" + path.stem
@@ -898,7 +1041,7 @@ def check_navigation(errors: list[str]) -> None:
             route = "/" + path.parent.name + "/"
         else:
             route = "/" + relative(path)[:-3]
-        if repr(route) not in index_text:
+        if route not in routes:
             add_error(errors, index, f"explicit search paths missing {route}")
 
 
@@ -1034,9 +1177,16 @@ def check_editorial_contracts(errors: list[str]) -> None:
     ]
     identities = {
         "ig-0478": ("# IGCSE 0478 Chapter", "0478 · 2026–2028 · Version 6"),
-        "as-9618": ("# AS 9618 Chapter", "9618 · 2027–2029 · Version 2"),
-        "a2-9618": ("# A2 9618 Chapter", "9618 · 2027–2029 · Version 2"),
+        "as-9618": ("# AS 9618 Chapter", f"9618 · 2027–2029 · Version {SYLLABUS_9618_VERSION}"),
+        "a2-9618": ("# A2 9618 Chapter", f"9618 · 2027–2029 · Version {SYLLABUS_9618_VERSION}"),
     }
+    for page in sorted(HUB_PAGES | REVIEW_PAGES | {ROOT / "syllabus-versions.md", ROOT / "coverage.md"}):
+        if page.parent.name == "ig-0478":
+            continue
+        versions = re.findall(r"2027–2029(?:, | · | )V(?:ersion )?(\d+)", page.read_text(encoding="utf-8"))
+        if set(versions) != {SYLLABUS_9618_VERSION}:
+            add_error(errors, page, "missing or stale 9618 syllabus version")
+
     for path in sorted(EXPECTED_CHAPTERS):
         text = path.read_text(encoding="utf-8")
         h1_prefix, version = identities[path.parent.name]
@@ -1181,6 +1331,13 @@ def check_source_manifest(errors: list[str]) -> set[str]:
         digest = row["sha256"].strip()
         if not re.fullmatch(r"[0-9a-f]{64}", digest):
             add_error(errors, SOURCE_MANIFEST, f"invalid SHA-256 on row {number}")
+        if source_id == SYLLABUS_9618_ID and (
+            row["version"] != SYLLABUS_9618_VERSION
+            or row["exam_cycle_or_series"] != "2027-2029"
+            or not official_url.endswith("/721397-2027-2029-syllabus.pdf")
+            or digest != SYLLABUS_9618_SHA256
+        ):
+            add_error(errors, SOURCE_MANIFEST, "9618 syllabus identity does not match the reviewed PDF")
         if digest in hashes:
             add_error(errors, SOURCE_MANIFEST, f"duplicate source SHA-256 on row {number}")
         hashes.add(digest)
@@ -1210,6 +1367,84 @@ def check_source_manifest(errors: list[str]) -> set[str]:
         add_error(errors, path, "official PDF must remain outside the repository; register its URL and hash instead")
 
     return source_ids
+
+
+def check_mark_scheme_links(errors: list[str]) -> None:
+    """Match the topic as well as the document and page of each subquestion."""
+    def topic(name: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", name.lower())
+
+    def subquestions(label: str) -> list[str]:
+        return re.findall(r"\d+(?:\([a-z0-9]+\))*(?:–\([a-z0-9]+\))?", label.partition("Q")[2])
+
+    audit = ROOT / "audit"
+    corpus = {}
+    for path in (audit / "ms-corpus-2023-2025.csv", audit / "ms-corpus-fallback.csv"):
+        with path.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                corpus[row["document_id"]] = row
+
+    expected = Counter()
+    for course in ("ig", "as", "a2"):
+        path = audit / f"source-selection-{course}.csv"
+        with path.open(encoding="utf-8", newline="") as stream:
+            for number, row in enumerate(csv.DictReader(stream), 2):
+                # Related examples can have page links without counting as direct evidence.
+                locations = row["scope"].partition(" ms_locations=")[2]
+                if not locations and row["selected"] not in ("yes", "true"):
+                    continue
+                if not row["ms_page"] and not row["question"]:
+                    continue  # Supplementary technical sources
+                chapter = row["chapter"]
+                if chapter.isdecimal():
+                    chapter = f"a2-9618/chapter-{chapter}.md"
+                try:
+                    doc = corpus[row["document_id"]]
+                    base = doc["source_url"]
+                    first = int(row["ms_page"])
+                    parts = [q.strip() for q in row["question"].split(",")]
+                    pages = json.loads(locations) if locations else dict.fromkeys(parts, first)
+                    if (not isinstance(pages, dict) or list(pages) != parts or pages[parts[0]] != first
+                            or row["ms_url"] != f"{base}#page={first}"
+                            or any(type(p) is not int or not 1 <= p <= int(doc["pages"]) for p in pages.values())):
+                        raise ValueError("inconsistent document, question or page")
+                except (KeyError, TypeError, ValueError) as error:
+                    add_error(errors, path, f"invalid MS location on row {number}: {error}")
+                    continue
+                for part, page in pages.items():
+                    expected[chapter, topic(row["topic"]), part, f"{base}#page={page}"] += 1
+
+    # Only the public related-question links have page-specific QP entries.
+    expected_qp = Counter()
+    with (audit / "ms-revision-a2.csv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            chapter = f"a2-9618/chapter-{row['chapter']}.md"
+            for entry in row["source_links"].split(";"):
+                match = re.search(r"(Q\S+) MS \S+ QP (https://\S+_qp_\d+\.pdf#page=\d+)", entry)
+                if match:
+                    for part in subquestions(match[1]):
+                        expected_qp[chapter, topic(row["section"]), part, match[2]] += 1
+    actual = Counter()
+    actual_qp = Counter()
+    for path in sorted(EXPECTED_CHAPTERS):
+        section = ""
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if HEADING_RE.match(line):
+                section = topic(line)
+            parts = []
+            for label, url in re.findall(r"\[([^\]]+)\]\((https://[^)]*_(?:ms|qp)_[^)]*)\)", line):
+                # A bare QP label covers the preceding MS entry. A split QP names its own parts.
+                qp = "_qp_" in url
+                if not qp or label != "QP":
+                    parts = subquestions(label.removeprefix("QP "))
+                if not parts:
+                    add_error(errors, path, f"missing question number in source link: {label}")
+                for part in parts:
+                    (actual_qp if qp else actual)[relative(path), section, part, url] += 1
+    for name, wanted, found in (("MS", expected, actual), ("QP", expected_qp, actual_qp)):
+        for kind, difference in (("missing", wanted - found), ("unexpected", found - wanted)):
+            for (chapter, section, part, url), count in difference.items():
+                errors.append(f"{chapter}: {kind} {name} location Q{part} in {section} at {url} ({count}x)")
 
 
 def check_semantic_audit_registers(errors: list[str], source_ids: set[str]) -> None:
@@ -1283,6 +1518,106 @@ def check_ao_totals(
         total_row = rf"\| \*\*Total\*\* .*\| \*\*75\*\* \| \*\*{expected_ao1}\*\* \| \*\*{expected_ao2}\*\* \| \*\*{expected_ao3}\*\* \|"
     if not re.search(total_row, text):
         add_error(errors, path, "assessment-objective totals do not match the approved allocation")
+
+    expected = [expected_ao1, expected_ao2]
+    if expected_ao3 is not None:
+        expected.append(expected_ao3)
+    totals = [0] * len(expected)
+    headings = re.findall(r"^## Question \d+ .+?\[(\d+)\]", text, re.M)
+    plan = text.partition("## Question ")[0]
+    rows = re.findall(r"^\| (\d+) \|[^|]*\|(.+)\|$", plan, re.M)
+    if len(rows) != len(headings) or not rows:
+        add_error(errors, path, "expected one AO row per question")
+    for i, ((number, cells), marks) in enumerate(zip(rows, headings), 1):
+        fields = [cell.strip() for cell in cells.split("|")]
+        if len(fields) != len(expected) + 1 or not all(cell.isdecimal() for cell in fields):
+            add_error(errors, path, f"invalid AO cells in row {i}")
+            continue
+        score, *allocation = map(int, fields)
+        if int(number) != i or score != int(marks) or sum(allocation) != score:
+            add_error(errors, path, f"AO allocation disagrees with Question {i}")
+        totals = [a + b for a, b in zip(totals, allocation)]
+    if totals != expected:
+        add_error(errors, path, "AO column sums disagree with approved totals")
+
+
+def evidence_sections(path: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """Group teaching headings, numbered tasks and legacy answer links by rendered id."""
+    text = path.read_text(encoding="utf-8")
+    headings, anchors, _ = markdown_outline(text)
+    ids = heading_ids(headings)
+    lines = text.splitlines()
+    sections, titles = {}, {}
+    for i, (line, level, title) in enumerate(headings):
+        key = title.casefold()
+        titles[key] = ids[line] if key not in titles else ""  # Only unambiguous titles
+        if not re.search(r"drill|quick check|file-operation check|exam practice|^question\b|indicative marking", key):
+            continue
+        # Stop a question before its child solution, even though both share a parent.
+        end = next((n for n, depth, t in headings[i + 1:]
+                    if depth <= level or t.lower().endswith(" answers")
+                    or "indicative marking points" in t.lower()), len(lines) + 1)
+        sections[ids[line]] = "\n".join(lines[line:end - 1])
+    for n, alias in anchors.items():
+        if "mark-scheme" in alias:
+            target = next((slug for line, slug in ids.items() if line > n), "")
+            sections[alias] = sections.get(target, "")
+    return sections, titles
+
+
+def check_practice_pair(question: str, answer: str, locators: str, sections: dict[str, str]) -> bool:
+    """Resolve references inside one exact task/answer pair, including ranges and subparts."""
+    prompt, scheme = sections.get(question, ""), sections.get(answer, "")
+    if not prompt.strip() or not scheme.strip():
+        return False
+    qparts, aparts = dict(numbered_parts(prompt)), dict(numbered_parts(scheme))
+    if question == "_10-mark-quick-check":
+        kind, expected = "QC", "quick-check-answers"
+    elif question == "_20-mark-exam-practice":
+        kind, expected = "EP", "20-marks-practice-mark-scheme"
+    elif question.endswith("-drill") or question == "file-operation-check":
+        kind, expected = "TD", question + "-answers"
+        if not qparts and not aparts and BOLD_MARK_RE.search(prompt):
+            qparts, aparts = {1: prompt}, {1: scheme}  # single unnumbered task
+    elif question == "question":
+        kind, expected = "EP", "mark-scheme"
+        qparts, aparts = {1: prompt}, {1: scheme}
+    elif match := re.match(r"question-(\d+)\b(?!-(?:mark-scheme|indicative-marking-points))", question):
+        number = int(match[1])
+        if not re.fullmatch(rf"question-{number}-(?:mark-scheme|indicative-marking-points)(?:-\d+)?", answer):
+            return False
+        if locators == f"Q{number} (whole task)":
+            return True
+        if locators.startswith("EP"):
+            kind, expected = "EP", answer
+            qparts, aparts = {number: prompt}, {number: scheme}
+        else:
+            kind, expected = f"Q{number}.", answer
+            if not aparts:  # Holistic or bullet rubric
+                aparts = dict.fromkeys(qparts, scheme)
+    else:
+        return False
+    if expected != answer:
+        return False
+    for item in locators.replace("–", "-").split(", "):
+        part = re.fullmatch(re.escape(kind) + r"(\d+)(?:-(\d+))?(?:\(([a-z])(?:([,-])([a-z]))?\))?", item)
+        if not part:
+            return False
+        first, last = int(part[1]), int(part[2] or part[1])
+        if last < first or last > max(qparts, default=0):
+            return False
+        for n in range(first, last + 1):
+            if n not in qparts or n not in aparts:
+                return False
+            if part[3]:
+                letters = [part[3], part[5] or part[3]]
+                if part[4] == "-":
+                    letters = list(map(chr, range(ord(part[3]), ord(part[5]) + 1)))
+                if not letters or any(f"({letter})" not in body
+                                      for letter in letters for body in (qparts[n], aparts[n])):
+                    return False
+    return True
+
 
 
 def check_syllabus_alignment_contracts(errors: list[str]) -> None:
@@ -1401,7 +1736,7 @@ def check_syllabus_alignment_contracts(errors: list[str]) -> None:
         A2_PAPER3_REVIEW_PAGE: [
             "BitTorrent distributes a file between peers",
             "lexical analysis, syntax analysis and code generation",
-            "RULE priority(X) IF refrigerated(X)",
+            "RULE priority(P) IF route(P,R) AND cleared(P,R)",
         ],
         A2_PAPER3_REVIEW_PAGE_2: [
             "Compare POP3 and IMAP",
@@ -1484,6 +1819,23 @@ def check_syllabus_alignment_contracts(errors: list[str]) -> None:
             if forbidden.casefold() in text.casefold():
                 add_error(errors, path, f"contains out-of-scope syllabus evidence: {forbidden}")
 
+    # A2-19.1-04d: links, source annotations and the lookup listing survive
+    # even if the explanation of the ADT has been replaced by a placeholder.
+    chapter = ROOT / "a2-9618" / "chapter-19.md"
+    section = chapter.read_text(encoding="utf-8").partition("### Dictionary ADT\n")[2]
+    prose = re.split(r"^(?:#{1,3} |```|~~~)", section, maxsplit=1, flags=re.M)[0]
+    prose = re.sub(r"^Sources?:.*$", "", prose, flags=re.M | re.I)
+    for concept, pattern in (
+        ("unique keys", r"\b(?:unique|distinct)\s+keys?\b|\bkeys?\s+(?:are|must be)\s+unique\b"),
+        ("values", r"\bvalues?\b"),
+        ("insertion", r"\b(?:insert\w*|add\w*|put)\b"),
+        ("lookup", r"\b(?:find|look[ -]?up|search\w*|retrieve|get)\b"),
+        ("deletion", r"\b(?:delet\w*|remov\w*)\b"),
+        ("representation", r"\b(?:arrays?|trees?|hash tables?|hashing)\b"),
+    ):
+        if not re.search(pattern, prose, re.I):
+            add_error(errors, chapter, f"dictionary explanation missing {concept}")
+
     for review_page in sorted(REVIEW_PAGES):
         if "Do not use a calculator." not in review_page.read_text(encoding="utf-8"):
             add_error(errors, review_page, "full-paper instructions must prohibit calculators")
@@ -1501,12 +1853,8 @@ def check_syllabus_alignment_contracts(errors: list[str]) -> None:
     if required_header not in coverage_text:
         add_error(errors, coverage, "alignment register must use the required evidence columns")
 
-    def heading_slug(heading: str) -> str:
-        heading = re.sub(r"<[^>]+>", "", heading)
-        heading = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", heading)
-        heading = heading.replace("&", " and ")
-        heading = re.sub(r"[^\w\s-]", "", heading, flags=re.UNICODE)
-        return re.sub(r"[-\s]+", "-", heading.strip().casefold())
+    anchor_cache: dict[Path, set[str]] = {}
+    evidence = {p: evidence_sections(p) for p in EXPECTED_CHAPTERS | REVIEW_PAGES}
 
     def validate_evidence_link(
         objective_id: str,
@@ -1538,24 +1886,9 @@ def check_syllabus_alignment_contracts(errors: list[str]) -> None:
                 f"{objective_id} {field_name} evidence must include a heading anchor",
             )
             return target
-        target_text = target.read_text(encoding="utf-8")
-        heading_slugs = {
-            heading_slug(match.group(1))
-            for match in re.finditer(r"^#{1,6}\s+(.+?)\s*$", target_text, re.MULTILINE)
-        }
-        explicit_ids = {
-            match.group(1).casefold()
-            for match in re.finditer(
-                r'<span\b[^>]*\bid=["\']([^"\']+)["\']',
-                target_text,
-                flags=re.IGNORECASE,
-            )
-        }
-        expected_fragment = heading_slug(fragment)
-        if expected_fragment not in explicit_ids and not any(
-            slug == expected_fragment or slug.endswith(f"-{expected_fragment}")
-            for slug in heading_slugs
-        ):
+        if target not in anchor_cache:
+            anchor_cache[target] = docsify_ids(target.read_text(encoding="utf-8"))
+        if fragment not in anchor_cache[target]:
             add_error(
                 errors,
                 coverage,
@@ -1563,6 +1896,31 @@ def check_syllabus_alignment_contracts(errors: list[str]) -> None:
             )
         return target
 
+    # These objectives need distinct evidence which cannot be inferred from
+    # the existence of another valid link on the same page.
+    required_teaching = {
+        "IG-3.2-01": "ig-0478/chapter-3.md#_321-input-and-output-devices",
+        "IG-8.3-02c": "ig-0478/chapter-8.md#read-lines-until-end-of-file",
+        "AS-1.1-02": "as-9618/chapter-1.md#one39s-complement-and-two39s-complement",
+        "AS-11.2-02": "as-9618/chapter-11.md#iteration-and-loop-choice",
+        "A2-19.1-04d": "a2-9618/chapter-19.md#dictionary-adt",
+    }
+    required_tasks = {
+        "IG-1.1-01": {("ig-0478/chapter-1.md#_10-mark-quick-check", "QC1")},
+        "IG-4.1-04": {("ig-0478/chapter-4.md#_10-mark-quick-check", "QC6")},
+        "IG-8.2-02": {("ig-0478/chapter-8.md#targeted-syllabus-drill", "TD7")},
+        "AS-11.2-01d": {("as-9618/chapter-9.md#_20-mark-exam-practice", "EP4")},
+        "AS-11.2-01e": {("as-9618/chapter-11.md#_20-mark-exam-practice", "EP4")},
+        "A2-17.1-01": {("a2-9618/paper-3-review.md#question-5-security-9", "Q5.1")},
+        "AS-6.1-06": {("as-9618/chapter-6.md#question-2-validation-and-verification-10", "EP2(d)")},
+        "AS-8.3-02": {("as-9618/chapter-8.md#targeted-syllabus-drill", "TD4–5")},
+        "AS-8.3-05": {("as-9618/chapter-8.md#targeted-syllabus-drill", "TD4, TD6")},
+        "A2-13.2-03": {
+            ("a2-9618/chapter-13.md#ordered-file-processing-drill", "TD1–3"),
+            ("a2-9618/chapter-13.md#class-object-and-hashing-methods-drill", "TD2"),
+        },
+        "A2-19.1-03i": {("a2-9618/paper-3-review-2.md#question-7-choosing-algorithms-9", "Q7.1–2")},
+    }
     rows: list[tuple[str, str, str, str, str]] = []
     for line in coverage_text.splitlines():
         if not re.match(r"^\| (?:IG|AS|A2)-", line):
@@ -1618,41 +1976,32 @@ def check_syllabus_alignment_contracts(errors: list[str]) -> None:
             )
         if not precise_locator_pattern.search(practice):
             imprecise_practice_ids.append(objective_id)
-        for reference in teaching_links:
-            validate_evidence_link(objective_id, "teaching", reference)
-        practice_targets = [
+        for label, reference in re.findall(r"\[([^]]+)\]\(([^)]+)\)", teaching):
+            target = validate_evidence_link(objective_id, "teaching", reference)
+            if target in evidence:
+                _, titles = evidence[target]
+                expected = titles.get(label.casefold())
+                if expected and expected != reference.partition("#")[2]:
+                    add_error(errors, coverage, f"{objective_id} teaching label {label} points to a different heading")
+
+        pairs = re.findall(r"\]\(([^)]+)\) — ([^;]+)", practice)
+        required = required_teaching.get(objective_id)
+        if required and required not in teaching_links:
+            add_error(errors, coverage, f"{objective_id} missing reviewed teaching target: {required}")
+        for reference, tasks in sorted(required_tasks.get(objective_id, set()).difference(pairs[::2])):
+            add_error(errors, coverage, f"{objective_id} missing reviewed task: {reference} — {tasks}")
+        for reference in practice_links:
             validate_evidence_link(objective_id, "practice", reference)
-            for reference in practice_links
-        ]
-        question_targets = {
-            target
-            for reference, target in zip(practice_links, practice_targets)
-            if target is not None and "mark-scheme" not in reference
-            and "answers" not in reference
-        }
-        answer_targets = {
-            target
-            for reference, target in zip(practice_links, practice_targets)
-            if target is not None
-            and ("mark-scheme" in reference or "answers" in reference)
-        }
-        for target in question_targets - answer_targets:
-            add_error(
-                errors,
-                coverage,
-                f"{objective_id} has a practice question without an answer on {target.name}",
-            )
-        if not any(
-            "#quick-check-answers" in reference
-            or "#20-marks-practice-mark-scheme" in reference
-            or "mark-scheme" in reference
-            or (
-                "#" in reference
-                and reference.rsplit("#", 1)[1].endswith("-answers")
-            )
-            for reference in practice_links
-        ):
-            add_error(errors, coverage, f"{objective_id} practice evidence lacks an answer anchor")
+        if len(pairs) != len(practice_links) or len(pairs) % 2:
+            add_error(errors, coverage, f"{objective_id} practice evidence must name a question and its answers")
+            continue
+        for (question, locators), (answer, answer_locators) in zip(pairs[::2], pairs[1::2]):
+            filename, _, heading = question.partition("#")
+            other, _, scheme = answer.partition("#")
+            path = ROOT / filename
+            if (filename != other or path not in evidence or locators != answer_locators
+                    or not check_practice_pair(heading, scheme, locators, evidence[path][0])):
+                add_error(errors, coverage, f"{objective_id} invalid question/answer pair for {locators}: {question}")
 
     missing_ids = EXPECTED_SYLLABUS_OBJECTIVE_IDS - seen_ids
     for objective_id in sorted(missing_ids):
@@ -1665,6 +2014,43 @@ def check_syllabus_alignment_contracts(errors: list[str]) -> None:
             f"{len(imprecise_practice_ids)} objectives lack exact question-subpart evidence "
             f"(examples: {sample})",
         )
+
+
+def check_diagnostic_examples(errors: list[str]) -> None:
+    """Check the published data and reference outputs, not students' wording."""
+    as_scheme = AS_REVIEW_PAGE_2.read_text(encoding="utf-8").partition("## Indicative Marking Points")[2]
+    refinement = as_scheme.partition("### Question 2 ")[2].partition("### Question 3 ")[0]
+    if not re.search(r"^\s*OUTPUT\s+count\b", refinement, re.M | re.I):
+        add_error(errors, AS_REVIEW_PAGE_2, "temperature example must output count, even for no data")
+
+    paper, _, scheme = IG_REVIEW_PAGE_2.read_text(encoding="utf-8").partition("## Indicative Marking Points")
+    question = paper.partition("## Question 5 ")[2].partition("## Question 6 ")[0]
+    answer = scheme.partition("### Question 5 ")[2].partition("### Question 6 ")[0]
+    if "W = (A NAND B) AND (C OR NOT A)" not in question:
+        add_error(errors, IG_REVIEW_PAGE_2, "review the warning circuit model when changing its expression")
+        return
+    row = r"^[ \t]*\| *([01]) *\| *([01]) *\| *([01]) *\| *"
+    inputs = re.findall(row + r"\| *$", question, re.M)
+    outputs = re.findall(row + r"([01]) *\| *$", answer, re.M)
+    expected = []
+    # Removing a gate or changing the gate type must change at least one output.
+    detected = set()
+    for bits in inputs:
+        a, b, c = (bit == "1" for bit in bits)
+        nand, rhs = not (a and b), c or not a
+        w = nand and rhs
+        expected.append((*bits, str(int(w))))
+        variants = {
+            "bypass NAND": rhs, "omit OR": nand, "AND for NAND": a and b and rhs,
+            "AND for OR": nand and c and not a, "omit NOT": nand and (c or a),
+            "omit C": nand and not a, "XOR for OR": nand and (c != (not a)),
+            "NOT B for NAND": not b and rhs,
+        }
+        detected.update(name for name, result in variants.items() if result != w)
+    if len(set(inputs)) != 4 or len(inputs) != 4 or outputs != expected:
+        add_error(errors, IG_REVIEW_PAGE_2, "warning circuit needs four distinct inputs and matching answers")
+    elif missing := variants.keys() - detected:
+        add_error(errors, IG_REVIEW_PAGE_2, "warning circuit cannot distinguish: " + ", ".join(sorted(missing)))
 
 
 def check_mixed_review(
@@ -1791,6 +2177,186 @@ def check_review_independence(
                 )
 
 
+def compact_answer_list(line: str) -> tuple[str, ...]:
+    """Recognise lists with one short response per mark, optionally labelled."""
+    marks = BOLD_MARK_RE.findall(line)
+    if not marks:
+        return ()
+    text = BOLD_MARK_RE.sub("", line).strip().rstrip(".")
+    parts = re.split(r"[;,]|\.\s+", text)
+    if not 2 <= len(parts) == int(marks[-1]):
+        return ()
+    words = []
+    for part in parts:
+        # "Equipment fault: corrective" and "corrective for the fault".
+        name = part.rpartition(":")[-1].strip().casefold().partition(" for ")[0]
+        terms = re.findall(r"[a-z]+", name)
+        if not 1 <= len(terms) <= 3:
+            return ()
+        words.append(" ".join(terms))
+    return tuple(words)
+
+
+def pseudocode_shape(code: str, java: bool = False) -> tuple[str, ...]:
+    """Ignore variable spelling and bounds, but preserve data flow and operators."""
+    code = re.sub(r"//.*", "", code.upper())
+    code = re.sub(r'"[^"\n]+\.TXT"', '"FILE"', code)
+    tokens = re.findall(r'"[^"\n]*"|[A-Z_]\w*|\d+(?:\.\d+)?|<-|<=|>=|<>|\S', code)
+    if len(tokens) < 30 or not (java or {"FOR", "REPEAT", "WHILE"}.intersection(tokens)):
+        return ()
+    keywords = set(("DECLARE CONSTANT ARRAY OF INTEGER REAL BOOLEAN STRING CHAR TRUE FALSE "
+                    "FOR TO STEP NEXT REPEAT UNTIL WHILE DO ENDWHILE IF THEN ELSE ENDIF "
+                    "FUNCTION RETURNS RETURN ENDFUNCTION PROCEDURE ENDPROCEDURE CALL "
+                    "INPUT OUTPUT OR AND NOT MOD DIV OPENFILE CLOSEFILE READFILE WRITEFILE "
+                    "READ WRITE APPEND EOF").split())
+    if java:
+        keywords.update("CLASS PUBLIC PRIVATE PROTECTED STATIC VOID NEW NULL TRY CATCH THROW "
+                        "THROWS FINAL EXTENDS IMPLEMENTS THIS SUPER INT DOUBLE LONG BREAK".split())
+    names = {}
+    result = []
+    for token in tokens:
+        if token.isidentifier() and token not in keywords:
+            token = names.setdefault(token, f"v{len(names)}")
+        elif token.isdecimal() and int(token) > 1:
+            token = "N"
+        result.append(token)
+    return tuple(result)
+
+
+def similar_programs(sample: tuple[str, ...], answer: tuple[str, ...]) -> bool:
+    if sample[:len(answer)] == answer:
+        return True
+    if min(len(answer), len(sample)) < 0.9 * max(len(answer), len(sample)):
+        return False
+
+    # Declaration order changes every subsequent local-variable number. For
+    # review leads only, compare operations independently of these numbers.
+    def operations(tokens: tuple[str, ...]) -> list[str]:
+        return ["var" if token.startswith("v") else token for token in tokens]
+
+    compare = SequenceMatcher(None, operations(sample), operations(answer), autojunk=False)
+    return compare.quick_ratio() >= 0.9 and compare.ratio() >= 0.9
+
+
+def rule_shapes(body: str):
+    """Normalise complete declarative examples in blocks or inline marking points."""
+    statement = r"(?:FACT|RULE|GOAL) \w+\([^()\n]*\)(?: (?:IF|AND|OR) \w+\([^()\n]*\))*"
+    group = []
+    for match in re.finditer(statement, body):
+        if match[0].startswith("FACT ") and any(s.startswith("RULE ") for s in group):
+            group.clear()
+        group.append(match[0])
+        if not match[0].startswith("GOAL "):
+            continue
+        if group[0].startswith("FACT ") and any(s.startswith("RULE ") for s in group):
+            names = {}
+            tokens = re.findall(r"\w+|[(),]", " ".join(group))
+            yield tuple(token if token in {"FACT", "RULE", "GOAL", "IF", "AND", "OR", "(", ")", ","}
+                        else names.setdefault(token, len(names)) for token in tokens)
+        group.clear()
+
+
+def check_answer_reuse() -> list[str]:
+    """Return review leads only. Similar methods can be pedagogically intentional."""
+    warnings = []
+    lists, programs, matches = {}, {}, {}
+    examples = {}
+    rules = {}
+    classes = {}
+    for path in sorted(EXPECTED_CHAPTERS | REVIEW_PAGES):
+        text = path.read_text(encoding="utf-8")
+        course = path.parent
+        paper = path.name.partition("-review")[0]
+        tables = {}
+        for section in re.finditer(r"^#{2,4} ([^\n]+)\n(.*?)(?=^#{2,4} |\Z)", text, re.M | re.S):
+            title, body = section.groups()
+            line = text.count("\n", 0, section.start(2)) + 1
+            # Compare complete three-input truth tables, never header/column names alone.
+            if title.startswith("Worked Example ") or title == "20-Mark Exam Practice":
+                for table in re.finditer(r"(?:^[ \t]*\|(?:[ \t]*[01][ \t]*\|){4}[ \t]*\n){8}", body, re.M):
+                    rows = tuple(sorted(re.sub(r"[^01]", "", row) for row in table[0].splitlines()))
+                    row_line = line + body.count("\n", 0, table.start())
+                    if len({row[:3] for row in rows}) != 8:
+                        continue
+                    if title.startswith("Worked Example "):
+                        tables[rows] = row_line
+                    elif rows in tables:
+                        warnings.append(f"repeated truth table: {relative(path)}:{tables[rows]} and {row_line}")
+            example = title.startswith("Worked Example ") or title.endswith("Drill Answers")
+            scheme = "indicative marking points" in title.casefold()
+            if "GOAL " in body:
+                for shape in rule_shapes(body):
+                    key = (course, shape)
+                    if path in EXPECTED_CHAPTERS:
+                        rules[key] = (path, line)
+                    elif scheme and key in rules:
+                        source, pos = rules[key]
+                        warnings.append(f"declarative example reused: {relative(source)}:{pos} "
+                                        f"and {relative(path)}:{line}")
+            if not example and not scheme and not (path in EXPECTED_CHAPTERS and "```java" in body):
+                continue
+
+            previous, first, previous_line = 0, (), 0
+            for item in re.finditer(r"^(\d+)\.[ \t]*([^\n]*)", body, re.M):
+                index = int(item[1])
+                second = compact_answer_list(item[2])
+                # Two consecutive marked parts and at least five ordered answers.
+                chain = first + second
+                if index == previous + 1 and first and second and len(chain) >= 5 and len(set(chain)) >= 4:
+                    other = lists.setdefault((course, paper, first, second), (path, previous_line))
+                    if other[0] != path:
+                        warnings.append(f"repeated ordered answers ({len(chain)} marks): "
+                                        f"{relative(other[0])}:{other[1]} and {relative(path)}:{previous_line}")
+                previous, first, previous_line = index, second, line + body.count("\n", 0, item.start())
+
+            for block in re.finditer(r"^[ \t]*```(text|pseudocode|java)[ \t]*\n(.*?)^[ \t]*```[ \t]*$", body, re.M | re.S):
+                java = block[1] == "java"
+                if not (java or example or scheme):
+                    continue
+                shape = pseudocode_shape(block[2], java)
+                if not shape:
+                    continue
+                start = line + body.count("\n", 0, block.start(2))
+                if java:
+                    # A paper wraps several ADTs and a test harness in one class.
+                    # Compare individual nested classes at their own indentation.
+                    for nested in re.finditer(r"^([ \t]+)static class \w+[^\n]*\{.*?^\1\}", block[2], re.M | re.S):
+                        component = pseudocode_shape(nested[0], java=True)
+                        if len(component) < 90:
+                            continue
+                        at = start + block[2].count("\n", 0, nested.start())
+                        if path in EXPECTED_CHAPTERS:
+                            classes.setdefault(course, []).append((component, path, at))
+                        else:
+                            for sample, source, pos in classes.get(course, []):
+                                if similar_programs(sample, component):
+                                    warnings.append(f"nested Java class reused: {relative(source)}:{pos} "
+                                                    f"and {relative(path)}:{at}")
+                # A complete paper solution may be a worked example minus a trailing check.
+                if len(shape) >= 45:
+                    group = examples.setdefault((course, java), [])
+                    if example or (java and path in EXPECTED_CHAPTERS):
+                        group.append((shape, path, start))
+                    elif path in REVIEW_PAGES:
+                        for sample, source, pos in group:
+                            if similar_programs(sample, shape):
+                                warnings.append(f"worked example reused: {relative(source)}:{pos} "
+                                                f"and {relative(path)}:{start}")
+                if example:
+                    continue
+                others = programs.setdefault((course, shape), {})
+                for other, pos in others.items():
+                    if other != path and (path in REVIEW_PAGES or other in REVIEW_PAGES):
+                        matches.setdefault((other, path), {})[shape] = (pos, start)
+                others[path] = start
+    for (a, b), blocks in matches.items():
+        if len(blocks) >= 2:  # One common algorithm is not enough.
+            left, right = zip(*blocks.values())
+            warnings.append(f"repeated pseudocode ({len(blocks)} different blocks): "
+                            f"{relative(a)}:{','.join(map(str, left))} and {relative(b)}:{','.join(map(str, right))}")
+    return warnings
+
+
 def code_blocks(text: str, language: str) -> list[str]:
     """Include fenced examples indented inside numbered Markdown answers."""
     pattern = re.compile(
@@ -1839,6 +2405,17 @@ def check_java_code_blocks(errors: list[str]) -> None:
                         if result.returncode != 0:
                             add_error(errors, path, f"Java smoke test {classes[0]} failed: "
                                       + (result.stderr or result.stdout).strip())
+                        elif path in (A2_REVIEW_PAGE, A2_REVIEW_PAGE_2):
+                            paper = "A" if path == A2_REVIEW_PAGE else "B"
+                            labels = re.findall(
+                                r"^([AB]\d\.\d+) .+ \| expected .+ \| actual .+ \| PASS$",
+                                result.stdout, re.M,
+                            )
+                            expected = [f"{paper}{block_number}.{i}" for i in range(1, 5)]
+                            if sorted(labels) != expected:
+                                add_error(errors, path, f"{classes[0]} needs four distinct passing test records")
+                    elif path in (A2_REVIEW_PAGE, A2_REVIEW_PAGE_2):
+                        add_error(errors, path, f"{classes[0]} needs a runnable test program")
                 except subprocess.TimeoutExpired:
                     add_error(errors, path, f"Java block {block_number} timed out")
 
@@ -1922,6 +2499,11 @@ def check_assessment_alignment(errors: list[str]) -> None:
                     actual = answer_marks(response)
                     if actual != expected_marks:
                         add_error(errors, path, f"Question {number}.{part} answer marks total {actual}, expected {expected_marks}")
+                    if path == AS_REVIEW_PAGE_2 and number == "2":
+                        # Counting internally does not meet the required output.
+                        points = response.partition("\n\n")[0]
+                        if not re.search(r"\b(?:display|output|report)\s+(?:the\s+)?count\b", points, re.I):
+                            add_error(errors, path, f"Question 2.{part} must award credit for reporting the count")
 
     for path in sorted(EXPECTED_CHAPTERS):
         text = path.read_text(encoding="utf-8")
@@ -2034,6 +2616,7 @@ def check_chapter_overviews(errors: list[str]) -> None:
 
 
 def check_marked_content(errors: list[str]) -> None:
+    check_diagnostic_examples(errors)
     check_editorial_contracts(errors)
     check_syllabus_alignment_contracts(errors)
     check_chapter_overviews(errors)
@@ -2095,7 +2678,6 @@ def check_marked_content(errors: list[str]) -> None:
         [
             "Original practice paper",
             "1 hour 30 minutes",
-            "9618, examinations 2027–2029, Version 2",
             "Question 8 — Databases [10]",
             "**45** | **30**",
         ],
@@ -2198,8 +2780,6 @@ def check_marked_content(errors: list[str]) -> None:
     check_ao_totals(errors, AS_PAPER1_REVIEW_PAGE_2, 45, 30)
     check_ao_totals(errors, A2_PAPER3_REVIEW_PAGE, 45, 30)
     check_ao_totals(errors, A2_PAPER3_REVIEW_PAGE_2, 45, 30)
-    check_java_code_blocks(errors)
-    check_python_code_blocks(errors)
     check_assessment_alignment(errors)
 
 
@@ -2224,8 +2804,23 @@ def check_syllabus_conventions(errors: list[str]) -> None:
             add_error(errors, path, "uses same-line IF ... THEN instead of the 0478 pseudocode format")
         if re.search(r"ORDER BY[^;\n]*\b(?:ASC|DESC)\s*;", text, re.IGNORECASE):
             add_error(errors, path, "uses ASC/DESC instead of the active 0478 ASCENDING/DESCENDING notation")
-        for call in re.finditer(r"\bROUND\s*\(([^()\n]*)\)", text, re.IGNORECASE):
-            arguments = [argument.strip() for argument in call.group(1).split(",")]
+        for call in re.finditer(r"\bROUND\s*\((?=([^\n]*))", text, re.IGNORECASE):
+            # Only count separators in ROUND itself, e.g. ROUND(Area(W, H), 2).
+            depth = 0
+            start = 0
+            arguments = []
+            for index, char in enumerate(call[1]):
+                if not depth and char in ",)":
+                    arguments.append(call[1][start:index].strip())
+                    if char == ")":
+                        break
+                    start = index + 1
+                elif char == "(":
+                    depth += 1
+                elif char == ")":
+                    depth -= 1
+            else:
+                arguments = []
             if len(arguments) != 2 or not all(arguments):
                 add_error(errors, path, "0478 ROUND must use ROUND(value, places)")
         for block in re.findall(r"```(?:text|pseudocode)\s*\n(.*?)```", text, re.DOTALL | re.IGNORECASE):
@@ -2234,8 +2829,18 @@ def check_syllabus_conventions(errors: list[str]) -> None:
 
     for course in ("as-9618", "a2-9618"):
         for path in sorted((ROOT / course).glob("*.md")):
-            if re.search(r"\bRANDOM\s*\(\s*\)", path.read_text(encoding="utf-8"), re.IGNORECASE):
+            text = path.read_text(encoding="utf-8")
+            if re.search(r"\bRANDOM\s*\(\s*\)", text, re.IGNORECASE):
                 add_error(errors, path, "9618 content must use RAND(x), not 0478 RANDOM()")
+            for block in code_blocks(text, "text") + code_blocks(text, "pseudocode"):
+                # Check explicit scalar declarations only. Many examples are fragments.
+                types = {}
+                for names, kind in re.findall(r"^\s*DECLARE\s+([\w, ]+)\s*:\s*(\w+)\s*$", block, re.M | re.I):
+                    for name in names.split(","):
+                        types[name.strip().upper()] = kind.upper()
+                for target in re.findall(r"^\s*READFILE\s+[^,\n]+,\s*(\w+)\s*$", block, re.M | re.I):
+                    if types.get(target.upper(), "STRING") != "STRING":
+                        add_error(errors, path, f"READFILE must read text into a STRING, found {target}")
 
     forbidden_regressions = {
         AS_PAPER1_REVIEW_PAGE_2: [
@@ -2244,6 +2849,11 @@ def check_syllabus_conventions(errors: list[str]) -> None:
             "virtual memory allows a program",
         ],
         IG_PAPER1_REVIEW_PAGE_2: ["artificial neural network may learn"],
+        ROOT / "ig-0478" / "chapter-2.md": ["| Final byte |"],
+        ROOT / "as-9618" / "chapter-2.md": [
+            "can only be accessed by devices in the same LAN",
+            "only accessible within LAN; assigned by router",
+        ],
         ROOT / "ig-0478" / "chapter-4.md": ["State what is meant by a buffer"],
         ROOT / "ig-0478" / "chapter-5.md": [
             "browser can use the server’s public key to encrypt data",
@@ -2270,6 +2880,13 @@ def check_svg_xml(errors: list[str]) -> None:
             add_error(errors, path, f"invalid SVG XML: {error}")
 
 
+def relative_luminance(colour: str) -> float:
+    """WCAG sRGB luminance for a six-digit colour token."""
+    channels = [value / 255 for value in bytes.fromhex(colour)]
+    linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in channels]
+    return sum(v * weight for v, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+
 def check_accessibility_baseline(errors: list[str]) -> None:
     index = ROOT / "index.html"
     index_text = index.read_text(encoding="utf-8")
@@ -2277,6 +2894,59 @@ def check_accessibility_baseline(errors: list[str]) -> None:
     script_text = site_script.read_text(encoding="utf-8")
     style = ROOT / "assets" / "style.css"
     style_text = style.read_text(encoding="utf-8")
+    active_js = re.sub(r"/\*.*?\*/|//[^\n]*", "", script_text, flags=re.S)
+    transform = active_js.partition("hook.afterEach(")[2].partition("hook.doneEach(")[0]
+    if not re.search(r"template\.innerHTML\s*=\s*html;\s*foldAnswers\(template\.content\);"
+                     r"\s*return template\.innerHTML;", transform):
+        add_error(errors, site_script, "missing foldAnswers call before Docsify inserts HTML")
+    if 'role="alert"' not in transform or re.search(r"\breturn\s+html\b", transform):
+        add_error(errors, site_script, "unsafe fallback for unfurled answers")
+    if not re.search(r"if \(!isAnswerHeading\(heading\) \|\| heading\.closest\('details'\)\) return;", active_js):
+        add_error(errors, site_script, "incorrect disclosure guard")
+    if ("var level = drill ? 2 : headingLevel(heading);" not in active_js
+            or "drill ? endsDrill(heading, node) : endsAnswer(heading, node)" not in active_js):
+        add_error(errors, site_script, "missing drill boundary protection")
+    if not re.search(r"student\.addEventListener\('click',\s*(?:function\s*\(\)|\(\)\s*=>)\s*"
+                     r"(?:\{\s*window\.print\(\);?\s*\}|window\.print\(\))\s*\);", active_js):
+        add_error(errors, site_script, "student button must use ordinary printing")
+    if not re.search(r"'afterprint',\s*function\s*\(\)\s*\{\s*section\.classList\.remove\('print-with-answers'\)", active_js):
+        add_error(errors, site_script, "missing print mode reset after printing or cancelling")
+    if "summary.textContent = answerCaption(heading)" not in active_js or "title.textContent = answerCaption(title)" not in active_js:
+        add_error(errors, site_script, "missing answer caption protection")
+    if not re.search(r"target\s*\?\s*target\.closest\('\.answer-disclosure'\)\s*:\s*inIndexedAnswer\(href\)", active_js):
+        add_error(errors, site_script, "missing cross-page answer classification")
+    select = active_js.partition("function selectSearchResult(event)")[2].partition("pendingSearch = link.hash")[0]
+    if not select or re.search(r"if\s*\([^;]*narrowScreen[^;]*\)\s*return", select):
+        add_error(errors, site_script, "search selection must work on both layouts")
+    if not re.search(r"'focusin'[^}]*\.markdown-section[^}]*classList\.remove\('close'\)", active_js):
+        add_error(errors, site_script, "mobile drawer must close when focus enters content")
+    if not re.search(r"if \(title && subpart && !answer\) \{[^{}]*title\.textContent\s*=[^{}]*part\[0\]", active_js):
+        add_error(errors, site_script, "missing search answer title protection")
+    if not re.search(r"if \(answer \|\| subpart\)\s*\{\s*excerpt\.textContent = answer \? "
+                     r"'Open to view answers' : 'Open to view this part';\s*return;", active_js):
+        add_error(errors, site_script, "missing search answer redaction")
+    if "href.split('?')[0] === '#/'" not in active_js or "result.remove()" not in active_js:
+        add_error(errors, site_script, "missing search filter for Docsify's automatic cover entry")
+    if not re.search(r"if \(prompt\)\s*\{\s*title\.textContent = 'Exam practice ' \+ prompt\[1\];"
+                     r"\s*rawText = prompt\[2\];", active_js):
+        add_error(errors, site_script, "missing search prompt for heading-only questions")
+    active_css = re.sub(r"/\*.*?\*/", "", style_text, flags=re.S)
+    print_css = active_css.partition("@media print")[2]
+    if not re.search(r"\.markdown-section:not\(\.print-with-answers\) \.answer-disclosure,\s*"
+                     r"\.answer-disclosure > summary\s*\{\s*display:\s*none\s*!important;\s*\}", print_css):
+        add_error(errors, style, "missing student print answer exclusion rule")
+    for selectors, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", print_css):
+        if not re.search(r"\bdisplay\s*:\s*(?!\s*none\b)\S", declarations, re.I):
+            continue
+        for selector in selectors.split(","):
+            # Include qualified variants such as details.answer-disclosure[open].
+            selector = selector.replace(":not(.print-with-answers)", "").strip()
+            if (".print-with-answers" not in selector
+                    and re.search(r"(?:\.answer-disclosure\b|\bdetails\b)[^\s>+~]*$", selector)):
+                add_error(errors, style, "conflicting student print display override")
+                break
+    if not re.search(r"@media screen and \(min-width: 769px\)\s*\{\s*body\.close \.sidebar\s*\{\s*visibility:\s*hidden;", active_css):
+        add_error(errors, style, "closed desktop sidebar remains in tab order")
 
     index_contracts = [
         ('relativePath: true', "relative Markdown link resolution"),
@@ -2291,16 +2961,23 @@ def check_accessibility_baseline(errors: list[str]) -> None:
         ("main.id = 'main-content'", "a persistent main content target"),
         ("main.tabIndex = -1", "a programmatically focusable main target"),
         ("prepareSkipLink", "route-safe skip-link processing"),
+        ("querySelector('.cover.show .cover-course-action')", "cover skip destination"),
+        ("querySelector('article.markdown-section')", "article skip destination"),
         ("event.preventDefault()", "skip-link hash-router protection"),
         ("event.stopImmediatePropagation()", "skip-link router-event isolation"),
         ("main.focus()", "skip-link focus transfer"),
         ("event.key === 'Enter'", "skip-link keyboard activation"),
         ("answer-disclosure", "native answer disclosure processing"),
+        ("text.indexOf('indicative marking points')", "indicative marking point disclosure"),
+        ("'beforeprint'", "explicit answer printing"),
+        ("'afterprint'", "restoring folded answers after printing"),
         ("preparePageContents", "chapter and paper contents navigation"),
         ("revealContentAnchor", "answer-aware anchor navigation"),
+        ("panel.addEventListener('click', selectSearchResult", "mobile search result selection"),
+        ("focusSearchResult();", "search focus after route changes"),
         ("text.endsWith(' drill answers')", "targeted-drill answer disclosure processing"),
         ("text === 'file-operation check answers'", "file-operation answer disclosure processing"),
-        ("details.open = !details.open", "answer-disclosure keyboard toggling"),
+        ("details.appendChild(summary)", "native keyboard-operable answer summary"),
         ("table-scroll", "focusable horizontal table processing"),
         ("course-hub-return", "course-bounded pagination return"),
         ("prepareChapterOverviews", "chapter overview preparation"),
@@ -2313,6 +2990,7 @@ def check_accessibility_baseline(errors: list[str]) -> None:
 
     style_contracts = [
         (":focus-visible", "visible keyboard focus styling"),
+        ("outline: 3px solid var(--focus)", "keyboard focus outline"),
         ("prefers-reduced-motion: reduce", "reduced-motion support"),
         ("@media print", "A4 print styling"),
         ("--muted: #59697d", "contrast-safe muted text"),
@@ -2331,6 +3009,16 @@ def check_accessibility_baseline(errors: list[str]) -> None:
     for needle, description in style_contracts:
         if needle not in style_text:
             add_error(errors, style, f"missing {description}")
+
+    colours = dict(re.findall(r"--([\w-]+):\s*#([0-9a-fA-F]{6})\s*;", style_text))
+    if not {"focus", "soft", "code-bg"} <= colours.keys():
+        add_error(errors, style, "missing focus or background colour token")
+    else:
+        focus = relative_luminance(colours["focus"])
+        for background in ("ffffff", colours["soft"], colours["code-bg"]):
+            low, high = sorted((focus, relative_luminance(background)))
+            if (high + 0.05) / (low + 0.05) < 3:
+                add_error(errors, style, f"focus contrast below 3:1 on #{background}")
 
 
 def check_mermaid_runtime(errors: list[str]) -> None:
@@ -2378,6 +3066,7 @@ def main() -> int:
     errors: list[str] = []
     source_ids = check_source_manifest(errors)
     check_semantic_audit_registers(errors, source_ids)
+    check_mark_scheme_links(errors)
     check_chapter_inventory(errors)
     check_headings_and_fences(errors)
     check_chapter_heading_numbering(errors)
@@ -2390,6 +3079,13 @@ def main() -> int:
     check_svg_xml(errors)
     check_accessibility_baseline(errors)
     check_mermaid_runtime(errors)
+    for message in check_answer_reuse():
+        print(f"Manual review: {message}")
+
+    if not errors:
+        # Only run executable examples after the static checks have passed.
+        check_java_code_blocks(errors)
+        check_python_code_blocks(errors)
 
     if errors:
         print(f"Site checks failed with {len(errors)} error(s):")
@@ -2412,6 +3108,8 @@ def main() -> int:
         f"- all {len(source_ids)} registered official sources have Cambridge URLs, "
         "SHA-256 values and authority metadata; no PDFs are stored in the repository"
     )
+    print("- MS and linked QP subquestions match registered topics, documents and pages")
+    print("- exam and drill answers have foldable headings and non-empty sections")
     print("- all three semantic audit registers match coverage.md and finish with verified status")
     print("- both IGCSE Paper 1 sets have 6 questions, 75 marks and AO1/AO2/AO3 45/15/15")
     print("- IGCSE Paper 2 chapters satisfy worked-example and exact 10/20-mark contracts")

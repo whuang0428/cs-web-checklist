@@ -1,6 +1,6 @@
 # AS 9618 Chapter 1: Information Representation
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -170,6 +170,8 @@ AS Paper 1 may ask for **12-bit binary**, not only 8-bit. Always count the requi
 
 ### Binary ↔ hexadecimal
 
+Each hexadecimal digit represents four bits, so a programmer can write a 32-bit memory address using just eight digits. In a colour code such as `#FF8000`, each pair of digits gives one 8-bit component (red 255, green 128, blue 0).
+
 #### Binary to hexadecimal
 
 Convert `110001100111` to hexadecimal.
@@ -223,15 +225,14 @@ Sources: [9618/12 · May/June 2024 · Q7(b)](https://pastpapers.papacambridge.co
 
 #### One's complement
 
-One's complement reverses every bit.
+In one's-complement representation, a positive integer keeps its binary digits with a leading sign bit of 0. To represent its negative, invert every bit, including the sign bit.
 
 ```text
-01011010
-becomes
-10100101
++90  01011010
+-90  10100101
 ```
 
-To form the two's complement of a fixed-width positive integer, invert every bit and add 1. Keep the stated number of bits.
+To represent the negative of a positive integer in two's complement, invert every bit and add 1. Keep the stated number of bits.
 
 ---
 
@@ -367,7 +368,7 @@ Overflow can occur when:
 
 ### Binary Coded Decimal (BCD)
 
-Sources: [9618/12 · May/June 2025 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_12.pdf#page=5); [9618/12 · October/November 2023 · Q3(b)(iii), Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=4); [9618/12 · October/November 2025 · Q7(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=9).
+Sources: [9618/12 · May/June 2025 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_12.pdf#page=5); [9618/12 · October/November 2023 · Q3(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=4); [9618/12 · October/November 2023 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=5); [9618/12 · October/November 2025 · Q7(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_12.pdf#page=9).
 
 #### What BCD does
 
@@ -404,14 +405,14 @@ BCD = 0101 0111 0011
 
 | Application | Why BCD is suitable |
 | --- | --- |
-| financial / banking calculations | exact decimal values, avoids accumulating rounding errors |
+| financial / banking calculations | amounts such as 0.10 can be stored exactly with two decimal places |
 | electronic display | each denary digit can be displayed separately |
 | date/time in BIOS | straightforward conversion to displayed decimal digits |
 | barcode systems | decimal digits can be represented accurately |
 
 #### Exam-style phrasing
 
-> BCD is used where exact decimal digits are needed, because normal binary may not represent decimal fractions exactly and this could cause rounding errors.
+> BCD stores each decimal digit separately. A value such as 0.10 is exact with two decimal places in BCD, whereas a finite binary fraction can only approximate it.
 
 ---
 
@@ -425,7 +426,7 @@ Sources: [9618/13 · October/November 2025 · Q1(b), Q1(c)](https://pastpapers.p
 
 #### How text is stored
 
-> Each character has a unique binary code, and the codes are stored in sequence.
+> An encoding converts character codes to a sequence of bits. Codes and storage length depend on the chosen scheme.
 
 ---
 
@@ -434,7 +435,7 @@ Sources: [9618/13 · October/November 2025 · Q1(b), Q1(c)](https://pastpapers.p
 | Character set | Typical bits | Key point |
 | --- | ---: | --- |
 | ASCII | 7 bits | 128 characters |
-| Extended ASCII | 8 bits | 256 characters |
+| Extended ASCII | 8 bits | 256 code positions in a particular code page |
 | Unicode | encoding-dependent; papers use 8, 16 or 32-bit examples | much wider range of languages and symbols |
 
 #### Unicode advantages over ASCII
@@ -647,7 +648,7 @@ RECTANGLE top-left(20,20), width 40, height 30
 
 ## Sound Representation
 
-Sources: [9618/12 · October/November 2023 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=7); [9618/13 · May/June 2023 · Q3(c)(i), Q3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=5); [9618/13 · October/November 2024 · Q6(c)(i), Q6(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=6); [9618/13 · May/June 2025 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_13.pdf#page=4); [9618/13 · October/November 2023 · Q1(a), Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=3).
+Sources: [9618/12 · October/November 2023 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=7); [9618/13 · May/June 2023 · Q3(c)(i), Q3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=5); [9618/13 · October/November 2024 · Q6(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=6); [9618/13 · October/November 2024 · Q6(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=7); [9618/13 · May/June 2025 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_13.pdf#page=4); [9618/13 · October/November 2023 · Q1(a), Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=3).
 
 ### Analogue sound
 
@@ -696,7 +697,7 @@ A 30-second stereo sound has sample rate 44 100 Hz and sampling resolution 16 bi
 
 ## 1.3 Compression
 
-Sources: [9618/11 · May/June 2023 · Q1(c)(i), Q1(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_11.pdf#page=3); [9618/13 · May/June 2024 · Q2(b)(i), Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=3); [9618/13 · October/November 2024 · Q6(b)(iii), Q6(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=6); [9618/12 · October/November 2023 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=6); [9618/11 · May/June 2025 · Q2(b)(i), Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_11.pdf#page=5).
+Sources: [9618/11 · May/June 2023 · Q1(c)(i), Q1(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_11.pdf#page=3); [9618/13 · May/June 2024 · Q2(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=3); [9618/13 · May/June 2024 · Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=4); [9618/13 · October/November 2024 · Q6(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=6); [9618/13 · October/November 2024 · Q6(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=7); [9618/12 · October/November 2023 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=6); [9618/11 · May/June 2025 · Q2(b)(i), Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_11.pdf#page=5).
 
 ### Why compression is needed
 
@@ -733,7 +734,7 @@ Benefits:
 
 For real-time video conferences, lossy compression is usually more appropriate because:
 
-+ it reduces file size more than lossless
++ it can achieve a smaller file size than lossless compression for the same source
 + less bandwidth / data is needed
 + buffering is reduced
 + the video can stay closer to real time
@@ -821,8 +822,8 @@ A vector diagram might repeat the same colour and line-style text for many shape
 ### Compression Transfer Drill
 
 1. Explain why dictionary compression can be suitable for an exact transcript with repeated phrases. **[3]**
-2. Encode the pixel row `red, red, red, red, blue, blue` with RLE. Explain why a row alternating red and blue may not get smaller. **[3]**
-3. Explain how repeated drawing-command text in a vector file can be compressed without changing any shape. State one reason the compressed file may not be smaller. **[3]**
+2. Encode `green, green, blue, blue, blue, green` as (count, colour) pairs. Explain why a row alternating red and blue may not get smaller. **[3]**
+3. A vector file uses the same 6-byte style command twice. Another uses it ten times. A dictionary costs 10 bytes in each file, including the original command, and each reference costs 2 bytes. All other data stays the same. Decide whether to use the dictionary for each file, showing byte counts. Explain how to recover the original shapes. **[3]**
 4. Select a compression approach for streamed music where some loss is acceptable, and explain the trade-off. **[3]**
 
 **Total: 12 marks**
@@ -830,8 +831,8 @@ A vector diagram might repeat the same colour and line-style text for many shape
 #### Compression Transfer Drill Answers
 
 1. Store repeated sequences in a dictionary **[1]** and use references rather than repeating the full sequence **[1]**; the original character sequence can be restored exactly **[1]**.
-2. `(4, red), (2, blue)` **[1]**; alternating colours create runs of length one **[1]**, so storing counts as well as colours can increase the size **[1]**.
-3. Replace repeated command/attribute sequences with dictionary references **[1]**; restore the original commands, attributes and coordinates during decompression **[1]**. Overhead for the dictionary/references may exceed the saving in a short or non-repetitive file **[1]**.
+2. `(2, green), (3, blue), (1, green)` **[1]**. Keep the separate green runs in order. Alternating colours create runs of length one **[1]**, so storing counts as well as colours can increase the size **[1]**.
+3. For two commands, keep the original 12 bytes because the dictionary and references use `10 + 2 × 2 = 14` bytes **[1]**. For ten, use references. The total is `10 + 10 × 2 = 30` bytes, saving 30 of the original 60 bytes **[1]**. Replace each reference with the exact stored command at its original position, retaining all coordinates and attributes **[1]**.
 4. Perceptual lossy compression **[1]**; fewer transmitted bits reduce the data rate needed for the stream **[1]**; some audio information is discarded permanently, so quality may fall and the original samples cannot be reconstructed exactly **[1]**.
 
 ---
@@ -865,7 +866,7 @@ A vector diagram might repeat the same colour and line-style text for many shape
 + **wider range of characters**
 + **more languages**
 + **symbols / emojis**
-+ **more bits per character**
++ **storage depends on the encoding**
 
 ### Bitmap / vector / sound
 
@@ -944,7 +945,7 @@ A vector diagram might repeat the same colour and line-style text for many shape
 
 ### Justify lossy compression for a video conference
 
-> Lossy compression is suitable because a video is data-intensive and must be transmitted in real time. Lossy compression reduces the file size more than lossless compression, so less bandwidth is needed and buffering is reduced. Some loss of quality is acceptable because users can still understand the video and audio.
+> A video call needs a continuous stream of data. Lossy compression can reduce the bit rate enough to avoid repeated pauses on a slow link. Some loss of detail is acceptable if people can still see and hear each other clearly.
 
 ### Justify lossless compression for program code
 
@@ -952,7 +953,7 @@ A vector diagram might repeat the same colour and line-style text for many shape
 
 ### Explain BCD use in financial systems
 
-> BCD is suitable because each decimal digit is stored separately. This helps represent decimal values accurately and avoids accumulating rounding errors that may occur when decimal fractions are stored in normal binary.
+> A two-decimal-place BCD field represents 0.10 exactly, avoiding an approximation when the amount is stored. A calculation such as dividing 1.00 equally among three people still needs a rounding rule.
 
 ### Explain RLE using an image
 
@@ -1007,8 +1008,8 @@ D --> E[Digital sound file]
 Use these questions to test the small syllabus details that broad calculation questions can miss.
 
 1. Complete the unit table by giving the number of bits in a nibble and a byte, then distinguish the decimal prefixes `kilo`, `mega`, `giga`, `tera` from the binary prefixes `kibi`, `mebi`, `gibi`, `tebi`. **[10]**
-2. Represent denary `59` in BCD. State how an 8-bit negative integer is formed using one's complement and two's complement. Give one suitable application of BCD and one suitable use of hexadecimal. **[6]**
-3. Explain why a computer needs a character set. Distinguish ASCII, extended ASCII and Unicode, and state how a character is stored internally. **[5]**
+2. Represent denary `59` in BCD. State how an 8-bit negative integer is formed using one's complement and two's complement. Explain one suitable application of BCD and one suitable use of hexadecimal. **[6]**
+3. Explain why a computer needs a character set. Distinguish ASCII, extended ASCII and Unicode. Using the ASCII entries `S = 83`, `U = 85`, `N = 78` (denary), show how to store `SUN` with one byte per character. **[5]**
 4. A bitmap image is displayed on a screen. Explain the roles of pixels and the file header, distinguish image resolution from screen resolution, and explain the effects of increasing image resolution and colour depth on quality and file size. **[8]**
 5. Explain how a vector drawing is represented using drawing objects, object properties and a drawing list. Choose bitmap or vector for (a) a detailed photograph and (b) a logo that must be enlarged, justifying both choices. **[7]**
 6. Describe how analogue sound is sampled and stored digitally. Explain how increasing sampling rate and sampling resolution affects the stored sound and file size. **[6]**
@@ -1017,10 +1018,10 @@ Use these questions to test the small syllabus details that broad calculation qu
 
 1. A nibble is 4 bits and a byte is 8 bits **[2]**. Decimal prefixes use powers of 1000: kilo `10^3`, mega `10^6`, giga `10^9`, tera `10^12` **[4]**. Binary prefixes use powers of 1024: kibi `2^10`, mebi `2^20`, gibi `2^30`, tebi `2^40` **[4]**. **[10]**
 2. `59` in BCD is `0101 1001` **[2]**. One's complement inverts every bit of the positive pattern **[1]**; two's complement inverts the bits and adds 1 **[1]**. BCD suits separate decimal digits such as those on a calculator or digital display **[1]**; hexadecimal gives a compact representation of binary values such as machine code, memory addresses, colour values or MAC addresses **[1]**. **[6]**
-3. A character set defines the mapping between characters and numeric codes **[1]**. ASCII provides a basic character repertoire **[1]**; extended ASCII adds more codes but depends on the selected code page **[1]**; Unicode supplies a much larger common code space for many writing systems and symbols **[1]**. The chosen code is stored as a binary value **[1]**. **[5]**
+3. A character set provides a shared mapping between characters and numeric codes **[1]**. ASCII provides 128 code positions **[1]**. Extended ASCII adds more codes but depends on the selected code page **[1]**. Unicode supplies a much larger common code space for many writing systems and symbols **[1]**. Store the three bytes in order as `01010011 01010101 01001110` **[1]**. **[5]**
 4. A bitmap is a grid of pixels, each storing a colour value **[1]**. Its header stores metadata needed to interpret the data, such as dimensions, colour depth or format **[1]**. Image resolution is the pixel dimensions of the stored image, whereas screen resolution is the pixel dimensions available on the display **[2]**. More image pixels can preserve finer spatial detail but increase the amount of data **[2]**. Greater colour depth allows more possible colours/smoother gradation but uses more bits per pixel **[2]**. **[8]**
-5. A vector file stores geometric drawing objects **[1]**, properties such as coordinates, dimensions, line or fill colour **[1]**, and an ordered drawing list that controls how the objects are rendered/overlap **[1]**. A detailed photograph should normally use a bitmap because it contains continuous, irregular pixel detail **[2]**. A logo should normally use a vector because its shapes can be resized without pixelation and remain easy to edit **[2]**. **[7]**
-6. An ADC measures the analogue signal at regular time intervals **[1]**; each sample's amplitude is quantised to one of the available levels and stored in binary **[2]**. A higher sampling rate records more measurements per second and can reproduce higher-frequency detail, while increasing file size **[1]**. Greater sampling resolution provides more amplitude levels and can reduce quantisation error, while also increasing file size **[2]**. **[6]**
+5. A vector file stores geometric drawing objects **[1]**, properties such as coordinates, dimensions, line or fill colour **[1]**, and an ordered drawing list that controls how the objects are rendered/overlap **[1]**. (a) A detailed photograph suits a bitmap because it contains continuous, irregular pixel detail **[2]**. (b) A logo suits a vector because its shapes can be resized without pixelation and remain easy to edit **[2]**. **[7]**
+6. An ADC measures the analogue signal at regular time intervals **[1]**; each sample's amplitude is quantised to one of the available levels and stored in binary **[2]**. A higher sampling rate records more measurements per second and can reproduce higher-frequency detail, while increasing file size (both effects required) **[1]**. Greater sampling resolution provides more amplitude levels and can reduce quantisation error, while also increasing file size **[2]**. **[6]**
 
 ## Required Ideas and Exam Language
 
@@ -1042,10 +1043,10 @@ The worked calculations, process templates and scenario answers above model the 
 ### Questions
 
 1. State the difference between a kilobyte and a kibibyte. [1]  
-2. Convert `110001100111` to hexadecimal. [1]  
-3. Convert `11100010` from 8-bit two's complement to denary. [1]  
-4. Convert positive binary `00101101` to its 8-bit one's-complement representation. [1]
-5. Convert BCD `0101 0111 0011` to denary. [1]  
+2. Convert `110111101001` to hexadecimal. [1]
+3. Convert `10111011` from 8-bit two's complement to denary. [1]
+4. Write the 8-bit one's-complement representations of `+45` and `-45`, in that order. [1]
+5. Convert BCD `1000 0010 0100` to denary. [1]
 6. State one advantage of Unicode over ASCII. [1]  
 7. State the formula for bitmap file size in bits. [1]  
 8. Give the term for the number of bits used to store each sound amplitude measurement. [1]  
@@ -1055,10 +1056,10 @@ The worked calculations, process templates and scenario answers above model the 
 ## Quick Check Answers
 
 1. KB = 1000 bytes; KiB = 1024 bytes.  
-2. `C67`  
-3. `-30`  
-4. `11010010`
-5. `573`  
+2. `DE9`
+3. `-69`
+4. `00101101` and `11010010` (both required). The leading 0 marks the positive value. Inverting all eight bits gives -45, with a leading 1.
+5. `824`
 6. Unicode represents more characters/languages/symbols/emojis.  
 7. `number of pixels × bit depth` or `width × height × bit depth`  
 8. Sampling resolution / bit depth.  
@@ -1074,12 +1075,15 @@ The worked calculations, process templates and scenario answers above model the 
 ### Question 1: Number systems and character sets [8]
 
 (a) State one difference between a tebibyte and a terabyte. [1]  
-(b) Convert the denary integer 558 into 12-bit binary. [1]  
+(b) Convert the denary integer 941 into 12-bit binary. [1]
+
 (c) Convert your answer in part (b) into hexadecimal. [1]  
-(d) Convert the 8-bit two's complement binary integer `11100010` into denary. [1]  
+(d) Convert the 8-bit two's complement integer `10000001` into denary. [1]
+
 (e) Perform both calculations, giving 8-bit results: add two's-complement `00101101` (+45) and `11101110` (-18); subtract unsigned `00110101` from `10010110`. [2]
 
 (f) Explain why adding two binary integers can cause overflow. [1]
+
 (g) Explain one reason why BCD is used in financial calculations. [1]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
@@ -1087,19 +1091,23 @@ The worked calculations, process templates and scenario answers above model the 
 #### Question 1 Indicative Marking Points
 
 (a) Tebibyte uses binary prefix / powers of 2 / 1024, terabyte uses decimal prefix / powers of 10 / 1000. [1]  
-(b) `0010 0010 1110` [1]  
-(c) `22E` [1]  
-(d) `-30` [1]  
+(b) `0011 1010 1101` [1]
+
+(c) `3AD` [1]
+
+(d) `−128 + 1 = −127` [1]
+
 (e) `00011011` (+27) [1]; `01100001` [1]
 
 (f) The result is outside the range/needs more bits than the fixed-size register can store [1]
-(g) Decimal values must be accurate / avoids rounding errors / stores each denary digit separately. [1]
+
+(g) Storing each decimal digit separately lets a fixed two-decimal-place field represent amounts such as 0.10 exactly. [1]
 
 ---
 
 ### Question 2: Bitmap image and sound [7]
 
-A digital camera creates an image with 2 000 000 pixels and a bit depth of 16 bits.
+A digital camera stores 1 500 000 pixels at 24 bits per pixel. Ignore headers and compression.
 
 (a) Calculate the file size in MB. Show working. [2]  
 (b) Explain the effect of decreasing the bit depth on the image and on the image file. [4]  
@@ -1112,12 +1120,12 @@ A digital camera creates an image with 2 000 000 pixels and a bit depth of 16 bi
 (a)
 
 ```text
-2 000 000 × 16 = 32 000 000 bits
-32 000 000 / 8 = 4 000 000 bytes
-4 000 000 / 1 000 000 = 4 MB
+1 500 000 × 24 = 36 000 000 bits
+36 000 000 / 8 = 4 500 000 bytes
+4 500 000 / 1 000 000 = 4.5 MB
 ```
 
-Suggested allocation: [1] for correct working, [1] for `4 MB`.
+Give [1] for the correct working and [1] for `4.5 MB`.
 
 (b)
 
@@ -1132,10 +1140,11 @@ Suggested allocation: [1] for correct working, [1] for `4 MB`.
 
 ### Question 3: Compression scenario [5]
 
-A school uses live video conferencing. The video is compressed before being transmitted using real-time bit streaming.
+A wildlife camera produces 6 Mbit/s of video. Its link can carry 2 Mbit/s. A ranger needs a live preview to spot movement and a local archive from which every original pixel can be recovered. Lossless compression gives 3 Mbit/s. A lossy setting gives 1.5 Mbit/s and movement is still clear. Assume constant rates and ignore overheads.
 
-(a) Explain why the video is compressed before transmission. [2]  
-(b) Identify whether lossy or lossless compression is more appropriate. Justify your answer. [3]
+(a) Explain why compression is needed for the preview. Use the rates to show why a larger buffer alone cannot solve the problem. [2]
+
+(b) Choose a compression method for each use. Justify the preview choice using the compressed rates and the ranger's needs. Explain your archive choice. [3]
 
 <span id="question-3-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -1143,15 +1152,14 @@ A school uses live video conferencing. The video is compressed before being tran
 
 (a)
 
-+ video is data-intensive / large file size [1]
-+ reducing file size reduces bandwidth / reduces buffering / allows faster transmission [1]
++ The original rate of 6 Mbit/s exceeds the 2 Mbit/s link, so compression must reduce the data sent per second [1].
++ The queue would grow by 4 Mbit every second. A larger buffer only delays overflow as the preview falls further behind [1].
 
 (b)
 
-+ lossy compression is more appropriate [the choice alone is insufficient; the explanation must be consistent]
-+ reduces file size more than lossless [1]
-+ less bandwidth / data is needed, so buffering is reduced [1]
-+ some data can be removed without noticeably affecting user experience / resolution or audio sample rate can be reduced [1]
++ Choose lossy compression for the preview because 1.5 Mbit/s fits the link while 3 Mbit/s exceeds it [1].
++ The ranger can still spot movement despite the lost detail [1].
++ Use lossless compression for the local archive so every pixel can be reconstructed exactly [1].
 
 ---
 

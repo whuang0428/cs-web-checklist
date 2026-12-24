@@ -96,23 +96,23 @@ A **URL** is a **text-based address for a web page**. It can contain:
 | Part | Meaning | Example |
 | --- | --- | --- |
 | **Protocol** | Rules used to transfer data | `https://` |
-| **Domain name** | Human-readable website address | `example.com` |
-| **Path / area** | Folder or section in the website | `/shop/` |
+| **Domain name (hostname)** | Name of the host to look up using DNS | `www.example.com` |
+| **Path** | Resource requested from that host | `/shop/index.html` |
 | **Web page / file name** | Exact page or file requested | `index.html` |
 
 
 ```latex
 https://www.example.com/shop/index.html
-│       │               │    │
-│       │               │    └── web page / file name
-│       │               └────── path / area within website
-│       └────────────────────── domain name
+│       │              │     │
+│       │              │     └── web page / file name
+│       │              └─────── start of path
+│       └────────────────────── hostname
 └────────────────────────────── protocol
 ```
 
 #### Core Exam Sentences
 + A URL is a **text-based address** used to locate a web page.
-+ The **domain name** identifies the website.
++ The **hostname** here is the full domain name `www.example.com`. The DNS lookup excludes `https://` and the path.
 + The **web page name / file name** identifies the specific page or file.
 + The **protocol** tells the browser which rules to use, for example HTTP or HTTPS.
 
@@ -138,8 +138,8 @@ Sources: [0478/12 · May/June 2025 · Q5(c)(ii)](https://pastpapers.papacambridg
 Use this structure:
 
 1. The browser requests a secure connection and asks the web server to identify itself.
-2. The server sends its **digital certificate**, which the browser authenticates.
-3. If the certificate is invalid, the secure connection is rejected; if valid, encrypted communication can begin.
+2. The browser checks that the server’s **digital certificate** is trusted and valid for the requested hostname.
+3. After successful authentication and TLS setup, the browser sends the page request over the encrypted connection.
 4. In the **SSL model used by these questions**, asymmetric encryption uses a **public key** to encrypt and the corresponding **private key** to decrypt.
 5. Encryption makes intercepted data unreadable without the appropriate key.
 
@@ -149,11 +149,12 @@ Use this structure:
 sequenceDiagram
     participant B as Browser
     participant S as Web Server
-    B->>S: Request secure HTTPS page
+    B->>S: Start TLS connection
     S->>B: Send certificate information
-    B->>B: Check certificate is trustworthy
-    B->>S: Establish shared traffic keys securely
-    B->>S: Send data protected with traffic keys
+    B->>B: Check certificate trust and hostname
+    B->>S: Complete TLS setup
+    B->>S: Send encrypted page request
+    S->>B: Return encrypted page data
 ```
 
 > **Exam-safe sentence**：HTTPS uses SSL/TLS to encrypt data, so if the data is intercepted it cannot be understood.
@@ -175,8 +176,8 @@ A **web browser** is software used to **retrieve, render and display web pages**
 | Function | Exam-style wording |
 | --- | --- |
 | Display web pages | renders HTML and displays web pages |
-| Send requests | sends a request to the web server / IP address |
-| DNS communication | sends URL to DNS / requests matching IP address |
+| Send requests | requests the resource at the specified path from the web server |
+| DNS communication | looks up the hostname to find a matching IP address |
 | Navigation | allows back, forward, refresh, home page |
 | Address bar | allows user to enter a URL |
 | Bookmarks/favourites | stores saved websites |
@@ -198,62 +199,61 @@ A browser displays web pages. A search engine finds web pages based on keywords.
 Sources: [0478/12 · May/June 2025 · Q5(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_12.pdf#page=14); [0478/12 · February/March 2024 · Q4](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_12.pdf#page=8); [0478/12 · October/November 2024 · Q7(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_12.pdf#page=10); [0478/13 · May/June 2024 · Q7(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=9); [0478/12 · October/November 2025 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_12.pdf#page=11).
 
 #### Golden Process Template
-1. User enters a **URL** into the web browser.
-2. The browser sends the URL / domain name to a **DNS**.
-3. The DNS searches for the matching **IP address**.
-4. The DNS returns the IP address to the browser.
-5. The browser sends a request to the **web server** at that IP address.
-6. The web server sends the web page files back to the browser.
-7. The browser renders **HTML** and displays the web page.
-8. If HTTPS is used, SSL/TLS certificates may be checked and the data is encrypted.
+For a first visit over HTTPS, assume the browser needs a DNS lookup and a new connection.
+
+1. The user enters `https://www.example.com/shop/index.html`.
+2. The browser looks up the **hostname** `www.example.com` using **DNS**.
+3. DNS returns a matching **IP address**.
+4. The browser connects to the **web server** at that address, checks the certificate for the hostname and establishes a secure TLS connection.
+5. The browser requests `/shop/index.html` over this connection.
+6. The server returns the page files, including **HTML**.
+7. The browser renders the HTML and displays the page.
 
 ```mermaid
-flowchart LR
-A[User enters URL] --> B[Browser sends domain name to DNS]
-B --> C[DNS finds matching IP address]
-C --> D[DNS returns IP address]
-D --> E[Browser sends request to web server]
-E --> F[Web server sends web page files]
-F --> G[Browser renders HTML]
-G --> H[Web page displayed]
+flowchart TD
+A[User enters HTTPS URL] --> B[Browser looks up hostname using DNS]
+B --> C[DNS returns an IP address]
+C --> D[Browser checks certificate and establishes TLS connection]
+D --> E[Browser requests the page at the specified path]
+E --> F[Web server returns page files]
+F --> G[Browser renders HTML and displays the page]
 ```
 
 #### DNS Role in One Sentence
-> A DNS stores domain names / URLs and their matching IP addresses, then returns the matching IP address to the web browser.
+> DNS resolves a hostname such as `www.example.com` to an IP address that the browser can use to contact the server.
 >
 
 ---
 
 ### 5.1.6 Cookies
 
-Sources: [0478/12 · February/March 2023 · Q5(d)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_12.pdf#page=9); [0478/13 · October/November 2025 · Q4(c)(i), Q4(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_13.pdf#page=8); [0478/11 · May/June 2023 · Q10(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_11.pdf#page=10); [0478/12 · October/November 2025 · Q6(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_12.pdf#page=11); [0478/13 · October/November 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_13.pdf#page=8).
+Sources: [0478/12 · February/March 2023 · Q5(d)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_12.pdf#page=9); [0478/13 · October/November 2025 · Q4(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_13.pdf#page=8); [0478/13 · October/November 2025 · Q4(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_13.pdf#page=9); [0478/11 · May/June 2023 · Q10(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_11.pdf#page=10); [0478/12 · October/November 2025 · Q6(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_12.pdf#page=11); [0478/13 · October/November 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_13.pdf#page=8).
 
 A **cookie** is a small text file / piece of data that is sent by a web server and stored / managed by the web browser.
 
 #### What Cookies Are Used For
 | Use | Exam wording |
 | --- | --- |
-| Login details | stores a user’s login details |
-| Payment details | stores payment details |
-| Preferences | stores user preferences, such as language/theme |
-| Shopping cart | stores items in an online shopping cart |
-| Targeted advertising | stores pages visited / selected items for targeted adverts |
-| Personal details | stores personal details such as address |
+| Login state | stores a session identifier so the server recognises the signed-in user |
+| Preferences | remembers a language or currency choice |
+| Shopping cart | holds a reference to a basket kept on the server |
+| Personal details | can link to saved details in the user's account |
+| Targeted advertising | an identifier links visits to browsing preferences |
+
+A site can remember a signed-in shopper or a saved payment method by looking up a reference. Keep passwords and full card details out of cookies.
 
 
 #### Session Cookies vs Persistent Cookies
 | Feature | Session Cookie | Persistent Cookie |
 | --- | --- | --- |
-| Storage time | temporary | permanent until deleted / expires |
-| Deleted when | browser is closed | user deletes it or it reaches expiry date |
-| Storage location | temporary memory / RAM | secondary storage |
-| Common use | shopping cart during one visit | remember login details / preferences |
+| Lifetime | until the browser session ends | across sessions, until expiry or deletion |
+| Common use | link pages to one shopping basket | remember a preferred currency |
 
 
 #### Core Exam Sentences
 + Cookies are **stored and managed by the web browser**.
-+ Session cookies are **temporary** and are deleted when the browser is closed.
-+ Persistent cookies remain after the browser is closed and are deleted by the user or after they expire.
++ The browser decides when a **session** ends. Restoring a session may also restore its cookies.
++ A **persistent cookie** can survive across sessions until it expires or is deleted.
 
 > **Common trap**：Cookies are not programs. They do not run operations by themselves. They store data.
 >
@@ -311,6 +311,8 @@ F --> G[Copies of the ledger are distributed]
 + Records cannot easily be altered once added.
 + The ledger can be distributed across many computers, making it difficult to change fraudulently.
 
+For example, block 12 stores the hash of block 11 as its reference. If the data in block 11 changes, its recalculated hash no longer matches the reference in block 12. Other participants can detect the inconsistency when checking the chain against the network rules.
+
 ---
 
 ## 5.3 Cyber Security
@@ -318,7 +320,7 @@ F --> G[Copies of the ledger are distributed]
 
 ### 5.3.1 Threats at a Glance
 
-Sources: [0478/12 · February/March 2023 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_12.pdf#page=4); [0478/11 · October/November 2025 · Q4(c), Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_11.pdf#page=9); [0478/12 · October/November 2023 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_12.pdf#page=7); [0478/11 · May/June 2023 · Q8(a), Q8(b)(i), Q8(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_11.pdf#page=7); [0478/12 · May/June 2024 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_12.pdf#page=9).
+Sources: [0478/12 · February/March 2023 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_12.pdf#page=4); [0478/11 · October/November 2025 · Q4(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_11.pdf#page=10); [0478/11 · October/November 2025 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_11.pdf#page=9); [0478/12 · October/November 2023 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_12.pdf#page=7); [0478/11 · May/June 2023 · Q8(a), Q8(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_11.pdf#page=7); [0478/11 · May/June 2023 · Q8(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_11.pdf#page=8); [0478/12 · May/June 2024 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_12.pdf#page=9).
 
 
 Use this overview to identify an attack, recognise evidence, choose protection and separate similar threats.
@@ -380,7 +382,7 @@ Sources: [0478/12 · February/March 2023 · Q1(b)](https://pastpapers.papacambri
 | **Trojan horse** | Malware disguised as legitimate software | Installs malware when user downloads/runs it | disguised, authentic-looking |
 | **Spyware / keylogger** | Monitors user activity or key presses | Sends personal data/passwords to attacker | key presses, monitoring, sends data |
 | **Adware** | Displays unwanted adverts or redirects browser | Slows device / fake sites / pop-ups | unwanted adverts, redirects |
-| **Ransomware** | Encrypts user data and demands payment | User cannot access files unless ransom is paid | encrypts data, payment, decryption key |
+| **Ransomware** | Blocks access to data, often by encrypting it, and demands payment | Affected files may become unreadable. An unaffected backup can allow recovery | restricted access, payment demand, backup |
 | **Pharming** | Malicious code redirects user to a fake website | Steals personal/bank data | redirect, fake website, malicious code |
 | **Phishing** | Fake email/message contains link to fake website | User enters personal data | legitimate-looking email, link, fake website |
 | **Social engineering** | Manipulates/deceives people | Obtains confidential/personal/valuable data | deceive, manipulate, confidential data |
@@ -390,7 +392,7 @@ Sources: [0478/12 · February/March 2023 · Q1(b)](https://pastpapers.papacambri
 
 ### 5.3.3 DDoS / Botnet Example
 
-Sources: [0478/12 · May/June 2023 · Q7(a), Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_12.pdf#page=8); [0478/13 · May/June 2025 · Q5(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_13.pdf#page=11); [0478/12 · May/June 2024 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_12.pdf#page=9); [0478/13 · May/June 2023 · Q8](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_13.pdf#page=8).
+Sources: [0478/12 · May/June 2023 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_12.pdf#page=8); [0478/12 · May/June 2023 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_12.pdf#page=9); [0478/13 · May/June 2025 · Q5(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_13.pdf#page=11); [0478/12 · May/June 2024 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_12.pdf#page=9); [0478/13 · May/June 2023 · Q8](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_13.pdf#page=8).
 
 > **Describe one common botnet-based way of carrying out a DDoS attack.**
 >
@@ -473,7 +475,7 @@ Sources: [0478/12 · February/March 2023 · Q1(c)](https://pastpapers.papacambri
 | **Anti-spyware** | Detects/removes spyware | prevents spyware collecting passwords/key presses |
 | **Automatic updates** | Installs security patches | fixes known vulnerabilities |
 | **Check spelling/tone** | Helps identify scam emails | suspicious tone/spelling may indicate phishing |
-| **Check URL links** | Confirms domain is correct | avoids fake websites / pharming/phishing |
+| **Check URL links** | Compare the destination hostname with the expected one | Helps spot phishing links. Pharming can redirect a correctly typed address. |
 | **Firewall** | Filters incoming/outgoing traffic | blocks traffic that does not meet criteria |
 | **Proxy server** | Sits between user and web server | caches pages, hides IP, filters requests, helps reduce DDoS impact |
 | **Privacy settings** | Controls who can see personal data | limits public access to personal profile/data |
@@ -606,12 +608,12 @@ Sources: [0478/11 · October/November 2025 · Q4(b)](https://pastpapers.papacamb
 | --- | --- | --- | --- |
 | Internet vs WWW | “They are the same.” | <span lang="zh-CN">完全错误</span> | The internet is the infrastructure; the WWW is a collection of web pages accessed using the internet. |
 | Browser | “It searches websites.” | <span lang="zh-CN">混淆</span> browser <span lang="zh-CN">和</span> search engine | A web browser renders HTML and displays web pages. |
-| DNS | “DNS finds the website.” | <span lang="zh-CN">太泛</span> | DNS stores domain names and matching IP addresses, then returns the IP address to the browser. |
+| DNS | “DNS finds the website.” | <span lang="zh-CN">太泛</span> | DNS returns an IP address for the hostname in the URL. |
 | HTTPS | “It is secure.” | <span lang="zh-CN">太泛</span>，<span lang="zh-CN">没有得分关键词</span> | HTTPS uses SSL/TLS to encrypt data so intercepted data cannot be understood. |
 | SSL/TLS certificate | “It makes website safe.” | <span lang="zh-CN">不具体</span> | A digital certificate helps the browser authenticate the web server during secure connection setup. |
-| Cookies | “Cookies are viruses.” | <span lang="zh-CN">错误</span> | Cookies are small text files stored/managed by the browser to store login details, preferences or shopping cart items. |
-| Session cookie | “Temporary cookie.” | <span lang="zh-CN">可以得</span> 1 <span lang="zh-CN">分但不完整</span> | Session cookies are deleted when the browser is closed and are stored temporarily / in RAM. |
-| Persistent cookie | “Permanent cookie.” | <span lang="zh-CN">不完整</span> | Persistent cookies remain after the browser is closed and are deleted by the user or when they expire. |
+| Cookies | “Cookies are viruses.” | <span lang="zh-CN">错误</span> | A browser can store a preference or an identifier that links requests to a signed-in session. |
+| Session cookie | “Temporary cookie.” | <span lang="zh-CN">可以得</span> 1 <span lang="zh-CN">分但不完整</span> | Session cookies last until the browser session ends. |
+| Persistent cookie | “Permanent cookie.” | <span lang="zh-CN">不完整</span> | Persistent cookies can remain across sessions until expiry or deletion. |
 | DDoS | “Many requests attack server.” | <span lang="zh-CN">过程太泛，没有说明分布式来源与同时请求</span> | Many distributed devices or sources send requests at the same time, so the server cannot respond and may crash; one common method uses malware-controlled bots. |
 | Firewall | “Protects computer.” | <span lang="zh-CN">太泛</span> | It monitors incoming/outgoing traffic and blocks traffic that does not meet rules/criteria. |
 | Proxy server | “Same as firewall.” | <span lang="zh-CN">混淆概念</span> | A proxy sits between user and web server, examines requests, can cache responses, hide IP, and block/limit requests. |
@@ -631,9 +633,9 @@ Sources: [0478/11 · October/November 2025 · Q4(b)](https://pastpapers.papacamb
 | Command word | What to do | Example answer style |
 | --- | --- | --- |
 | **State / Give / Identify** | <span lang="zh-CN">短答案</span>，<span lang="zh-CN">给名称即可</span> | `Proxy server`, `persistent cookie`, `DNS` |
-| **Describe** | <span lang="zh-CN">写</span> “what happens” <span lang="zh-CN">的步骤</span> | The browser sends the URL to DNS; DNS returns the IP address. |
+| **Describe** | <span lang="zh-CN">写</span> “what happens” <span lang="zh-CN">的步骤</span> | The browser looks up the hostname using DNS. DNS returns a matching IP address. |
 | **Explain** | <span lang="zh-CN">写原因</span> / <span lang="zh-CN">机制</span> / <span lang="zh-CN">结果</span> | HTTPS encrypts data, so intercepted data cannot be understood. |
-| **Compare** | <span lang="zh-CN">两边都要写</span> | Session cookies are deleted when the browser closes, whereas persistent cookies remain until deleted/expired. |
+| **Compare** | <span lang="zh-CN">两边都要写</span> | A session cookie ends with the browser session. A persistent cookie may be available on a later visit. |
 | **Suggest** | <span lang="zh-CN">结合场景给合理措施</span> | Use two-step verification because the attacker would also need the registered device. |
 
 
@@ -641,7 +643,7 @@ Sources: [0478/11 · October/November 2025 · Q4(b)](https://pastpapers.papacamb
 
 ## Exam-Style Templates
 ### Template A｜Webpage retrieval
-> When a user enters a URL, the browser sends the domain name to a DNS. The DNS searches for the matching IP address and returns it to the browser. The browser sends a request to the web server at that IP address. The web server sends the web page files back. The browser renders the HTML and displays the web page.
+> The browser uses DNS to find an IP address for the hostname in the URL. For a new HTTPS connection, it contacts the server at that address, checks the server’s certificate and establishes a secure TLS connection. It requests the page using the path in the URL. The server returns the page files. The browser renders the HTML and displays the page.
 >
 
 ### Template B｜HTTPS / SSL/TLS
@@ -674,8 +676,9 @@ Sources: [0478/11 · October/November 2025 · Q4(b)](https://pastpapers.papacamb
 
 1. State the purpose of HTTP and HTTPS, then explain the extra protection provided by HTTPS. **[4]**
 2. Define a digital currency and describe one way it can be used. **[2]**
-3. Identify the threat in each case and state its aim: repeated password guesses; capturing data in transit; redirection to a fake site; encrypting files and demanding payment; manipulating a user into revealing a reset code. **[10]**
+3. Identify the threat in each case and state its aim: repeated password guesses; capturing data in transit; redirection to a fake site after typing the correct address; encrypting files and demanding payment; manipulating a user into revealing a reset code. **[10]**
 4. Select and explain one suitable control for each risk: a child account seeing administrator files; newly discovered malware; a suspicious email link; users' public IP addresses being exposed to destination servers. **[8]**
+5. Explain why checking a link's hostname can reveal phishing but may fail to detect pharming. **[2]**
 
 ### Targeted Syllabus Drill Answers
 
@@ -683,6 +686,7 @@ Sources: [0478/11 · October/November 2025 · Q4(b)](https://pastpapers.papacamb
 2. A digital currency exists and is transferred/stored electronically **[1]**; one valid use, such as paying for goods/services or transferring value between accounts **[1]**. **[2]**
 3. Brute force—obtain a password/unauthorised access; data interception—steal transmitted data; pharming—redirect a user to a false site to steal details; ransomware—deny access and demand payment; social engineering—deceive a person into revealing confidential data. One mark for each threat and one for its linked aim. **[10]**
 4. Access levels restrict the child account to permitted files **[2]**; automatic security/anti-malware updates add detection or patches for new threats **[2]**; checking the spelling/tone and actual URL helps detect a deceptive message/link before opening it **[2]**; a proxy server sends the request on the user's behalf and can hide the user's public IP address from the destination **[2]**. **[8]**
+5. A phishing message may link to a lookalike hostname that differs from the expected one **[1]**. In pharming, the correct hostname can resolve to the wrong address, so the visible spelling can be correct **[1]**. **[2]**
 
 ---
 
@@ -704,7 +708,7 @@ The worked calculations, process templates and scenario answers above model the 
 **Total: 10 marks**
 ### Questions
 1. State one difference between the internet and the World Wide Web. `[1]`
-2. Identify two parts of a URL. `[2]`
+2. Identify the hostname and the path in `https://clubs.example/events/term.html`. `[2]`
 3. Give one function of a web browser. `[1]`
 4. State what DNS returns to the web browser. `[1]`
 5. Give one use of cookies. `[1]`
@@ -714,11 +718,11 @@ The worked calculations, process templates and scenario answers above model the 
 
 ## Quick Check Answers
 1. Internet is the infrastructure; WWW is a collection of web pages accessed using the internet.
-2. Protocol / domain name / path / web page name / file name.
+2. Hostname `clubs.example` [1]. Path `/events/term.html` [1].
 3. Renders HTML / displays web pages / stores bookmarks / records history / manages cookies / provides address bar.
 4. The matching IP address.
-5. Stores login details / preferences / payment details / shopping cart / targeted advertising.
-6. Session cookies are deleted when the browser is closed; persistent cookies remain until deleted or expired.
+5. Remembers a language preference or links a shopper to a basket using an identifier.
+6. A session cookie lasts for the browser session. A persistent cookie can survive across sessions until expiry or deletion.
 7. Manipulating/deceiving people to obtain confidential/personal/valuable data.
 8. HTTPS uses TLS to encrypt traffic and authenticate the server with a certificate; HTTP does not provide those protections.
 
@@ -728,42 +732,31 @@ The worked calculations, process templates and scenario answers above model the 
 
 **Total: 20 marks**
 ### Question 1｜Webpage retrieval `[5]`
-A user enters a URL into a web browser to visit a website.
+A student opens `https://atlas.example/maps/coast.html`. The browser needs a DNS lookup and a new connection. The server presents a certificate valid only for `news.example`. The browser requires a valid certificate for the requested hostname.
 
-Describe how the web page is located, retrieved and displayed on the user’s device.
+Explain how far the browser gets on this first attempt and why. The server then installs a valid certificate for `atlas.example`. Describe how a fresh secure connection lets the browser retrieve and display the requested page.
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 1 Indicative Marking Points
-Any five from:
-
-+ Browser sends URL/domain name to DNS.
-+ DNS searches for matching IP address.
-+ DNS returns IP address to browser.
-+ Browser sends request to web server at the IP address.
-+ Web server sends web page files / HTML back to browser.
-+ Browser renders HTML.
-+ Web page is displayed.
-+ If HTTPS is used, SSL/TLS certificate may be checked / data is encrypted.
++ DNS looks up `atlas.example` and returns the server's IP address. **[1]**
++ The certificate covers `news.example`, so it cannot authenticate `atlas.example`. **[1]**
++ The browser stops before sending the page request, so it cannot display the requested map. **[1]**
++ On retry, the browser verifies the corrected certificate and establishes the secure TLS connection. **[1]**
++ It requests `/maps/coast.html` and renders the HTML returned by the server. **[1]**
 
 ---
 
 ### Question 2｜Cookies `[4]`
-A shopping website uses both session cookies and persistent cookies.
+A museum website keeps a visitor's selected gallery while they browse pages in one session. It should forget that selection when the session ends. It should remember their preferred text size for the next 30 days, even across visits.
 
-Explain how these two types of cookies may be used.
+Choose a type of cookie for each setting. Explain how its lifetime fits the requirement.
 
 <span id="question-2-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 2 Indicative Marking Points
-Any four from:
-
-+ Session cookies can store items in a shopping cart during one visit.
-+ Session cookies are temporary.
-+ Session cookies are deleted when the browser is closed.
-+ Persistent cookies can store login details / preferences / payment details.
-+ Persistent cookies remain after the browser is closed.
-+ Persistent cookies are deleted by the user or when they expire.
++ Use a session cookie for the gallery **[1]**. It carries the selection between pages and expires at the end of the browser session **[1]**.
++ Use a persistent cookie for the text size **[1]**. Give it a 30-day lifetime so the preference survives a new session unless the cookie is deleted earlier **[1]**.
 
 ---
 
@@ -794,15 +787,11 @@ Describe how a DDoS attack can cause a web server to fail.
 <span id="question-4-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 4 Indicative Marking Points
-Any five from:
-
-+ One common route is that the attacker compromises or controls many devices as bots.
-+ The controlled devices form a botnet; other distributed traffic sources are also possible.
-+ Attacker instructs botnet to send requests to the web server.
-+ Requests are sent at the same time.
-+ Web server cannot respond to all requests.
-+ Server slows down / times out / crashes.
-+ Users cannot access the website.
++ Traffic comes from many devices, for example a botnet. **[1]**
++ The traffic targets the same web server. **[1]**
++ A large volume of requests arrives at the same time. **[1]**
++ The demand exceeds the server’s capacity to process requests. **[1]**
++ As a result, legitimate requests time out or fail and users cannot access the site. **[1]**
 
 ---
 

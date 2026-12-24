@@ -11,7 +11,7 @@ The syllabus year is the calendar year in which the examination is taken. Check 
 
 ## AS & A Level Computer Science 9618
 
-**Site baseline:** Examinations 2027–2029 · Version 2
+**Site baseline:** Examinations 2027–2029 · Version 3
 **AS coverage:** Sections 1–12 · Papers 1 and 2
 **A Level Year 2 coverage:** Sections 13–20 · Papers 3 and 4
 

@@ -124,7 +124,7 @@ It shows the parts of a solution, not the detailed order of every instruction.
 
 ### Flowchart symbols
 
-Sources: [0478/22 · October/November 2024 · Q3(a), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_22.pdf#page=3); [0478/21 · October/November 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_21.pdf#page=8); [0478/22 · February/March 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_22.pdf#page=9); [0478/21 · October/November 2024 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_21.pdf#page=8); [0478/22 · May/June 2025 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_22.pdf#page=10).
+Sources: [0478/22 · October/November 2024 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_22.pdf#page=3); [0478/22 · October/November 2024 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_22.pdf#page=4); [0478/21 · October/November 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_21.pdf#page=8); [0478/22 · February/March 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_22.pdf#page=9); [0478/21 · October/November 2024 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_21.pdf#page=8); [0478/22 · May/June 2025 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_22.pdf#page=10).
 
 
 | Symbol shape | Purpose |
@@ -132,8 +132,11 @@ Sources: [0478/22 · October/November 2024 · Q3(a), Q3(b)](https://pastpapers.p
 | Oval / rounded rectangle | Start or stop |
 | Parallelogram | Input or output |
 | Rectangle | Process or assignment |
+| Rectangle with a second vertical line near each side | Call a named subroutine. Draw its steps on a separate chart. |
 | Diamond | Decision with labelled branches |
 | Arrow | Direction of control flow |
+
+When a subroutine finishes, control returns to the next step in the calling chart. Use matching names on the two charts and leave the charts unconnected.
 
 ```mermaid
 flowchart TD
@@ -147,7 +150,7 @@ flowchart TD
 
 ### Pseudocode essentials
 
-Sources: [0478/22 · February/March 2023 · Q2(a), Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_22.pdf#page=4); [0478/21 · May/June 2025 · Q3](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_21.pdf#page=8); [0478/23 · October/November 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_23.pdf#page=5); [0478/22 · February/March 2024 · Q6](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_22.pdf#page=8); [0478/21 · October/November 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_21.pdf#page=5).
+Sources: [0478/22 · February/March 2023 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_22.pdf#page=4); [0478/22 · February/March 2023 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_22.pdf#page=5); [0478/21 · May/June 2025 · Q3](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_21.pdf#page=8); [0478/23 · October/November 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_23.pdf#page=5); [0478/22 · February/March 2024 · Q6](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_22.pdf#page=8); [0478/21 · October/November 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_21.pdf#page=5).
 
 
 ```text
@@ -191,7 +194,7 @@ Do not answer a purpose question by copying one instruction. Do not answer a pro
 
 ### Linear search
 
-Sources: [0478/22 · October/November 2025 · Q2(c)(i), Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_22.pdf#page=8); [0478/23 · October/November 2025 · Q6(b), Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_23.pdf#page=11); [0478/22 · October/November 2023 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_22.pdf#page=5); [0478/22 · February/March 2024 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_22.pdf#page=5); [0478/21 · May/June 2023 · Q7(b), Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_21.pdf#page=9).
+Sources: [0478/22 · October/November 2025 · Q2(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_22.pdf#page=8); [0478/22 · October/November 2025 · Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_22.pdf#page=9); [0478/23 · October/November 2025 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_23.pdf#page=11); [0478/23 · October/November 2025 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_23.pdf#page=12); [0478/22 · October/November 2023 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_22.pdf#page=5); [0478/22 · February/March 2024 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_22.pdf#page=5); [0478/21 · May/June 2023 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_21.pdf#page=9); [0478/21 · May/June 2023 · Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_21.pdf#page=10).
 
 
 Check each element in order until the target is found or the array ends.
@@ -212,7 +215,7 @@ ENDWHILE
 
 ### Bubble sort
 
-Sources: [0478/23 · May/June 2025 · Q3(a), Q3(b)(i), Q3(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_23.pdf#page=9); [0478/21 · May/June 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_21.pdf#page=9); [0478/22 · October/November 2024 · Q4(a), Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_22.pdf#page=5); [0478/22 · May/June 2024 · Q9(a), Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_22.pdf#page=10); [0478/22 · May/June 2023 · Q9(a), Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_22.pdf#page=9).
+Sources: [0478/23 · May/June 2025 · Q3(a), Q3(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_23.pdf#page=9); [0478/23 · May/June 2025 · Q3(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_23.pdf#page=10); [0478/21 · May/June 2024 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_21.pdf#page=9); [0478/21 · May/June 2024 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_21.pdf#page=10); [0478/22 · October/November 2024 · Q4(a), Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_22.pdf#page=5); [0478/22 · May/June 2024 · Q9(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_22.pdf#page=10); [0478/22 · May/June 2024 · Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_22.pdf#page=11); [0478/22 · May/June 2023 · Q9(a), Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_22.pdf#page=9).
 
 
 Compare adjacent elements and swap them when they are in the wrong order. Repeat passes until the array is sorted.
@@ -234,7 +237,7 @@ The largest unsorted value moves to the right after each ascending pass.
 
 ### Totalling, counting and average
 
-Sources: [0478/22 · May/June 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_22.pdf#page=6); [0478/22 · February/March 2023 · Q2(a), Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_22.pdf#page=4); [0478/23 · May/June 2025 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_23.pdf#page=8); [0478/23 · October/November 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_23.pdf#page=5); [0478/21 · May/June 2023 · Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_21.pdf#page=8).
+Sources: [0478/22 · May/June 2024 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_22.pdf#page=6); [0478/22 · May/June 2024 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_22.pdf#page=7); [0478/22 · February/March 2023 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_22.pdf#page=4); [0478/22 · February/March 2023 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m23_ms_22.pdf#page=5); [0478/23 · May/June 2025 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_23.pdf#page=8); [0478/23 · October/November 2024 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_23.pdf#page=5); [0478/21 · May/June 2023 · Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_21.pdf#page=8).
 
 
 ```text
@@ -281,7 +284,7 @@ This still works when all values are negative.
 
 ## Validation and Verification
 
-Sources: [0478/22 · May/June 2025 · Q4(a), Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_22.pdf#page=5); [0478/22 · October/November 2025 · Q4(a), Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_22.pdf#page=10); [0478/22 · February/March 2025 · Q4(a), Q4(b)(i), Q4(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m25_ms_22.pdf#page=7); [0478/23 · May/June 2023 · Q5(a), Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_23.pdf#page=5); [0478/22 · February/March 2024 · Q5(b)(i), Q5(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_22.pdf#page=7).
+Sources: [0478/22 · May/June 2025 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_22.pdf#page=5); [0478/22 · May/June 2025 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_22.pdf#page=6); [0478/22 · October/November 2025 · Q4(a), Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_22.pdf#page=10); [0478/22 · February/March 2025 · Q4(a), Q4(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m25_ms_22.pdf#page=7); [0478/22 · February/March 2025 · Q4(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m25_ms_22.pdf#page=8); [0478/23 · May/June 2023 · Q5(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_23.pdf#page=5); [0478/23 · May/June 2023 · Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_23.pdf#page=6); [0478/22 · February/March 2024 · Q5(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_22.pdf#page=7); [0478/22 · February/March 2024 · Q5(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_22.pdf#page=8).
 
 
 **Validation** checks whether input is sensible and follows rules. It does not prove that the value is factually correct.
@@ -329,7 +332,7 @@ The key distinction is:
 - extreme values are valid endpoints
 - boundary testing checks each accepted endpoint together with the nearest value outside the permitted range
 
-A useful test plan states the input, test type, expected outcome, actual outcome and pass/fail result.
+A useful test plan states the input, test type, expected outcome, actual outcome and pass/fail result. During coding, run a small test after each change. If it fails, fix the cause and rerun the same case along with earlier passing tests.
 
 ---
 
@@ -405,7 +408,7 @@ Maximum <- Readings[1]
 
 ## Worked Example 1 — From Requirements to Design
 
-A cinema sells up to six tickets in one booking. Each ticket costs $8. A booking code and ticket quantity are entered. The quantity must be from 1 to 6. The system displays the total and stores the booking.
+A cinema sells up to six tickets in one booking. Each ticket costs $8. A booking code and ticket quantity are entered. The input control supplies only whole numbers for the quantity. The program checks that the quantity is from 1 to 6. It displays the total and stores the booking.
 
 ### Analysis
 
@@ -427,7 +430,7 @@ Cinema booking
 
 ### Pseudocode design
 
-Assume `BookingCount` and three matching booking arrays have already been declared.
+Assume `BookingCount` holds the number already stored (initially 0). All three matching arrays start at index 1 and have space for another booking.
 
 ```text
 INPUT BookingCode
@@ -513,43 +516,153 @@ The original first value is lost. A temporary variable is necessary.
 
 These short tasks separate syllabus actions that are easy to merge accidentally.
 
-1. For each development stage, state one required action or product:
-   - analysis
-   - design
-   - coding
-   - testing. **[4]**
-2. A library system is divided into `Loans` and `Members`; `Loans` is further divided into `IssueBook` and `ReturnBook`.
-   - state what this hierarchy demonstrates **[1]**
-   - list one input, one process, one output and one item of storage for `IssueBook` **[4]**
-   - name the representation best suited to showing the hierarchy and one representation best suited to showing the detailed control flow **[2]**.
-3. A supplied algorithm inputs six temperatures, totals them and outputs the average. State its purpose, then describe its main processes. **[2]**
-4. Select or complete the required standard method:
-   - find a target in an unsorted list **[1]**
-   - arrange values by repeated adjacent comparisons **[1]**
-   - write one totalling statement and one conditional counting statement **[2]**
-   - write pseudocode that finds the maximum, minimum and average of `Values[1:Count]`, where `Count > 0` **[4]**.
-5. State why validation is needed, then name the validation check used by each rule: value from 1 to 20; exactly eight characters; integer only; must not be blank; `LL999` pattern; recalculated final digit. **[7]**
-6. State why verification is needed, then state when a visual check is used and when double entry is used. **[3]**
-7. A faulty flowchart inputs `Mark`, sends a valid value back to the input and sends an invalid value to output. Draw the corrected flowchart so it repeatedly inputs until `0 <= Mark <= 100`, then outputs `Mark`. Include labelled decision branches. **[2]**
-8. Amend this Python condition so that it accepts both endpoints of the valid range 0 to 100. **[2]**
+1. A school wants a program to list pupils who have yet to return a permission slip.
+   - (a) During analysis, identify one item of data the program needs and one detail it can ignore. **[1]**
+   - (b) At the design stage, how could you represent the decision about which pupils to list? **[1]**
+   - (c) Describe one coding task that turns this design into a working program. **[1]**
+   - (d) For testing, give a pupil record and its expected effect on the list. **[1]**
+2. A library registers members, updates contact details, issues books and records returns.
+   - (a) Draw a structure diagram for the system. Group related tasks into at least two subsystems and break each into smaller tasks. **[2]**
+   - (b) Give one input, one process, one output and one item of storage for issuing a book. **[4]**
+   - (c) Write two lines of pseudocode that record a loan by storing `MemberID` in `Borrower[BookIndex]` and then output a confirmation. **[2]**
+3. Read this algorithm. Each input is a name.
 
-   ```python
-   if mark > 0 and mark < 100:
-       print("Accepted")
+   ```text
+   DECLARE Names : ARRAY[1:6] OF STRING
+   DECLARE Index : INTEGER
+   FOR Index <- 1 TO 6
+       INPUT Names[Index]
+   NEXT Index
+   FOR Index <- 1 TO 6
+       OUTPUT Names[7 - Index]
+   NEXT Index
    ```
 
-**Total: 35 marks**
+   - (a) State the overall purpose of the algorithm. **[1]**
+   - (b) Describe how the two loops and their array indices achieve this. **[1]**
+4. Select or complete the required standard method:
+   - (a) Name a method to find a target in an unsorted list. **[1]**
+   - (b) Name the sort that uses repeated adjacent comparisons and swaps. **[1]**
+   - (c) Write one totalling statement and one conditional counting statement. **[2]**
+   - (d) Write pseudocode that finds the maximum, minimum and average of `Values[1:Count]`, where `Count > 0`. **[4]**
+5. State why validation is needed. For each independent case, name the check and show whether the sample passes it. **[7]**
+   - Value from 1 to 20 inclusive, sample `20`.
+   - Exactly eight characters, sample `BK23740`.
+   - Integer only, sample `4.5`.
+   - A required field, left empty.
+   - Two letters followed by three digits, sample `AR305`.
+   - Final digit must equal the units digit of the sum of the other digits, sample `4734`.
+6. State why verification is needed. Write short pseudocode fragments to check a copied code by (i) visual comparison with the source and (ii) double entry. In each case, repeat until the user or the program confirms a match. **[3]**
+7. A faulty flowchart sends valid marks back to input and displays invalid marks. Draw a corrected main chart that calls `ReadMark`, outputs the accepted `Mark` and stops. Draw a separate chart for `ReadMark` that repeatedly inputs the shared integer `Mark` until it is from 0 to 100 inclusive. Use standard symbols and label both decision branches. **[4]**
+8. **Python coding practice.** Use pseudocode for exam questions that require it. The caller has already checked the type and passes only integers to `accepted`. The function should accept marks from 0 to 100 inclusive. Before editing, predict and record actual results for `−1, 0, 50, 100, 101`. Fix one boundary at a time. After each change, rerun all five tests and record which failures remain. Submit your corrected code and test record. **[4]**
+
+   ```python
+   def accepted(mark):
+       return mark > 0 and mark < 100
+
+   for mark in (-1, 0, 50, 100, 101):
+       print(mark, accepted(mark))
+   ```
+
+**Total: 40 marks**
 
 ### Targeted Syllabus Drill Answers
 
-1. Analysis identifies the problem and requirements, using decomposition and abstraction where needed **[1]**; design decomposes the solution and produces a structure diagram, flowchart or pseudocode **[1]**; coding translates the design into program code and tests it iteratively **[1]**; testing applies planned test data and compares actual with expected results **[1]**. **[4]**
-2. The system has been decomposed into subsystems and then further subsystems **[1]**. Suitable `IssueBook` answers include member/book identifiers as input, checking eligibility and updating loan status as processes, confirmation as output, and the loan record as storage **[4]**. A structure diagram shows the hierarchy **[1]**; a flowchart or pseudocode shows detailed control flow **[1]**. **[7]**
-3. Purpose: calculate and display the average of six temperatures **[1]**. Processes: input six values, accumulate a total, divide by six and output the result **[1]**. **[2]**
-4. Linear search **[1]**; bubble sort **[1]**; for example `Total <- Total + Value` and `IF condition THEN Count <- Count + 1` **[2]**. For the final part, suggested allocation: initialising `Maximum`, `Minimum` and `Total` from real data/zero as appropriate **[1]**, processing every remaining item **[1]**, updating both extrema correctly **[1]**, and calculating `Average <- Total / Count` **[1]**. **[8]**
-5. Validation rejects data that does not satisfy the stated rules before it is processed **[1]**; range; length; type check; presence; format; check digit **[6]**. **[7]**
-6. Verification is needed to detect inaccurate copying or entry **[1]**; a visual check compares entered data with its source **[1]**; double entry inputs the same data twice and compares the two entries **[1]**. **[3]**
-7. Suggested allocation: an input followed by a decision that loops on the labelled `No` branch **[1]**, and an output reached on the labelled `Yes` branch **[1]**. **[2]**
-8. `if mark >= 0 and mark <= 100:` **[1]**, with the existing output kept in the selection **[1]**. **[2]**
+1. (a) Keep the return status and ignore the pupil's favourite sport **[1]**.
+   - (b) Draw a decision diamond with a branch that lists the pupil if the slip is missing **[1]**.
+   - (c) Implement the decision as an `IF` statement in a programming language **[1]**.
+   - (d) For example, enter a record for Jo with the slip marked as returned and expect Jo to be absent from the list **[1]**. Accept an equivalent plan and test.
+2. (a) One possible structure is shown below. Group the tasks into suitable subsystems **[1]** and show their individual tasks at the next level **[1]**.
+
+   ```text
+   Library
+   ├── Membership
+   │   ├── Register member
+   │   └── Update contact details
+   └── Loans
+       ├── Issue book
+       └── Record return
+   ```
+
+   (b) Member ID, checking eligibility, issuing a confirmation and storing the loan record give one example each of input, process, output and storage **[4]**.
+
+   (c) `Borrower[BookIndex] <- MemberID` **[1]**, then `OUTPUT "Loan recorded"` **[1]**.
+3. (a) Display the six names in reverse input order **[1]**.
+   - (b) The first loop stores the names in positions 1 to 6. As the second loop's index rises from 1 to 6, `7 - Index` reads positions 6 down to 1 **[1]**.
+4. (a) Linear search **[1]**.
+   - (b) Bubble sort **[1]**.
+   - (c) For example, `Total <- Total + Value` **[1]** and `IF Value > 0 THEN Count <- Count + 1 ENDIF` **[1]**.
+   - (d) Initialise the maximum and minimum correctly **[1]**, include each value exactly once in the total **[1]**, update both the maximum and minimum correctly **[1]** and calculate `Average <- Total / Count` **[1]**.
+
+   ```text
+   Maximum <- Values[1]
+   Minimum <- Values[1]
+   Total <- 0
+   FOR Index <- 1 TO Count
+       Total <- Total + Values[Index]
+       IF Values[Index] > Maximum
+       THEN
+           Maximum <- Values[Index]
+       ENDIF
+       IF Values[Index] < Minimum
+       THEN
+           Minimum <- Values[Index]
+       ENDIF
+   NEXT Index
+   Average <- Total / Count
+   ```
+
+   Starting all three variables at `Values[1]` and processing only the remaining values is equally valid. For a single value, the maximum, minimum and average must all equal that value.
+5. Validation rejects input that breaks the stated rules before processing **[1]**. Give one mark for each correct check with its decision **[6]**. **[7]**
+   - Range passes at the inclusive upper bound.
+   - Length fails because the code has seven characters.
+   - Type fails because 4.5 is not an integer.
+   - Presence fails because nothing was entered.
+   - Format passes with two letters and three digits.
+   - Check digit passes because `4 + 7 + 3 = 14`, ending in 4.
+6. Verification helps detect data copied inaccurately **[1]**. For the visual check, show the entry and repeat until the user confirms it matches the source **[1]**. For double entry, repeat until two independently entered values agree **[1]**.
+
+   ```text
+   REPEAT
+       INPUT Code
+       OUTPUT Code, " Matches source? Y/N"
+       INPUT Reply
+   UNTIL Reply = "Y"
+
+   REPEAT
+       INPUT FirstCode
+       INPUT SecondCode
+   UNTIL FirstCode = SecondCode
+   ```
+
+7. The main chart needs a subroutine symbol followed by output **[1]**. The separate chart inputs the mark **[1]**, tests both inclusive limits **[1]** and uses labelled branches to repeat on invalid input and return on valid input **[1]**. Reversing the test and both labels is equivalent.
+8. Change the lower comparison to `>= 0` **[1]** and the upper to `<= 100` **[1]**. Show the expected and initial results **[1]** and the rerun after each change **[1]**. The corrected function can use `return 0 <= mark <= 100`. This checks only the range. The caller must reject a non-integer such as 4.5 before calling it.
+
+   | Test run | −1 | 0 | 50 | 100 | 101 | Failing cases |
+   |---|---|---|---|---|---|---|
+   | Expected | False | True | True | True | False | — |
+   | Original | False | False | True | False | False | 0, 100 |
+   | Lower limit fixed | False | True | True | False | False | 100 |
+   | Both fixed | False | True | True | True | False | None |
+
+**Question 7 · Main flowchart**
+
+```mermaid
+flowchart LR
+    A([Start]) --> B[[ReadMark]]
+    B --> C[/OUTPUT Mark/]
+    C --> D([Stop])
+```
+
+**Question 7 · ReadMark subroutine**
+
+```mermaid
+flowchart TD
+    A([ReadMark]) --> B[/INPUT Mark/]
+    B --> C{"Mark >= 0 AND Mark <= 100?"}
+    C -->|No| B
+    C -->|Yes| D([Return])
+```
 
 ---
 
@@ -596,9 +709,9 @@ The worked calculations, process templates and scenario answers above model the 
 
 ## 20-Mark Exam Practice
 
-A running club records eight lap times in seconds in the array `LapTime[1:8]`. Every time must be from 30 to 180 inclusive.
+A running club records eight lap times in whole seconds in the array `LapTime[1:8]`. The input device supplies integers only. The program must accept times from 30 to 180 inclusive and reject all other integers.
 
-1. Identify one input, one process and one output for this system, then name one detail that can be removed by abstraction. **[4]**
+1. The club also uses a separate planning tool to predict the total race time for any number of laps at a constant pace. Identify one input, one process and one output for this prediction, then name one detail that can be removed by abstraction. **[4]**
 2. Give one normal value, both extreme values and one abnormal value for testing a lap-time input. **[4]**
 3. Explain why double entry is verification rather than validation. **[2]**
 4. The following algorithm is intended to find the fastest time:
@@ -626,10 +739,10 @@ A running club records eight lap times in seconds in the array `LapTime[1:8]`. E
 
 ### 20 Marks Practice Indicative Marking Points
 
-1. Any suitable input such as a lap time; process such as calculate average/count values below 60; output such as the average or count **[3]**; one irrelevant detail that can be removed, such as the runner's favourite colour **[1]**. **[4]**
-2. Normal: any integer clearly within the range, such as 75; extremes: 30 and 180; abnormal: any value outside the range or wrong type, such as 181. **[4]**
+1. For example, enter the planned number of laps **[1]**. Multiply this by the predicted time per lap **[1]** and display the predicted total race time **[1]**. Omit an irrelevant detail such as the colour of the running shoes **[1]**. Accept other consistent answers for the prediction. **[4]**
+2. A normal value is an integer well inside the range, such as 75. The extremes are 30 and 180. An abnormal input is an integer outside the range, such as 181. **[4]**
 3. Double entry compares two versions to check accurate entry **[1]**; it does not check whether the value satisfies a sensible rule **[1]**. **[2]**
-4. `Fastest` should be initialised to `LapTime[1]`, not zero **[2]**; a faster time is smaller, so the comparison should use `<`, not `>` **[2]**. **[4]**
+4. Zero is below every valid time, so initialise `Fastest` to `LapTime[1]` **[2]**. The comparison currently finds a larger time. Use `<` to keep the smallest **[2]**. Accept an initial value of 180 or 181 when all eight times are checked, as every valid time is at most 180. **[4]**
 5. Example solution:
 
    ```text

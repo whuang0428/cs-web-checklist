@@ -117,13 +117,13 @@ Sources: [0478/12 · February/March 2023 · Q6(a)](https://pastpapers.papacambri
 Example:
 
 ```latex
-Binary: 10110110
+Binary: 10110100
 
 128 64 32 16 8 4 2 1
- 1   0  1  1 0 1 1 0
+ 1   0  1  1 0 1 0 0
 
-= 128 + 32 + 16 + 4 + 2
-= 182
+= 128 + 32 + 16 + 4
+= 180
 ```
 
 #### Denary to binary
@@ -164,6 +164,15 @@ Sources: [0478/12 · February/March 2023 · Q6(a)](https://pastpapers.papacambri
 | 0110 | 6 | 6 | 1110 | E | 14 |
 | 0111 | 7 | 7 | 1111 | F | 15 |
 
+**Direct conversion by division.** To convert a positive denary integer to hexadecimal, divide by 16, record the remainder as one hex digit, then divide the integer quotient again. Stop at quotient 0. For denary 431:
+
+| Dividend | Quotient | Remainder | Hex digit |
+|---:|---:|---:|---|
+| 431 | 26 | 15 | F |
+| 26 | 1 | 10 | A |
+| 1 | 0 | 1 | 1 |
+
+Read the remainders **from bottom to top** to get `1AF`. Check by place value: `1 × 256 + 10 × 16 + 15 = 431`. Denary zero is written as `0`.
 
 #### Binary to hexadecimal
 Example:
@@ -206,7 +215,7 @@ Answer = 01111011
 
 ### Hexadecimal uses
 
-Sources: [0478/13 · May/June 2024 · Q3(c), Q3(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=4); [0478/12 · February/March 2024 · Q8(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_12.pdf#page=12); [0478/12 · May/June 2023 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_12.pdf#page=4); [0478/11 · May/June 2025 · Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_11.pdf#page=6); [0478/11 · October/November 2024 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_11.pdf#page=10).
+Sources: [0478/13 · May/June 2024 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=4); [0478/13 · May/June 2024 · Q3(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_13.pdf#page=5); [0478/12 · February/March 2024 · Q8(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m24_ms_12.pdf#page=12); [0478/12 · May/June 2023 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_12.pdf#page=4); [0478/11 · May/June 2025 · Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_11.pdf#page=6); [0478/11 · October/November 2024 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w24_ms_11.pdf#page=10).
 
 | Use | Why hexadecimal is suitable |
 | --- | --- |
@@ -423,12 +432,11 @@ Sources: [0478/11 · October/November 2023 · Q5(d)](https://pastpapers.papacamb
 | Character range | smaller | much larger |
 | Languages | mainly English / limited characters | many languages |
 | Symbols/emojis | limited | can represent symbols and emojis |
-| Bits per character | fewer bits | more bits |
-| File size | smaller | may be larger |
+| Storage | 7-bit codes, commonly stored in one byte each | depends on the encoding and the text |
 
 
 #### Exam-style answer
-> Unicode can represent more characters, symbols, emojis and languages than ASCII, but it requires more bits per character.
+> Unicode covers more characters than ASCII. In UTF-8, each ASCII character takes one byte. For example, `RED` needs three bytes in both byte-stored ASCII and UTF-8. Other characters can take more space, such as `é` (U+00E9), which takes two bytes in UTF-8.
 >
 
 #### Common mistake
@@ -628,6 +636,8 @@ Sources: [0478/13 · October/November 2024 · Q2(a), Q2(b)](https://pastpapers.p
 + **faster transmission**
 + **faster upload/download**
 
+Use the same units for both sizes. The **percentage saved** is `(original − compressed) ÷ original × 100`. For the **compression ratio**, simplify `original : compressed`. The percentage remaining is different from the percentage saved.
+
 ---
 
 ### Lossy vs lossless compression
@@ -734,7 +744,7 @@ E --> G[Examples: reducing colour depth, resolution, sample rate]
 ---
 
 ### Explain Unicode vs ASCII
-> Unicode can represent more characters than ASCII, including different languages, symbols and emojis. Unicode usually requires more bits per character than ASCII, so files may require more storage.
+> Unicode supports more languages and symbols than ASCII. To compare file sizes, use the character encoding and the text given in the question.
 >
 
 ---
@@ -765,7 +775,7 @@ E --> G[Examples: reducing colour depth, resolution, sample rate]
 | Overflow | "There is a carry" | "Result is greater than 255 / cannot be stored in 8 bits" |
 | Logical shift | "Move bits" | "Bits shifted out are lost, zeros shifted in, left ×2 if it fits; right integer ÷2" |
 | Two's complement | "First bit is negative sign" | "MSB has value -128 in 8-bit two's complement" |
-| Unicode | "Unicode is 16-bit" | "Unicode supports more characters/languages/emojis and uses more bits than ASCII" |
+| Unicode | "Unicode is 16-bit" | "Unicode has a larger character range. The encoding determines how many bytes store a given code point." |
 | Sample rate | "number of bits per sample" | "number of samples taken per second" |
 | Sample resolution | "number of samples per second" | "number of bits used for each sample" |
 | Colour depth | "number of pixels" | "number of bits used to represent each colour" |
@@ -796,25 +806,29 @@ E --> G[Examples: reducing colour depth, resolution, sample rate]
 
 These questions check syllabus details that the fixed 10-mark and 20-mark sets do not isolate.
 
-1. State the base and permitted digits for denary, binary and hexadecimal. **[3]**
+1. State the base and permitted digits for denary, binary and hexadecimal. Explain why digital circuits use binary. **[4]**
 2. Convert the 16-bit binary integer `1000000000000011` to denary, then convert denary `4097` to 16-bit binary. **[4]**
 3. Convert hexadecimal `B6` to denary and denary `94` to hexadecimal. **[2]**
 4. State two computer-science uses of hexadecimal and explain why hexadecimal is preferable to binary for a human reader. **[3]**
 5. Starting separately with the positive 8-bit value `10110001` for each operation, perform a logical left shift by two places and a logical right shift by one place. For each result, state the lost bits, inserted zeros and arithmetic effect. **[6]**
-6. Convert denary `-42` to 8-bit two's complement, and convert the 8-bit two's-complement value `11100110` to denary. **[4]**
+6. Use 8-bit two's complement. Convert denary `+77` and `−42` to binary. Convert `01001011` and `11100110` to denary. **[4]**
 7. Explain how a character set represents text, then give one difference between ASCII and Unicode. **[3]**
 8. Describe how a sound wave is converted into binary samples, including sample rate and sample resolution. **[4]**
+9. A diagram contains the pixel row `AAABBAAAA`. Encode it using run-length encoding (count then colour), then decode `2R 1B 3R`. Explain why this method is preferable to reducing the colour depth when every colour must be preserved. **[4]**
+10. A file shrinks from 240 KiB to 60 KiB. Calculate the percentage saved and the compression ratio (original size to compressed size). Explain one benefit when uploading over a slow connection. **[3]**
 
 ### Targeted Syllabus Drill Answers
 
-1. Denary: base 10, digits 0–9; binary: base 2, digits 0 and 1; hexadecimal: base 16, digits 0–9 and A–F. **[3]**
+1. Denary uses base 10 with digits 0–9, binary base 2 with 0 and 1, and hexadecimal base 16 with 0–9 and A–F **[3]**. Circuits can reliably distinguish two voltage levels to represent 0 and 1 **[1]**. **[4]**
 2. `1000000000000011 = 32771` **[2]**; `4097 = 0001000000000001` **[2]**. **[4]**
 3. `B6 = 11 × 16 + 6 = 182` **[1]**; `94 = 5E` **[1]**. **[2]**
 4. Any two suitable uses, such as memory addresses, colour codes, MAC addresses or error/debug values **[2]**; hexadecimal is shorter and easier for a human to read while each digit maps to four bits **[1]**. **[3]**
 5. Left shift: `11000100`; the two leftmost bits `10` are lost and two zeros enter on the right. A two-place left shift corresponds to multiplication by four, but the fixed-width stored result is 196 because overflow bits are discarded **[3]**. Right shift: `01011000`; the rightmost bit `1` is lost, one zero enters on the left, and the value is integer-divided by two to 88 **[3]**. **[6]**
-6. `-42 = 11010110` **[2]**; `11100110 = -26` **[2]**. **[4]**
-7. Each character is assigned a unique binary code and the codes are stored in sequence **[2]**; Unicode supports a larger range of characters/languages/symbols than ASCII and generally uses more bits per character **[1]**. **[3]**
+6. `+77` is 64 + 8 + 4 + 1, giving `01001101` **[1]**. For `−42`, 256 − 42 = 214 gives `11010110` **[1]**. The two supplied patterns give 64 + 8 + 2 + 1 = `+75` **[1]** and 230 − 256 = `−26` **[1]**. **[4]**
+7. Each character is assigned a code and the encoded values are stored in sequence **[2]**. Unicode supports a wider range of characters than ASCII **[1]**. Accept an accurate storage comparison that specifies the encoding and character data. **[3]**
 8. Measure the wave amplitude at regular intervals **[1]**; convert each measurement to a binary value **[1]**; sample rate is the number of samples per second **[1]**; sample resolution is the number of bits used for each sample **[1]**. **[4]**
+9. `3A 2B 4A` **[1]** and `RRBRRR` **[1]**. RLE preserves each original run so the exact pixels can be reconstructed **[1]**. Reducing colour depth can merge distinct colours permanently **[1]**. **[4]**
+10. `(240 − 60) ÷ 240 × 100 = 75%` saved **[1]**. The ratio is `240:60 = 4:1` **[1]**. Fewer bits need transmitting, so at the same transfer rate the upload takes less time **[1]**. **[3]**
 
 ---
 
@@ -840,7 +854,7 @@ The worked calculations, process templates and scenario answers above model the 
 3. Convert `10101110` to hexadecimal. [1]  
 4. Convert `3F` to binary. [1]  
 5. Explain why overflow occurs in 8-bit binary addition. [1]
-6. State the effect on a positive binary integer of a logical left shift by two places and a logical right shift by one place. [2]
+6. For a positive unsigned 8-bit integer, state how shifting left twice or right once affects the stored value. Include what happens when significant bits are lost. [2]
 7. State one advantage of Unicode over ASCII. [1]  
 8. State what is meant by colour depth. [1]  
 9. Give one reason why compression is used. [1]
@@ -851,7 +865,7 @@ The worked calculations, process templates and scenario answers above model the 
 3. AE  
 4. 00111111  
 5. The result is too large / greater than 255 / cannot be stored in 8 bits.  
-6. Left by two multiplies by 4 [1]; right by one performs integer division by 2 [1]. Bits shifted out are lost and zeros enter at the other end.
+6. A two-place left shift multiplies by four if no 1s are lost. Otherwise only the low eight bits of the product remain [1]. A one-place right shift halves the value and discards any remainder [1].
 7. It can represent more characters / languages / symbols / emojis.  
 8. Number of bits used to represent the colour of one pixel.  
 9. Reduces file size / reduces storage / faster transmission / less bandwidth.
@@ -862,8 +876,10 @@ The worked calculations, process templates and scenario answers above model the 
 
 **Total: 20 marks**
 ### Question 1: Number systems and operations [8]
-(a) Convert the denary number 182 to 8-bit binary. [1]  
-(b) Convert `10110110` to hexadecimal. [1]  
+(a) Convert the denary number 203 to unsigned 8-bit binary. [1]
+
+(b) Convert `11100101` to hexadecimal. [1]
+
 (c) Convert `9C` to binary. [1]  
 (d) Add the two binary numbers. Show working. [2]
 
@@ -875,19 +891,23 @@ The worked calculations, process templates and scenario answers above model the 
 (e) State why overflow has occurred. [1]
 
 (f) Explain one benefit of using hexadecimal rather than binary. [1]
+
 (g) Write denary `-18` as an 8-bit two's-complement integer. [1]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 1 Indicative Marking Points
-(a) `10110110` [1]  
-(b) `B6` [1]  
+(a) `11001011` [1]
+
+(b) `E5` [1]
+
 (c) `10011100` [1]  
 (d) Correct answer `1 00000100` / lower 8 bits `00000100` [1]; working/carries shown [1]
 
 (e) The result needs more than 8 bits / is greater than 255 and cannot fit in the register [1]
 
 (f) It is shorter/easier for a human to read, while each hexadecimal digit maps exactly to four binary bits [1]
+
 (g) `11101110` [1]
 
 ---
@@ -935,7 +955,7 @@ An image has a resolution of 1024 × 768 pixels and a colour depth of 16 bits.
 Suggested allocation: up to [3] for correct formula, substitution and final bytes.
 
 (b) More samples are taken each second [1], so the digital version is a closer approximation of the original sound wave [1].  
-(c) Unicode represents more characters/languages/symbols/emojis than ASCII / Unicode uses more bits per character [1].
+(c) Unicode represents more characters than ASCII [1]. Accept a valid comparison using a specified encoding and text. A claim that every Unicode character always takes more space is insufficient.
 
 ---
 

@@ -1,6 +1,6 @@
 # AS 9618 Chapter 5: System Software
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -431,7 +431,7 @@ Disk analysis checks storage usage and errors. Disk repair attempts to fix file 
 
 ## Program Libraries and DLL Files
 
-Sources: [9618/11 · October/November 2025 · Q5(b)(i), Q5(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=8); [9618/12 · May/June 2023 · Q7(a)(i), Q7(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_12.pdf#page=9); [9618/13 · May/June 2024 · Q7(e)(i), Q7(e)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=8); [9618/12 · May/June 2024 · Q8(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=11); [9618/13 · October/November 2025 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=12).
+Sources: [9618/11 · October/November 2025 · Q5(b)(i), Q5(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=8); [9618/12 · May/June 2023 · Q7(a)(i), Q7(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_12.pdf#page=9); [9618/13 · May/June 2024 · Q7(e)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=8); [9618/13 · May/June 2024 · Q7(e)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=9); [9618/12 · May/June 2024 · Q8(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=11); [9618/13 · October/November 2025 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=12).
 
 ### What is a program library?
 
@@ -924,8 +924,17 @@ I --> J[Virtual machine interprets / executes bytecode]
 ### Targeted Syllabus Drill Answers
 
 1. Memory management allocates/deallocates RAM and prevents processes from corrupting one another **[2]**. File management organises named files/directories and controls operations or metadata **[2]**. Security management authenticates users and enforces permissions **[2]**. Hardware management uses drivers, buffering and scheduling to coordinate input/output/peripherals **[2]**. Process management creates, schedules, suspends and terminates processes while sharing processor time **[2]**. **[10]**
-2. Disk formatter prepares a storage medium with the structures needed by a file system **[2]**. Virus checker detects, quarantines or removes known/suspicious malware **[2]**. Defragmentation software rearranges fragments into more contiguous regions on a magnetic disk to reduce head movement **[2]**. Disk analysis/repair checks storage/file-system structures, reports faults and repairs recoverable errors **[2]**. Compression encodes files using fewer bits for storage or transfer and later decompression **[2]**. Backup software makes recoverable copies so data can be restored after loss, damage or corruption **[2]**. **[12]**
-3. Coding: context-sensitive prompts suggest valid language elements for the current position **[2]**. Initial error detection: dynamic syntax checks identify syntax faults while code is entered/before a full run **[2]**. Presentation: prettyprint applies consistent indentation/layout, while expand/collapse hides or reveals code blocks **[2]**. Debugging: single stepping executes one statement at a time; a breakpoint pauses at a chosen point; variable/expression inspection shows current values; a report window presents diagnostic/output information **[4]**. Correctly associating all four categories with their examples earns **[2]**. **[12]**
+2. Count one mark for each utility’s purpose and one for a situation that explains the need for it. **[12]**
+
+   | Utility | Purpose | When to use it |
+   |---|---|---|
+   | Formatter | Creates file-system structures | A new blank drive needs a file system before it can store files |
+   | Virus checker | Detects and quarantines infected files | Check files from unfamiliar removable media before opening them |
+   | Defragmenter | Groups scattered file fragments on a magnetic disk | Fragmented files are causing excessive head movement |
+   | Disk analysis/repair | Finds file-system faults and repairs recoverable errors | Files become inaccessible after an interrupted write |
+   | Compression | Encodes data using fewer bits where possible | A folder exceeds the transfer size limit |
+   | Backup | Saves recoverable copies | Keep previous versions before a major change so work can be restored |
+3. Count one mark per function explained **[8]** and one per category with its features correctly grouped **[4]**. Coding prompts suggest valid entries. Initial error detection uses dynamic checks to flag syntax errors while typing. Presentation includes prettyprint for indentation and folding to hide or reveal blocks. Debugging includes single stepping to execute one statement, breakpoints to pause at a selected line, inspection to see values and a report window to read diagnostic messages. **[12]**
 
 ## Required Ideas and Exam Language
 
@@ -947,11 +956,11 @@ The worked calculations, process templates and scenario answers above model the 
 ### Questions
 
 1. State two reasons why a computer system requires an OS. **[2]**
-2. Give two file management tasks carried out by an OS. **[2]**
+2. A student copies a file to another folder, then deletes the original. State where the file remains and how the result would differ if the student had copied only a shortcut. **[2]**
 3. Explain why backup software is needed. **[2]**
 4. State one benefit of using a program library. **[1]**
 5. Identify one presentation feature of an IDE and describe it. **[2]**
-6. State the purpose of an assembler. **[1]**
+6. Why does a processor need an assembler's output to run a program written using assembly mnemonics? **[1]**
 
 ## Quick Check Answers
 
@@ -960,18 +969,14 @@ The worked calculations, process templates and scenario answers above model the 
    + manages system resources
    + allows applications to run
    + manages hardware/peripherals/files/memory/processes/security  
-2. Any two:
-   + create / open / save / copy / move / rename / delete files
-   + organise files into directories/folders
-   + keep track of file locations
-   + manage file permissions  
+2. A separate copy remains in the destination folder **[1]**. A shortcut stores a reference, so it cannot open the deleted original **[1]**.
 3. Creates copies of files/data; can restore data after accidental deletion / corruption / hardware failure / malware attack.  
 4. Reuses existing tested code / saves development time / reduces errors / supports modular development.  
 5. Example:
    + Prettyprint: automatically formats code with indentation and spacing.
    + Expand/collapse: hides or shows code blocks to make code easier to navigate.
    + Colour coding: displays language elements in different colours/styles so they are easier to distinguish.
-6. Translates assembly language into machine code.
+6. The CPU executes machine instructions, so an assembler must translate the mnemonics into machine code **[1]**.
 
 ---
 
@@ -981,13 +986,13 @@ The worked calculations, process templates and scenario answers above model the 
 
 ### Question 1: Operating System and Utility Software **[8]**
 
-A student uses a laptop to write a program. The laptop has an Operating System and several utility programs.
+A student edits a project while a compiler runs on the same laptop. The source file is accidentally overwritten, but yesterday’s version is needed.
 
-#### (a) Explain why the laptop requires an Operating System. **[3]**
+#### (a) Explain how the operating system lets the editor and compiler share the laptop’s resources. **[3]**
 
-#### (b) Describe two file management tasks carried out by the Operating System. **[2]**
+#### (b) Describe two file management tasks that help the student organise project files. **[2]**
 
-#### (c) The student uses backup software. Explain why backup software is needed. **[3]**
+#### (c) Explain how a backup could recover yesterday’s work and why a single synchronised copy might fail to do so. **[3]**
 
 ---
 
@@ -1021,32 +1026,17 @@ A programmer writes a high-level language program.
 
 ### Question 1 Indicative Marking Points **[8]**
 
-#### (a) OS purpose **[3]**
+#### Answer (a) OS purpose **[3]** :id=a-os-purpose-3
 
-Suggested allocation: 1 mark each:
+The operating system shares processor time between the two programs **[1]**, allocates each its own memory **[1]** and coordinates access to devices such as the disk when both programs request files **[1]**. Accept other distinct, relevant resource-management examples.
 
-+ provides an interface between user/application software and hardware
-+ manages system resources / hardware / memory / files / processes
-+ provides an environment for applications to run
-+ hides hardware complexity from user/programs
-+ handles input/output/peripherals
+#### Answer (b) File management **[2]** :id=b-file-management-2
 
-#### (b) File management **[2]**
+Give one mark for each distinct task linked to the project. For example, create a folder for each version to keep related files together **[1]** and rename the source files to identify their modules **[1]**. Accept other relevant actions with a clear purpose. A list of commands alone earns no credit.
 
-Suggested allocation: 1 mark each:
+#### Answer (c) Backup software **[3]** :id=c-backup-software-3
 
-+ create / open / save / copy / move / rename / delete files
-+ organise files into directories/folders
-+ keep track of file locations / paths
-+ manage file permissions/access rights
-
-#### (c) Backup software **[3]**
-
-Suggested allocation: 1 mark each:
-
-+ creates copies of files/data
-+ backup copy can be restored
-+ after accidental deletion / corruption / hardware failure / malware attack / loss of original
+A versioned backup retains an earlier copy **[1]**. The student restores the version made before the overwrite **[1]**. A single synchronised copy may already contain the accidental change **[1]**.
 
 ---
 
@@ -1054,31 +1044,28 @@ Suggested allocation: 1 mark each:
 
 ### Question 2 Indicative Marking Points **[7]**
 
-#### (a) Program libraries **[3]**
+#### Answer (a) Program libraries **[3]** :id=a-program-libraries-3
 
-Suggested allocation: 1 mark each:
+Each distinct benefit linked to how the library provides it earns one mark. A list of labels such as “reuse, time, modularity” earns no marks by itself. Examples:
 
-+ reuse existing code/routines
-+ saves development time
-+ routines may already be tested, reducing errors
-+ supports modular development
-+ allows specialist routines to be used
-+ easier maintenance/update of shared code
++ Calling an existing routine saves the team the time needed to implement it again.
++ Reusing a thoroughly tested routine reduces the risk of repeating implementation errors.
++ A shared library lets the team fix a fault in one place and distribute the corrected version to all callers.
 
-#### (b) IDE coding feature **[2]**
+#### Answer (b) IDE coding feature **[2]** :id=b-ide-coding-feature-2
 
 1 mark for feature, 1 mark for description:
 
 + context-sensitive prompts suggest valid commands/variables/functions depending on code context
 + auto-completion completes keywords/identifiers to reduce typing errors
 
-#### (c) IDE debugging feature **[2]**
+#### Answer (c) IDE debugging feature **[2]** :id=c-ide-debugging-feature-2
 
 1 mark for feature, 1 mark for description:
 
 + breakpoint stops program at a chosen line
 + single stepping executes one line at a time
-+ watch window/report window displays variable/expression values
++ a watch window shows a variable’s value at a breakpoint, while an error report window lists diagnostics and their locations
 + trace shows statements executed
 
 ---
@@ -1087,7 +1074,7 @@ Suggested allocation: 1 mark each:
 
 ### Question 3 Indicative Marking Points **[5]**
 
-#### (a) Compiler benefit **[2]**
+#### Answer (a) Compiler benefit **[2]** :id=a-compiler-benefit-2
 
 Suggested allocation: 1 mark each:
 
@@ -1096,7 +1083,7 @@ Suggested allocation: 1 mark each:
 + source code does not need to be distributed
 + suitable for final distribution
 
-#### (b) Interpreter benefit **[2]**
+#### Answer (b) Interpreter benefit **[2]** :id=b-interpreter-benefit-2
 
 Suggested allocation: 1 mark each:
 
@@ -1105,7 +1092,7 @@ Suggested allocation: 1 mark each:
 + easier to debug/test during development
 + no need to compile whole program before testing
 
-#### (c) Java partial compilation/interpreting **[1]**
+#### Answer (c) Java partial compilation/interpreting **[1]** :id=c-java-partial-compilationinterpreting-1
 
 + Source code is compiled into bytecode, then bytecode is interpreted/executed by a virtual machine.
 

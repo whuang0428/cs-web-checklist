@@ -1,6 +1,6 @@
 # A2 9618 Chapter 18: Artificial Intelligence
 
-<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -213,7 +213,7 @@ In this graph:
 
 Sources: [9618/31 · May/June 2023 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=4); [9618/33 · May/June 2025 · Q10(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=13); [9618/31 · October/November 2025 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_31.pdf#page=11).
 
-A* and Dijkstra's algorithm are graph search algorithms.
+A* and Dijkstra's algorithm are graph search algorithms. In this section assume a finite graph with non-negative edge weights.
 They are used to find the best route through a graph.
 
 #### Exam-style answer
@@ -264,7 +264,8 @@ This estimate is called a **heuristic**.
 + It searches for a lowest-cost route using the cost so far and an estimate of the remaining cost.
 + It uses a heuristic estimate.
 + It can be faster than Dijkstra when a good heuristic is used.
-+ It is guaranteed to find an optimal route only when the heuristic does not overestimate the remaining cost.
++ Use an admissible heuristic. The estimate `h` never exceeds the true remaining cost and is zero at the goal.
++ For this guarantee, update a node whenever its cost improves, reopening it if already expanded. Stop when the goal is selected for expansion, not when it is first discovered.
 + It is common in game AI and route planning.
 
 #### Exam-style answer
@@ -282,7 +283,7 @@ Sources: [9618/33 · May/June 2025 · Q10(b)](https://pastpapers.papacambridge.c
 | Uses edge weights | yes | yes |
 | Uses heuristic | no | yes |
 | Typical strength | guaranteed shortest path with non-negative weights | can be faster if the heuristic guides the search well |
-| Optimality condition | edge weights are non-negative | heuristic does not overestimate remaining cost |
+| Sufficient conditions for optimality | non-negative edge weights | non-negative edge weights and an admissible heuristic, with the update and stopping rules above |
 | Exam wording | shortest / lowest-cost route | cost so far plus heuristic estimate |
 
 
@@ -291,7 +292,7 @@ Sources: [9618/33 · May/June 2025 · Q10(b)](https://pastpapers.papacambridge.c
 | --- | --- |
 | saying A* is only for games | It can be used for any suitable graph pathfinding problem |
 | saying Dijkstra uses trial and error | It systematically selects smallest known cost |
-| saying A* is always optimal | Its optimality guarantee depends on a heuristic that does not overestimate remaining cost |
+| saying A* is always optimal | Check the edge weights, heuristic and rules for updating and stopping |
 | forgetting graph keywords | name the relevant **nodes / edges / weights** |
 | writing full code | Not required by syllabus |
 
@@ -343,7 +344,7 @@ f(node) = g(node) + h(node)
 
 - `g` is the known cost from `S`.
 - `h` is the heuristic estimate from the node to `G`.
-- Select the open node with the smallest `f`.
+- Select the open node with the smallest `f`. If a cheaper route to a node is found, update its `g` and predecessor and return it to the open set if necessary.
 
 Use these non-overestimating heuristic values:
 
@@ -359,7 +360,7 @@ Use these non-overestimating heuristic values:
 | `C` | 4 | 2 | 6 | improve `G: g=7, f=7` |
 | `G` | 7 | 0 | 7 | goal selected; stop |
 
-A* therefore reconstructs the same route `S → A → B → C → G`, with total cost `7`. The heuristic changes which open node is preferred; it does not replace the accumulated cost or predecessor record.
+A* therefore reconstructs the same route `S → A → B → C → G`, with total cost `7`. The heuristic may change which open node is preferred. In this example both methods select the same nodes in the same order, and the heuristic does not replace the accumulated cost or predecessor record.
 
 ---
 
@@ -987,19 +988,19 @@ A → C → D = 2 + 8 = 10
 
 ## Learning-Method Selection Drill
 
-For each task, choose the most suitable learning approach and justify the choice. **[8]**
+For tasks 1–3, identify the type of learning from the training information and justify your choice. In task 4, relate the model structure to the training method. **[8]**
 
 1. Predict a disease category from many images labelled by specialists.
-2. Find previously unknown customer groupings in records with no category labels.
+2. A factory has readings of motor temperature, vibration and power. Without fault labels, find recurring patterns of operation that an engineer could investigate.
 3. Train a robot to choose actions in a changing maze using scores for successful movement.
-4. Recognise complex objects in a very large image collection where several levels of features must be learned.
+4. The model in task 1 learns edges, shapes and then complex regions using many hidden layers. Name the approach suggested by its structure and explain why that description can apply alongside your answer to task 1.
 
 ### Learning-Method Selection Drill Answers
 
 1. Supervised learning **[1]** because labelled examples provide known target categories for training/error measurement **[1]**.
-2. Unsupervised learning **[1]** because no target labels are supplied and the method can discover clusters/patterns **[1]**.
+2. Unsupervised learning **[1]** can group similar combinations of sensor readings without known fault classes **[1]**. An engineer still has to determine what each group means.
 3. Reinforcement learning **[1]** because the agent learns a policy through rewards/penalties from actions and their outcomes **[1]**.
-4. Deep learning **[1]** because multiple hidden layers can learn hierarchical/complex features from a large data set **[1]**.
+4. Deep learning uses multiple layers to learn increasingly complex features **[1]**. This describes the model structure. The same model is also supervised because it trains against specialist labels **[1]**.
 
 ## Required Ideas and Exam Language
 
@@ -1047,6 +1048,8 @@ A delivery company uses the following directed weighted graph. Edge weights repr
 graph LR
 P((P)) -- 2 --> Q((Q))
 P -- 6 --> R((R))
+P -- 1 --> X((X))
+X -- 9 --> T
 Q -- 1 --> R
 Q -- 7 --> T((T))
 R -- 3 --> T
@@ -1056,7 +1059,7 @@ R -- 3 --> T
 
 (b) Use Dijkstra's algorithm from `P` to `T`. State the order in which nodes become final, then give the lowest-cost route and total cost. [2]
 
-(c) For A*, use `h(P)=5`, `h(Q)=4`, `h(R)=2`, `h(T)=0`. State the order in which nodes are selected, then give the route and total cost. [2]
+(c) For A*, use `h(P)=5`, `h(Q)=4`, `h(R)=3`, `h(X)=9`, `h(T)=0`. Show why Q is selected before X by comparing their `g + h` values. Give the selection order, route and cost. [2]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -1066,23 +1069,23 @@ R -- 3 --> T
 + weights represent travel time / the cost of following each route [1]
 
 (b)
-+ selected/final order `P, Q, R, T`; valid tentative updates include `Q=2`, `R` improving from `6` to `3`, and `T` improving from `9` to `6` [1]
++ selected/final order `P, X, Q, R, T`. `X=1`, `Q=2`, `R` improves from `6` to `3`, and `T` from `10` to `9` to `6` [1]
 + route `P → Q → R → T`, total cost `2 + 1 + 3 = 6` [1]
 
 (c)
-+ selected order `P, Q, R, T`, using the smallest `f=g+h` at each step [1]
-+ route `P → Q → R → T`, total cost `6` [1]
++ `Q` has `f=2+4=6`, below `X` with `f=1+9=10`, so Q is selected first among those two [1]
++ selected order `P, Q, R, T`, route `P → Q → R → T`, total cost `6` [1]
 
 ---
 
 ### Question 2: Machine learning categories [5]
-A website wants to recommend products to users. It has a large amount of shopping data but no pre-defined customer categories.
+A website wants to discover groups of shoppers with similar buying patterns. It has purchase histories and a delivery postcode for each order. No shopper has been assigned to a buying-pattern group.
 
 (a) Identify the most suitable machine learning category. [1]
 
 (b) Explain your answer. [2]
 
-(c) Explain why supervised learning may not be suitable. [2]
+(c) A developer proposes using postcode as the target for supervised learning. Explain why this would change the task. [2]
 
 <span id="question-2-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -1094,8 +1097,8 @@ A website wants to recommend products to users. It has a large amount of shoppin
 + system can find hidden patterns / group customers into clusters based on behaviour [1]
 
 (c)
-+ supervised learning needs labelled data / known outcomes [1]
-+ there are no pre-defined correct customer categories / labels [1]
++ using postcode as the target would train a model to predict location [1]
++ this does not discover new buying-pattern groups, for which the correct memberships are unknown [1]
 
 ---
 
@@ -1108,7 +1111,7 @@ A hospital uses an AI system to analyse medical images.
 
 (c) Explain how back propagation helps the model improve. [2]
 
-(d) A second model uses patient age, treatment data and test results to predict the number of recovery days. Explain why regression is suitable for this prediction. [2]
+(d) A second model uses patient age, treatment data and test results to predict recovery time in days, including fractions of a day. Explain why regression is suitable for this prediction. [2]
 
 <span id="question-3-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 

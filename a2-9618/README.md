@@ -1,7 +1,7 @@
 # A Level Computer Science 9618 — A2 / Year 2
 
 <div class="syllabus-notice">
-  <strong>Examinations 2027–2029 · Version 2</strong>
+  <strong>Examinations 2027–2029 · Version 3</strong>
   <span>Check your examination year before using this revision set.</span>
 </div>
 

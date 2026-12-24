@@ -1,7 +1,7 @@
 # AS Level Computer Science 9618
 
 <div class="syllabus-notice">
-  <strong>Examinations 2027–2029 · Version 2</strong>
+  <strong>Examinations 2027–2029 · Version 3</strong>
   <span>Check your examination year before using this revision set.</span>
 </div>
 
@@ -28,6 +28,8 @@ This hub covers the AS Level components. Students following an earlier examinati
   <a href="#/as-9618/paper-1-review"><strong>Paper 1 Mixed Review — Set A</strong><span>Original 75-mark timed practice</span></a>
   <a href="#/as-9618/paper-1-review-2"><strong>Paper 1 Mixed Review — Set B</strong><span>Independent 75-mark retest</span></a>
 </div>
+
+After either timed set, build and trace logic circuits in [Chapter 3, drill tasks 6–7](chapter-3.md#targeted-syllabus-drill) and compare shifts in [Chapter 4, drill task 7](chapter-4.md#targeted-syllabus-drill).
 
 ## Paper 2 — Fundamental Problem-Solving and Programming Skills
 

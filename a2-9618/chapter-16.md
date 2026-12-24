@@ -1,6 +1,6 @@
 # A2 9618 Chapter 16: System Software
 
-<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -173,7 +173,7 @@ Blocked <span lang="zh-CN">通常不是</span>“<span lang="zh-CN">坏了</span
 Sources: [9618/33 · May/June 2025 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=10); [9618/32 · October/November 2024 · Q9(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=11); [9618/33 · October/November 2025 · Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_33.pdf#page=8).
 
 #### Exam-style answer
-> Scheduling is needed because several processes may be ready to use the CPU, but only one process can use the CPU at a time. The scheduler decides which process is allocated CPU time next.
+> Scheduling is needed because several processes may be ready to use the CPU, but a single core with one hardware thread executes only one process at a time. The scheduler decides which process is allocated CPU time next.
 >
 
 #### Benefits
@@ -235,7 +235,7 @@ F --> A
 > Round robin means all processes run at the same time.
 >
 
-Wrong. Only one process uses a single CPU at a time. Round robin just switches quickly between them.
+Wrong. On a single core with one hardware thread, only one process executes at a time. Round robin just switches quickly between them.
 
 ---
 
@@ -485,7 +485,7 @@ Sources: [9618/31 · May/June 2025 · Q6](https://pastpapers.papacambridge.com/d
 >
 
 #### Exam-style answer
-> The interpreter translates the source code one line at a time. If the line is syntax error free, it is executed. The translated code is not stored in executable format. If an error is found, the program halts with an error message. Each line must be translated every time it is run.
+> In a simple line-by-line model, the interpreter translates one statement at a time. If the line is syntax error free, it is executed. The translated code is not stored in executable format. If an error is found, the program halts with an error message. This model repeats translation when a line runs again. Other interpreters can reuse an intermediate representation.
 >
 
 #### Benefits
@@ -498,7 +498,7 @@ Sources: [9618/31 · May/June 2025 · Q6](https://pastpapers.papacambridge.com/d
 #### Drawbacks
 | Drawback | Explanation |
 | --- | --- |
-| slower execution | line is translated every time it runs |
+| slower execution | translation may be repeated in a line-by-line model |
 | source code needed | user may need access to source |
 | errors may appear later | code path not executed may still contain errors |
 
@@ -609,7 +609,7 @@ Sources: [9618/32 · October/November 2025 · Q8(a)](https://pastpapers.papacamb
 
 ## BNF and Syntax Diagrams
 
-Sources: [9618/32 · May/June 2023 · Q3(a), 3(b), 3(c)(i), 3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=5); [9618/32 · October/November 2024 · Q7(a), 7(b), 7(c)(i), 7(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=9); [9618/33 · May/June 2025 · Q9(a), 9(b), 9(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=12); [9618/31 · October/November 2024 · Q10(a), 10(b)(i), 10(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=13); [9618/32 · May/June 2025 · Q9(a), 9(b), 9(c), 9(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=9).
+Sources: [9618/32 · May/June 2023 · Q3(a), 3(b), 3(c)(i), 3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=5); [9618/32 · October/November 2024 · Q7(a), 7(b), 7(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=9); [9618/32 · October/November 2024 · Q7(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=10); [9618/33 · May/June 2025 · Q9(a), 9(b), 9(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=12); [9618/31 · October/November 2024 · Q10(a), 10(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=13); [9618/31 · October/November 2024 · Q10(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=14); [9618/32 · May/June 2025 · Q9(a), 9(b), 9(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=9); [9618/32 · May/June 2025 · Q9(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=10).
 
 ### What BNF is
 
@@ -646,7 +646,7 @@ Sources: [9618/32 · May/June 2023 · Q3(a), 3(b), 3(c)(i), 3(c)(ii)](https://pa
 
 ### Syntax diagram rules
 
-Sources: [9618/31 · October/November 2024 · Q10(b)(i), 10(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=13); [9618/32 · May/June 2025 · Q9(c), 9(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=9); [9618/32 · October/November 2024 · Q7(c)(i), 7(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=9); [9618/32 · May/June 2023 · Q3(c)(i), 3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=5); [9618/31 · May/June 2023 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=6).
+Sources: [9618/31 · October/November 2024 · Q10(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=13); [9618/31 · October/November 2024 · Q10(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=14); [9618/32 · May/June 2025 · Q9(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=9); [9618/32 · May/June 2025 · Q9(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=10); [9618/32 · October/November 2024 · Q7(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=9); [9618/32 · October/November 2024 · Q7(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=10); [9618/32 · May/June 2023 · Q3(c)(i), 3(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=5); [9618/31 · May/June 2023 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=6).
 
 A syntax diagram is a visual way to show the same grammar.
 
@@ -691,7 +691,7 @@ To convert the diagram into BNF, identify the compulsory first item and the repe
 
 ## Reverse Polish Notation / RPN
 
-Sources: [9618/32 · October/November 2023 · Q6(a), 6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_32.pdf#page=5); [9618/31 · October/November 2023 · Q9(a)(i), 9(a)(ii), 9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_31.pdf#page=7); [9618/42 · May/June 2025 · Q1(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=14); [9618/32 · May/June 2024 · Q5(a), 5(b), 5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=5); [9618/31 · May/June 2024 · Q5(a), 5(b), 5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=7).
+Sources: [9618/32 · October/November 2023 · Q6(a), 6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_32.pdf#page=5); [9618/31 · October/November 2023 · Q9(a)(i), 9(a)(ii), 9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_31.pdf#page=7); [9618/42 · May/June 2025 · Q1(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_42.pdf#page=14); [9618/32 · May/June 2024 · Q5(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=5); [9618/32 · May/June 2024 · Q5(b), 5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=6); [9618/31 · May/June 2024 · Q5(a), 5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=7); [9618/31 · May/June 2024 · Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=8).
 
 ### What RPN is
 
@@ -714,8 +714,8 @@ RPN is normally evaluated using a stack because the most recent operands are use
 #### Stack evaluation method
 1. Read the RPN expression from left to right.
 2. Push operands onto the stack.
-3. When an operator is found, pop the last two operands.
-4. Apply the operator.
+3. For a binary operator, pop the right operand first and the left operand second.
+4. Evaluate `left operator right`. For `5 2 -` this gives `5 - 2 = 3`.
 5. Push the result back onto the stack.
 6. Repeat until one final value remains.
 
@@ -884,7 +884,7 @@ Answer:
 ### Targeted System Software Drill Answers
 
 1. The scheduler gives ready processes CPU time so the processor need not remain idle while another process waits for I/O **[1]**; memory management allocates/protects RAM and can move inactive pages to secondary storage **[1]**; buffering/queues allow a process and slower I/O device to work at different rates **[1]**; the OS releases and reallocates resources between competing processes **[1]**. **[4]**
-2. FCFS runs jobs in arrival order and a long first job can delay short jobs **[1]**. Round robin gives each ready process a time slice, improving fairness but causing context-switch overhead **[1]**. SJF selects the shortest complete job and can reduce average waiting time, but needs an estimate and can starve long jobs **[1]**. SRT is the pre-emptive form: a newly ready job with a shorter remaining time can replace the running job **[1]**. A hardware/timer/I/O interrupt transfers control to the kernel/ISR **[1]**, which may save state and invoke the scheduler before restoring or selecting a process **[1]**. **[6]**
+2. FCFS runs jobs in arrival order and a long first job can delay short jobs **[1]**. Round robin gives each ready process a time slice, improving fairness but causing context-switch overhead **[1]**. SJF selects the ready process with the shortest estimated next CPU burst and can reduce average waiting time, but needs an estimate and can starve long jobs **[1]**. SRT is the pre-emptive form: a newly ready job with a shorter remaining time can replace the running job **[1]**. A hardware/timer/I/O interrupt transfers control to the kernel/ISR **[1]**, which may save state and invoke the scheduler before restoring or selecting a process **[1]**. **[6]**
 3. The page fault transfers control to the OS **[1]**; a replacement policy selects a victim frame **[1]**; a modified victim is written back if necessary and the required page is loaded **[1]**; page-table entries (and any cached translation) are updated before execution restarts **[1]**; too few frames for the active working sets can cause repeated faults and swapping, producing thrashing **[1]**. **[5]**
 4. Lexical analysis groups characters into tokens and removes/ignores irrelevant layout or comments **[1]**. Syntax analysis checks the token sequence against grammar and can build a parse/syntax tree **[1]**. Code generation translates the checked representation into target/intermediate code **[1]**. Optimisation improves time or space use without changing the program's meaning **[1]**. **[4]**
 
@@ -908,7 +908,7 @@ The worked calculations, process templates and scenario answers above model the 
 ### Questions
 
 1. Explain how an operating system can keep the CPU in use when the running process blocks for input. [2]
-2. Name the three process states in the syllabus. [3]  
+2. Name and distinguish the three process states. [3]
 3. Explain why a blocked process cannot continue. [1]  
 4. State what the kernel does after a timer interrupt makes the running process ready. [1]
 5. Define virtual memory. [1]  
@@ -918,7 +918,7 @@ The worked calculations, process templates and scenario answers above model the 
 ## Quick Check Answers
 
 1. It records/moves the blocked process out of the running state [1] and the scheduler allocates the CPU to a ready process instead of leaving it idle [1].
-2. Running, ready, blocked.  
+2. Running uses the processor [1]. Ready can run as soon as scheduled [1]. Blocked must wait for an event such as I/O completion [1].
 3. It is waiting for an event / I/O operation to complete.  
 4. It invokes the low-level scheduler, which selects a process from the ready queue for dispatch.
 5. Secondary storage is used as an extension of main memory / RAM.  
@@ -936,8 +936,10 @@ The worked calculations, process templates and scenario answers above model the 
 A computer is running several processes at the same time.
 
 (a) Define a process. [1]
+
 (b) Describe the difference between the ready and blocked states. [2]  
-(c) Describe how round robin scheduling works. [2]  
+(c) A and B enter the ready queue in that order at time 0. A needs 5 CPU units and B needs 2. Neither blocks. Trace round robin with a time slice of 3, ignoring switching time. Show the running intervals and explain who runs when the first slice ends. [2]
+
 (d) State one benefit and one drawback of shortest job first scheduling. [2]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
@@ -950,9 +952,7 @@ A computer is running several processes at the same time.
 + Ready: process can run but is waiting for CPU time. [1]  
 + Blocked: process cannot continue until an event / I/O operation occurs. [1]
 
-(c)  
-+ Each process is given a fixed time slice. [1]  
-+ If it does not finish, it is pre-empted and moved to the back of the ready queue. [1]
+(c) A runs from 0 to 3, B from 3 to 5, then A from 5 to 7 [1]. A is still runnable at time 3, so it goes to the rear of the ready queue behind B [1]. B finishes before its slice expires.
 
 (d)  
 + Benefit: short jobs finish quickly / average waiting time reduced. [1]  
@@ -992,7 +992,7 @@ A student opens many large programs at the same time. The computer becomes very 
 
 (b) Name two stages of compilation and describe one of them. [2]
 
-(c) Use the identifier syntax diagram in this chapter. State whether `A7` and `7A` are valid identifiers. [1]
+(c) Use the identifier syntax diagram in this chapter. Using the letter and digit sets in the BNF, state whether `D29A` and `A2E` are valid identifiers. [1]
 
 (d) Write a BNF rule named `<bit>` that allows either `0` or `1`. [1]
 
@@ -1009,7 +1009,7 @@ A student opens many large programs at the same time. The computer becomes very 
 (b) Any two stages: lexical analysis, syntax analysis, code generation, optimisation. [1]  
 Description example: lexical analysis breaks code into tokens / syntax analysis checks grammar rules / code generation produces object code / optimisation improves efficiency. [1]
 
-(c) `A7` is valid; `7A` is invalid because the first path must be `<letter>`. Both required. [1]
+(c) `D29A` is valid. `A2E` is invalid because `E` is outside the letter set A–D. Both required. [1]
 
 (d) `<bit> ::= 0 | 1` [1]
 

@@ -1,6 +1,6 @@
 # AS 9618 Chapter 7: Ethics and Ownership
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -751,12 +751,12 @@ Sources: [9618/12 · October/November 2024 · Q2(a)](https://pastpapers.papacamb
 
 ## Targeted Syllabus Drill
 
-1. Distinguish licences associated with the Free Software Foundation and the Open Source Initiative from shareware and commercial software licences. For each of four scenarios—collaborative modification with protected user freedoms, an OSI-approved open-source project, trial distribution before payment, and proprietary paid use—select and justify the most suitable licence category. **[12]**
+1. Compare the freedoms promoted by the FSF, the OSI criteria, shareware and commercial proprietary licensing. Choose a suitable category and justify it in each case. (a) Users must be free to run, study, modify and share the code. (b) A supplier sells support but distributes source and allows modification and redistribution for any purpose. (c) Payment is required after a trial. (d) A paid licence forbids redistribution and modification. **[12]**
 2. Give three applications of artificial intelligence. For one stated AI application, explain one social impact, one economic impact and one environmental impact; each impact may be beneficial or harmful but must follow from the scenario. **[9]**
 
 ### Targeted Syllabus Drill Answers
 
-1. An FSF-style licence is centred on freedoms to run, study, modify and share the program/source **[2]**. An OSI-approved licence meets open-source criteria for access, modification and redistribution **[2]**. Shareware permits initial/trial distribution but normally requires payment for continued or complete use **[2]**. A commercial licence grants defined proprietary use, commonly for payment, while restricting copying/modification/redistribution **[2]**. Suitable selections with linked reasons: FSF for protected software freedoms; OSI for the approved open-source project; shareware for try-before-payment distribution; commercial for proprietary paid use **[4]**. **[12]**
+1. Give two marks per accurate description. The FSF emphasises the freedom to run, study, change and share software **[2]**. OSI criteria include source access, modification and redistribution without restricting fields of use **[2]**. Shareware allows a trial before payment for continued or full use **[2]**. Proprietary licences can restrict modification and redistribution even after purchase **[2]**. Give one mark for each justified match **[4]**. (a) The four freedoms fit free software. (b) Open source fits the permissions even with paid support. (c) Shareware fits the trial. (d) Proprietary licensing fits the restrictions. Accept justified overlap for (a) and (b). **[12]**
 2. Valid applications include expert systems/diagnosis, image or speech recognition, autonomous control, recommendation, fraud detection, language processing or forecasting **[3]**. Example for an AI medical-image system: social—faster screening may improve access, or unequal accuracy may disadvantage a group **[2]**; economic—automation can reduce routine review cost but requires investment and may change jobs **[2]**; environmental—training/operating hardware consumes energy and produces equipment impacts, though more efficient diagnosis may reduce some travel/resource use **[2]**. Equivalent developed impacts linked to another stated application are valid. **[9]**
 
 ## Required Ideas and Exam Language
@@ -788,7 +788,7 @@ The worked calculations, process templates and scenario answers above model the 
 2. It provides ethical guidance, professional standards, accountability or a recognised code of conduct. **[1]**
 3. Copyright identifies the author/owner **[1]** and supports action against unauthorised copying or distribution / protects income **[1]**. **[2]**
 4. Shareware **[1]**; users can try a limited version or trial before paying **[1]**; the company may convert trial users into paying users **[1]**. **[3]**
-5. The camera captures the plate **[1]**; OCR/image recognition locates and identifies characters **[1]**; the model compares patterns with training data and outputs the most likely registration **[1]**. **[3]**
+5. The camera captures the plate **[1]**. OCR locates the characters **[1]**. The model uses patterns learned during training to predict the registration **[1]**. **[3]**
 
 ## 20-Mark Exam Practice
 
@@ -796,31 +796,21 @@ The worked calculations, process templates and scenario answers above model the 
 
 ### Question 1: Ethics in software development [5]
 
-A programmer is developing software for a hospital. The software stores patient data and helps doctors view patient records.
+A programmer developing hospital software discovers that a search sometimes displays a different patient's record. A colleague suggests hiding the fault to meet a deadline.
 
 Explain why the programmer needs to act ethically towards:
 
-(a) colleagues working on the project [2]  
-(b) the public / patients who use the hospital service [3]
+(a) colleagues working on the project. Describe one action the programmer should take and explain how it would affect the team. [2]
+
+(b) the public / patients who use the hospital service. Include a consequence of concealing the fault and a suitable response. [3]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 1 Indicative Marking Points
 
-(a) Suggested allocation: up to [2]:
+(a) Give the team a reproducible description of the fault and the steps that trigger it [1]. This lets colleagues isolate the cause and test the repair before release [1]. Accept another ethical action linked to a consequence for the team. Two actions without an explanation earn at most one mark.
 
-- Treat colleagues fairly / avoid discrimination. [1]
-- Credit colleagues' contributions / respect their work. [1]
-- Accept or give constructive feedback so software can be improved. [1]
-- Share information / help train colleagues. [1]
-
-(b) Suggested allocation: up to [3]:
-
-- Protect patients' personal/private data. [1]
-- Maintain health, safety and welfare of patients/public. [1]
-- Be honest about system limitations / avoid misleading claims. [1]
-- Ensure software is properly tested to avoid harm/errors. [1]
-- Maintain public trust in hospital systems. [1]
+(b) Concealing the fault breaches the duty to protect patient privacy or safety [1]. For example, the wrong person's confidential details could be shown to someone without permission [1]. Report the defect and prevent release of the affected search until the fix has been tested [1]. Accept another specific consequence and an appropriate action.
 
 ---
 
@@ -869,37 +859,19 @@ Well-justified alternatives linked clearly to the scenario are also valid.
 
 ### Question 4: AI application and impact [6]
 
-A city uses AI cameras to identify vehicles entering a restricted traffic zone.
+A transport service uses speech recognition to process spoken destination names over the phone.
 
-(a) Describe how AI can identify a vehicle registration number from a camera image. [3]  
-(b) Explain one social impact and one economic impact of using this AI system. [3]
+(a) Describe how the system uses AI to identify a destination from speech. [3]
+
+(b) Explain one social consequence of a destination being misrecognised. Give a separate economic impact of using the service. [3]
 
 <span id="question-4-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 4 Indicative Marking Points
 
-(a) Suggested allocation: up to [3]:
+(a) The system captures and digitises speech [1]. A trained model uses patterns in the audio to recognise words [1]. The system matches the predicted words to a destination in its list [1].
 
-- Camera captures an image/video of the vehicle/plate. [1]
-- Image recognition / OCR locates plate and recognises characters. [1]
-- AI compares features/patterns with training data/trained model. [1]
-- Outputs predicted registration number / confidence score. [1]
-
-(b) Suggested allocation: up to [3]:
-
-Social impact:
-
-- Improved traffic control / safer streets / fewer illegal vehicles. [1]
-- Privacy/surveillance concern because vehicles and people may be tracked. [1]
-- Bias/errors may wrongly identify vehicles and affect drivers. [1]
-
-Economic impact:
-
-- Reduces staff cost because checks are automated. [1]
-- High setup/maintenance cost for cameras, servers and software. [1]
-- May generate revenue from fines / improve traffic efficiency. [1]
-
-A complete response includes at least one social and one economic point.
+(b) The system books a different destination when it confuses two similar names [1], so a caller may miss a hospital appointment [1]. The company may spend less on routine call handling [1]. The first two marks require a link between the recognition error and a specific consequence for people. A cost saving alone earns only the economic mark.
 
 ---
 

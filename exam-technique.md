@@ -4,16 +4,25 @@ Use the command word, mark allocation and context to decide how much to write. T
 
 ## Command Words
 
+The first 13 entries cover the 0478 command words for 2026–2028. The remaining entries help with 9618 and the tasks in these reviews. Follow any specific instruction in the question.
+
 | Command word | What your answer must do |
 |---|---|
-| State / Identify | Give the precise fact(s), value(s) or name(s) requested. |
-| Describe | Give the relevant features, stages or behaviour. |
-| Explain | State a point and show why or how it produces the result. |
+| Calculate | Work out the value. Show the method, substitutions and units when required. |
 | Compare | Give linked similarities or differences covering both sides. |
+| Define | Give the exact meaning, including the feature that distinguishes the term. |
+| Demonstrate | Make the method clear by applying it to an example or showing the steps. |
+| Describe | Give the relevant features, stages or behaviour. |
+| Evaluate | Weigh evidence or trade-offs and reach a supported judgement. |
+| Explain | State a point and show why or how it produces the result. |
+| Give | Supply the requested fact or example from the material provided or from memory. |
+| Identify | Name or select the relevant item. |
+| Outline | Include the main points in a clear order, keeping detail brief. |
+| Show (that) | Work from the given information to the stated result, making each step visible. |
+| State | Express the requested fact or value directly. |
+| Suggest | Propose a plausible answer that fits the scenario and its constraints. |
 | Justify | Choose an option and support it with the stated context. |
 | Discuss | Develop relevant arguments, including different sides where appropriate. |
-| Evaluate | Weigh evidence or trade-offs and reach a supported judgement. |
-| Calculate | Work out the value; show method, substitutions and units when the question or mark allocation requires them. |
 | Trace | Follow the algorithm exactly and record each required state change. |
 | Write pseudocode | Use consistent Cambridge-style logic, clear identifiers and correct control structures. |
 
@@ -51,14 +60,21 @@ Use this progression when a question asks you to explain, justify or evaluate:
 
 Write every conversion. Without a method, the working cannot be assessed; showing the method preserves evidence even if the final unit is wrong. Practise this pattern in [IGCSE Chapter 1](ig-0478/chapter-1.md) and [AS Chapter 1](as-9618/chapter-1.md).
 
-### 2. Trace: record only states that actually change
+<span id="_2-trace-record-only-states-that-actually-change" class="legacy-anchor" aria-hidden="true"></span>
 
-For binary search, use columns such as `Low`, `High`, `Middle`, `Value` and `Action`. Calculate the middle index, compare once, then update only one boundary. Do not silently jump to the final answer.
+### 2. Trace using the requested row convention
+
+Read the table instructions first. In a **changes-only trace**, enter initial values and then record assignments that change a value. Leave unchanged cells blank. In a **full trace**, complete every requested cell at each specified step, even when a value repeats. Record prompts and output in order whenever those columns are given.
+
+For example, search `[4, 8, 13, 21, 28, 33, 42]` for `28` using zero-based indices. The table uses a **full row per comparison** before updating a boundary. Round the middle index down.
 
 | Step | Low | High | Middle | Value | Action |
 |---:|---:|---:|---:|---:|---|
 | 1 | 0 | 6 | 3 | 21 | target larger, so `Low = 4` |
 | 2 | 4 | 6 | 5 | 33 | target smaller, so `High = 4` |
+| 3 | 4 | 4 | 4 | 28 | found at index 4 |
+
+With the same comparison rows but changes-only entries, leave `High` blank in row 2 and `Low` blank in row 3. Both boundaries still have values.
 
 For assembly, record ACC, IX and changed memory after every instruction. For recursion, show calls descending and returned values during unwinding. Practise in [A2 Chapter 19](a2-9618/chapter-19.md) and [AS Chapter 4](as-9618/chapter-4.md).
 
@@ -97,7 +113,7 @@ Assess the complete response in two areas: **AO2 /9** and **AO3 /6**. Select a l
 | Area | Lower level | Middle level | Upper level |
 |---|---|---|---|
 | AO2: solution design and application | 1–3: limited suitable techniques; little effective use of the required data | 4–6: several appropriate techniques and useful data handling | 7–9: appropriate techniques work together across the problem, using the required data structures effectively |
-| AO3: program quality and accuracy | 1–2: little working logic or readable organisation | 3–4: some requirements work; organisation, identifiers and comments provide some clarity | 5–6: the solution is largely or fully correct, with clear organisation, meaningful identifiers and helpful comments |
+| AO3: program quality and accuracy | 1–2: little working logic or readable organisation | 3–4: much of the solution works, but a logic error may affect a result or the organisation and comments may lack clarity | 5–6: all requirements are met with accurate results, clear organisation, meaningful identifiers and helpful comments. Minor syntax slips may remain |
 
 Use the paper's task-specific checklist to locate evidence, then judge the whole answer. These are original practice descriptors aligned to the official specimen assessment approach.
 
@@ -112,18 +128,18 @@ For a 4-mark structure asking for two benefits, one limitation and a conclusion:
 - limitation: how/when the proposal can fail
 - judgement: choose, reject or trial it using the evidence above
 
-**Model:** “Automated classification can process items continuously, increasing throughput. It can also apply the same learned criteria consistently. However, dirty or unusual items may be outside the training data and be misclassified. The centre should therefore trial it with sampled human checks until measured accuracy meets its target.”
+**Model:** “The orchestra could display music on tablets. A foot pedal would let a violinist turn the page without taking either hand off the instrument. Enlarging the notes would make them easier to read in dim light. However, fewer bars would fit on each screen, so a player might have to turn the page during a difficult passage. I would try the largest readable layout that still lets the player turn pages during rests, then test it at concert speed in rehearsal.”
 
 The conclusion is not a repeated benefit; it is an action supported by the trade-off.
 
 ### 5. Paper 4 Java evidence: code → input → expected → actual → result
 
-Paper 4 marks executable behaviour and testing evidence. For every required test, record:
+For each required test, record the input, predicted outcome, actual outcome and verdict. These two rows come from the [Chapter 20 sensor exercise](a2-9618/chapter-20.md#_20-mark-exam-practice). Its sensor ID is `A` and its valid range is `-50.0` to `150.0` inclusive. Use the limits in your own task.
 
 | Test purpose | Input | Expected result | Actual result | Pass? |
 |---|---|---|---|---|
-| lower boundary | reading `-50.0` | object accepted | object accepted | yes |
-| invalid value | reading `150.1` | `IllegalArgumentException` | `IllegalArgumentException` | yes |
+| lower boundary | create sensor `A` with reading `-50.0` | getter returns `-50.0` | getter returned `-50.0` | yes |
+| invalid update | set reading to `150.0`, then attempt `150.1` | `IllegalArgumentException`, reading stays `150.0` | exception caught, getter returned `150.0` | yes |
 
 Use Java console mode throughout this site's A2 practical route. Include normal, boundary and invalid cases plus empty/full/missing-file paths where relevant. A screenshot without the input and expected outcome is weak evidence. Apply this pattern in [Paper 4 Set A](a2-9618/paper-4-review.md) and [Set B](a2-9618/paper-4-review-2.md).
 
@@ -163,6 +179,10 @@ Use Java console mode throughout this site's A2 practical route. Include normal,
 - For 9618 Paper 4, use a centre-provided computer without internet or email access and submit complete program code plus evidence of testing.
 
 ## Timed Practice Routine
+
+Use chapter drills to practise a method, even when they closely follow a worked example. For an independent timed attempt, save an unseen review set and put the chapter examples away. Record a repeat attempt separately.
+
+For a paper copy, choose **Print without answers**. The browser's print command also omits practice answers, even if you opened them on screen. Choose **Print with answers** for a separate copy to use when marking.
 
 1. Confirm the correct paper, time and syllabus range in the course hub.
 2. Complete the paper without opening the indicative marking points.

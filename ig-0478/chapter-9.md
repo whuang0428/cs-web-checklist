@@ -104,7 +104,7 @@ A sports centre stores each court's code, sport, hourly charge, indoor status an
 | IsIndoor | Boolean | only true or false |
 | MonthlyBookings | Integer | a whole-number count |
 
-`CourtCode` can be the primary key if every court has a different code.
+`CourtCode` can be the primary key if every court has a code and no two courts share one.
 
 ---
 
@@ -113,9 +113,9 @@ A sports centre stores each court's code, sport, hourly charge, indoor status an
 Sources: [0478/23 · October/November 2023 · Q9(b)(i), Q9(b)(ii), Q9(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_23.pdf#page=11); [0478/21 · May/June 2024 · Q9(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_21.pdf#page=14); [0478/22 · February/March 2025 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_m25_ms_22.pdf#page=13); [0478/21 · May/June 2023 · Q10(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s23_ms_21.pdf#page=12); [0478/22 · October/November 2023 · Q10(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_22.pdf#page=9).
 
 
-The core marking point is that a primary key **uniquely identifies each record**: no two records share its value.
+A primary key **uniquely identifies each record**. Its value must be present (non-null) in every record and must never be shared by two records.
 
-For table design, also choose a value that is present for every record and unlikely to change. These are design considerations; do not substitute them for uniqueness when explaining a primary key.
+Prefer a value that is unlikely to change. Stability makes references easier to maintain, but the two required properties are uniqueness and a non-null value.
 
 Good primary keys:
 
@@ -233,7 +233,7 @@ FROM Equipment
 WHERE Available = TRUE;
 ```
 
-This produces the number of available equipment records.
+This produces the number of available equipment records. `COUNT(field)` skips null values, so count the primary key when every matching record must contribute.
 
 ---
 
@@ -388,15 +388,17 @@ The value `35.00` does not satisfy `Fee < 35`, but Web Basics is still included 
 
 ## Targeted Syllabus Drill
 
-Use this table:
+Use the table `Items`. Each `Zone` is a single letter.
 
-| ItemCode | Category | Stock | Price | Active | AddedAt |
-|---|---|---:|---:|---|---|
-| A01 | Cable | 8 | 6.50 | TRUE | 09:00 |
-| B02 | Adapter | 0 | 12.00 | FALSE | 10:15 |
-| C03 | Cable | 3 | 9.00 | TRUE | 11:30 |
+| ItemCode | Category | Zone | Stock | Price | Active | AddedAt |
+|---|---|---|---:|---:|---|---|
+| A01 | Cable | A | 8 | 6.50 | TRUE | 09:00 |
+| B02 | Adapter | B | 0 | 12.00 | FALSE | 10:15 |
+| C03 | Cable | A | 3 | 9.00 | TRUE | 11:30 |
+| D04 | Cable | C | 2 | 5.00 | FALSE | 11:40 |
+| E05 | Adapter | B | 8 | 3.00 | TRUE | 11:50 |
 
-1. Select a suitable type from text/alphanumeric, character, Boolean, integer, real and date/time for six appropriately named fields, using every listed type once. **[6]**
+1. Choose six of the seven fields in `Items`. Give each field name and its data type. Use each type exactly once – text/alphanumeric, character, Boolean, integer, real and date/time. **[6]**
 2. Complete the missing clauses so the query displays active cables from highest to lowest price, then state its output rows.
 
    ```sql
@@ -411,9 +413,9 @@ Use this table:
 
 ### Targeted Syllabus Drill Answers
 
-1. Example using every required type: `ItemCode` text/alphanumeric; a one-letter `Zone` character; `Active` Boolean; `Stock` integer; `Price` real; `AddedAt` date/time. One mark for each suitable field/type pair. **[6]**
-2. `FROM` **[1]**; `AND` **[1]**; `DESCENDING` **[1]**. Output: `C03, 9.00` followed by `A01, 6.50` **[2]**, with only those projected fields **[1]**. **[6]**
-3. Inactive count = `1` **[1]**; active stock sum = `11` **[1]**. **[2]**
+1. `ItemCode` or `Category` – text/alphanumeric, `Zone` – character, `Active` – Boolean, `Stock` – integer, `Price` – real, `AddedAt` – date/time. Give one mark per correct pair. Count each field and each type only once. **[6]**
+2. `FROM` **[1]**. `AND` **[1]**. `DESCENDING` **[1]**. Output `C03, 9.00` followed by `A01, 6.50` **[2]**, with only those projected fields **[1]**. **[6]**
+3. Inactive count = `2` for B02 and D04 **[1]**. Active stock sum = `8 + 3 + 8 = 19` for A01, C03 and E05 **[1]**. **[2]**
 
 ---
 
@@ -443,7 +445,7 @@ The worked calculations, process templates and scenario answers above model the 
 ## 10-Mark Quick Check
 
 1. Define a record and a field. **[2]**
-2. State two properties of a suitable primary key. **[2]**
+2. Each book has a different accession number, but its title may change. Explain one benefit of using the accession number as a key and one reason to reject the title even if titles are currently unique. **[2]**
 3. Give suitable data types for a product code `"007A"`, a quantity and an in-stock flag. **[3]**
 4. State one suitable validation rule for a quantity and the purpose of `WHERE`. **[2]**
 5. State the purpose of `ORDER BY`. **[1]**
@@ -453,7 +455,7 @@ The worked calculations, process templates and scenario answers above model the 
 ## Quick Check Answers
 
 1. A record is all stored fields about one entity; a field is one category/item of data in each record. **[2]**
-2. Any two: unique, always present, stable. **[2]**
+2. The accession number identifies one particular book **[1]**. A change of title would require changing a title-based key and any references to it **[1]**. Also accept that a later book may have the same title. **[2]**
 3. Text/alphanumeric; integer; Boolean. **[3]**
 4. For example, a type check for integer or a range check such as `Quantity >= 0` **[1]**; `WHERE` filters records using a condition **[1]**. **[2]**
 5. `ORDER BY` sorts the result using a field and direction. **[1]**
@@ -462,13 +464,13 @@ The worked calculations, process templates and scenario answers above model the 
 
 ## 20-Mark Exam Practice
 
-A bicycle-hire company needs one table. For every bicycle it stores a unique code such as `"BK042"`, model name, hourly rate, number of hires and whether it is currently available.
+A bicycle-hire company needs one table named `Bicycles`. For every bicycle it stores a unique code such as `"BK042"`, model name, hourly rate, number of hires and whether it is currently available. The model name may be null if unknown. All other fields are required.
 
 1. Give a suitable field name and data type for each of the five values. **[5]**
 2. Identify the primary key and justify your answer. **[2]**
 3. State one suitable validation rule for `HourlyRate` and explain what it prevents. **[2]**
 4. Write a query to display the code, model and hourly rate of available bicycles costing less than 12.50 per hour, ordered from lowest to highest rate. **[5]**
-5. Write a query to output the number of bicycles that are unavailable. **[2]**
+5. Use `COUNT` with a field name to write a query that outputs the number of unavailable bicycles. **[2]**
 6. Write a query to output the total number of hires for bicycles whose hourly rate is greater than 15.00 or whose hire count is greater than 100. **[4]**
 
 **Total: 20 marks**
@@ -477,7 +479,7 @@ A bicycle-hire company needs one table. For every bicycle it stores a unique cod
 
 ### 20 Marks Practice Indicative Marking Points
 
-Assume the table is named `Bicycles` and uses these fields: `BikeCode`, `ModelName`, `HourlyRate`, `HireCount`, `Available`.
+Use your own field names consistently in all three queries. The examples use `BikeCode`, `ModelName`, `HourlyRate`, `HireCount` and `Available`.
 
 1. `BikeCode`: text; `ModelName`: text; `HourlyRate`: real; `HireCount`: integer; `Available`: Boolean. Suggested allocation: one mark for each suitable field/type pair. **[5]**
 2. `BikeCode` **[1]** because it is stated to be unique for every bicycle **[1]**. **[2]**
@@ -502,7 +504,7 @@ Assume the table is named `Bicycles` and uses these fields: `BikeCode`, `ModelNa
    WHERE Available = FALSE;
    ```
 
-   `COUNT` with a field **[1]**; correct unavailable condition **[1]**. **[2]**
+   Count a field guaranteed to be non-null, such as the primary key, from `Bicycles` **[1]**. Select exactly the unavailable bicycles **[1]**. **[2]** A nullable field could leave out a matching bicycle because `COUNT(field)` skips nulls.
 
 6.
 

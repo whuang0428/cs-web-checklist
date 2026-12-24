@@ -1,6 +1,6 @@
 # AS 9618 Chapter 12: Software Development
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 2</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 2</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -59,7 +59,7 @@ Different projects need different life cycles because requirements, risk, deadli
 
 ## Development Life Cycles
 
-Sources: [9618/22 · May/June 2025 · Q1(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=6); [9618/21 · May/June 2023 · Q5(a)(i), Q5(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_21.pdf#page=6); [9618/23 · May/June 2022 · Q8(b), Q8(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s22_ms_23.pdf#page=9); [9618/22 · October/November 2021 · Q2(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w21_ms_22.pdf#page=5).
+Sources: [9618/22 · May/June 2025 · Q1(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=6); [9618/21 · May/June 2023 · Q5(a)(i), Q5(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_21.pdf#page=6); [9618/23 · May/June 2022 · Q8(b), Q8(c)](https://bestexamhelp.com/exam/cambridge-international-a-level/computer-science-9618/2022/9618_s22_ms_23.pdf#page=9); [9618/22 · October/November 2021 · Q2(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w21_ms_22.pdf#page=5).
 
 ### Waterfall
 
@@ -122,13 +122,15 @@ It does not show the detailed instructions inside each module.
 
 Example:
 
-```mermaid
-flowchart TD
-    A[ProcessOrder] -->|OrderData| B[GetOrder]
-    A -->|OrderData / IsValid| C[ValidateOrder]
-    A -->|OrderData / Total| D[CalculateTotal]
-    A -->|Total| E[DisplayReceipt]
+```text
+ProcessOrder
+├── GetOrder          ↑ OrderData
+├── ValidateOrder     ↓ OrderData   ↑ IsValid
+├── ◇ SaveOrder       ↓ OrderData
+└── DisplayStatus     ↓ IsValid
 ```
+
+Read calls from top to bottom. A down arrow passes data to a module and an up arrow returns a result. The diamond means that only valid orders are saved. The status is displayed for every order.
 
 Possible equivalent pseudocode:
 
@@ -137,9 +139,9 @@ OrderData <- GetOrder()
 IsValid <- ValidateOrder(OrderData)
 
 IF IsValid = TRUE THEN
-    Total <- CalculateTotal(OrderData)
-    CALL DisplayReceipt(Total)
+    CALL SaveOrder(OrderData)
 ENDIF
+CALL DisplayStatus(IsValid)
 ```
 
 ### Constructing a structure chart
@@ -315,7 +317,7 @@ Maintenance needs:
 
 ## Enhancing Existing Programs
 
-Sources: [9618/23 · October/November 2023 · Q8(b), Q8(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_23.pdf#page=10); [9618/21 · October/November 2025 · Q8(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=19); [9618/21 · May/June 2025 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_21.pdf#page=14); [9618/22 · October/November 2025 · Q8(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_22.pdf#page=15); [9618/22 · October/November 2024 · Q8(c), Q8(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_22.pdf#page=12).
+Sources: [9618/23 · October/November 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_23.pdf#page=10); [9618/23 · October/November 2023 · Q8(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_23.pdf#page=11); [9618/21 · October/November 2025 · Q8(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=19); [9618/21 · May/June 2025 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_21.pdf#page=14); [9618/22 · October/November 2025 · Q8(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_22.pdf#page=15); [9618/22 · October/November 2024 · Q8(c), Q8(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_22.pdf#page=12).
 
 When asked to amend a program:
 
@@ -327,61 +329,35 @@ When asked to amend a program:
 6. test the new path
 7. rerun existing tests for regression
 
-Example enhancement:
-
-Existing:
+A library currently blocks a loan when a reader has an overdue item.
 
 ```text
-IF Total >= 100 THEN
-    Discount <- Total * 0.10
-ELSE
-    Discount <- 0
-ENDIF
+Blocked <- OverdueCount > 0
 ```
 
-New requirement: members receive 5% discount below $100.
+A reserved item must now also be blocked if another reader reserved it. The item can be borrowed only if both checks pass.
 
 ```text
-IF Total >= 100 THEN
-    Discount <- Total * 0.10
-ELSE
-    IF IsMember = TRUE THEN
-        Discount <- Total * 0.05
-    ELSE
-        Discount <- 0
-    ENDIF
-ENDIF
+Blocked <- (OverdueCount > 0) OR ReservedForAnotherReader
 ```
 
-Regression checks must confirm that the original $100 threshold still behaves correctly.
+Test the new path with no overdue items and a reservation for someone else. Then clear the reservation and rerun the original cases. Zero overdue items should allow the loan, and one should still block it.
 
 ---
 
 ## Worked Example 1 — Choose a Life Cycle
 
-A hospital replaces a medicine-calculation component. Requirements are formally approved, safety evidence is required and late uncontrolled changes are unacceptable.
+A museum is importing records from several archives. The first archive has missing dates. Each new batch reveals different ways of recording dates, and the curator reviews the rejected records after every import.
 
-Best-supported choice: **waterfall**.
+**Choose iterative development.** Start with a version that imports complete records and lists exceptions. Review the exceptions with the curator and refine the date rules in each new version. A single design fixed before the first import could miss formats that appear later.
 
-Reasoning:
-
-- requirements are stable and formally controlled
-- each stage can be reviewed before proceeding
-- documentation and traceability support safety evidence
-
-Trade-off:
-
-- if a requirement changes late, revisiting completed stages is expensive
-
-RAD would be weak here because speed and rapid prototyping do not outweigh formal control and safety requirements.
-
-By contrast, an internal event-booking interface with available users and a short deadline may suit RAD or iterative development.
+Allow time to rerun earlier batches after each change. For example, accepting a year without a month or day must preserve the full dates that already worked.
 
 ---
 
 ## Worked Example 2 — Structure Chart to Pseudocode
 
-Structure:
+The input routine returns between 1 and 100 scores. The structure is
 
 ```text
 CreateReport
@@ -452,32 +428,67 @@ A white-box review confirms the loop totals five elements. Black-box tests confi
 
 ## Targeted Testing and Maintenance Drill
 
-1. State one method that can expose a fault and one development practice that can avoid a fault. **[2]**
-2. Select the testing method for each purpose:
-   - (a) manually trace an algorithm using a trace table
-   - (b) inspect code step by step with another developer
-   - (c) exercise each internal branch
-   - (d) compare input/output behaviour with requirements without reading the code
-   - (e) test interfaces between combined modules
-   - (f) test under developer control before wider release
-   - (g) let selected external users test a near-final version
-   - (h) let the customer check the agreed requirements
-   - (i) temporarily replace an unfinished module. **[9]**
+1. (a) Explain how one testing method exposes a program fault. (b) Explain how one development practice helps prevent a fault. **[2]**
+2. For (a)–(i), select a testing method or aid for each task. Explain how to use it, giving one specific check or observation in each case. **[18]**
+   - (a) Check that the booking and payment modules agree on the amount due.
+   - (b) Let the customer decide whether to sign off the agreed refund requirements.
+   - (c) Find the first incorrect running total by hand before coding.
+   - (d) Test how the caller handles a declined payment while the payment module is unfinished.
+   - (e) Review a refund algorithm with a colleague without running it.
+   - (f) Try the near-final app with selected passengers on their own devices.
+   - (g) Check a ticket price using only the published fares and the booking screen.
+   - (h) Exercise a discount branch that earlier tests missed.
+   - (i) Try a new booking screen under developer supervision before external trials.
 
    (j) Then, for `IF Age >= 18 THEN OUTPUT "Adult" ELSE OUTPUT "Minor"`, give two white-box test values that exercise different branches and state each expected output. **[2]**
-3. State one item found in a test strategy and one item found in a specific test-plan row. **[2]**
-4. State why a working program still needs continuing maintenance, then distinguish corrective maintenance from perfective maintenance. **[2]**
-5. Existing code gives every order a 10% discount only when `Total >= 100`. A new requirement gives members a 5% discount when the total is below 100. State the existing behaviour and write the amended selection. **[2]**
+3. (a) Two teams are preparing to test a booking app. Propose two decisions for their test strategy. Explain why each must be agreed before testing starts. **[4]**
 
-**Total: 19 marks**
+   (b) A booking must be for 1 to 8 seats inclusive. A trial rejected 0 and 1 seats and accepted 8. Write a test plan with one row per input. Record a test ID, input, expected result, actual result and pass/fail decision for each. Explain how this record helps identify the fault. **[4]**
+4. (a) Explain why a working program still needs continuing maintenance. (b) Distinguish corrective maintenance from perfective maintenance. **[2]**
+5. (a) Read the code below. Explain its rule and give the discounts for totals of 99 and 100. (b) Amend it so members receive 5% for orders below 100. Preserve the other outcomes. **[2]**
+
+   ```text
+   Discount <- 0
+   IF Total >= 100 THEN
+       Discount <- Total * 0.10
+   ENDIF
+   ```
+
+6. Explain the purpose of a development life cycle. For each of analysis, design, coding, testing and maintenance, give one activity and a matching output for a booking app. **[6]**
+7. In three independent versions of a program, identify the type and cause of each fault. Give a correction and a check that shows it works. **[6]**
+   - A. `IF Count > 0` starts a selection with a complete body and `ENDIF`. The translator rejects the first line.
+   - B. `Mean <- Total / Count` runs even when a file has no records.
+   - C. The program should accept scores of at least 50. It uses `Score > 50`.
+
+**Total: 46 marks**
 
 ### Targeted Testing and Maintenance Drill Answers
 
-1. Any exposure method such as a dry run, walkthrough or suitable test **[1]**; any avoidance practice such as stepwise refinement, meaningful identifiers, modular design, validation or early interface testing **[1]**. **[2]**
-2. Dry run; walkthrough; white-box; black-box; integration; alpha; beta; acceptance; stub **[9]**. For example, `18` → `"Adult"` **[1]** and `17` → `"Minor"` **[1]**. The data must execute both branches and include expected results. **[11]**
-3. A strategy item such as testing levels/methods, responsibilities, environment or exit criteria **[1]**; a plan-row item such as test data, test type, expected result, actual result or pass/fail **[1]**. **[2]**
-4. Maintenance is needed because faults, requirements or the operating environment continue to change **[1]**; corrective fixes a fault, whereas perfective improves functionality, usability or performance **[1]**. **[2]**
-5. Existing behaviour: totals of at least 100 receive 10%; lower totals receive no discount **[1]**. One valid amendment is **[1]**:
+1. (a) A dry run records each variable change, so comparing with expected values exposes the first wrong update **[1]**. (b) Defining parameter types and order before coding prevents mismatched arguments between modules **[1]**. Accept other methods with an explanation of how they work. **[2]**
+2. For (a)–(i), count one mark for a suitable method or aid and one for explaining a specific check or observation. A name alone earns at most one mark per task. **[18]**
+   - (a) **Integration testing.** Send a booking for two seats at $12 each and check that the payment module receives $24.
+   - (b) **Acceptance testing.** The customer checks the refund for an eligible cancellation against the amount in the contract before signing off.
+   - (c) **Dry run.** Trace additions of 3 and 5 from zero. Compare the running total at each step with 3 and then 8.
+   - (d) **Stub.** Substitute a module that always returns a decline and check that the caller issues no ticket.
+   - (e) **Walkthrough.** Explain each decision to a colleague who checks whether the refund rule covers the final eligible day.
+   - (f) **Beta testing.** Passengers make trial bookings and report device-specific problems, such as a hidden confirmation button.
+   - (g) **Black-box testing.** Enter a route and ticket type and compare the displayed price with the published fare for that journey.
+   - (h) **White-box testing.** Inspect the branch condition, choose data that make it true and check that the discount statement runs.
+   - (i) **Alpha testing.** The development team observes an internal trial booking and records any screen failures for correction before external trials.
+
+   (j) For example, `18` → `"Adult"` **[1]** and `17` → `"Minor"` **[1]**. Both branches must be exercised for full marks. **[2]**
+3. (a) Assign one team to test the booking-to-payment interface **[1]** so neither team assumes the other will cover it **[1]**. Agree that every failed payment test must pass on retest before release **[1]** so a known payment fault cannot be overlooked at sign-off **[1]**. Other justified strategy decisions are valid. **[4]**
+
+   (b) Count one mark for each complete, correct row **[3]**. Comparing expected and actual outcomes isolates a failure at the valid lower limit, even though the invalid value below it is correctly rejected **[1]**. **[4]**
+
+   | Test ID | Seats | Expected | Actual | Verdict |
+   |---|---:|---|---|---|
+   | T1 | 0 | Reject | Reject | Pass |
+   | T2 | 1 | Accept | Reject | Fail |
+   | T3 | 8 | Accept | Accept | Pass |
+
+4. (a) A change in the operating environment can stop a working program from running, so it must be adapted **[1]**. (b) Corrective maintenance fixes a fault. Perfective maintenance improves functionality, usability or performance **[1]**. **[2]**
+5. (a) Below 100 there is no discount, so 99 gives 0. At or above 100 the discount is 10%, so 100 gives 10 **[1]**. (b) Preserve that threshold and apply 5% only to members below it **[1]**. **[2]**
 
    ```text
    IF Total >= 100 THEN
@@ -491,7 +502,20 @@ A white-box review confirms the loop totals five elements. Black-box tests confi
    ENDIF
    ```
 
-   **[2]**
+6. The life cycle organises the work from agreed needs to supported software so each stage can be checked against the requirements **[1]**. Give one mark for each activity linked to its output **[5]**. **[6]**
+
+   | Stage | Activity and output |
+   |---|---|
+   | Analysis | Interview staff and record booking requirements |
+   | Design | Plan the modules and draw a structure chart |
+   | Coding | Implement availability checks in a working module |
+   | Testing | Run boundary cases and record expected and actual results |
+   | Maintenance | Correct a fault after release and issue a tested update |
+
+7. Give one mark for each classification with its cause and one for each correction with a suitable check. **[6]**
+   - A. Syntax error, missing `THEN`. Use `IF Count > 0 THEN` and confirm the selection translates.
+   - B. Run-time error, division by zero. Divide only for a positive count. An empty file should give a no-data message without attempting division.
+   - C. Logic error, excluding the threshold. Use `Score >= 50` and verify that 50 is accepted.
 
 ---
 
@@ -588,8 +612,8 @@ A sports centre is developing an appointment app. Users are available weekly to 
 
 1. Select a suitable development life cycle and justify it with three scenario details. **[4]**
 2. A booking solution must input booking data, validate it and save a valid booking.
-   - construct a structure chart with one controlling module and three submodules; label the data/result passed for each call **[3]**
-   - write the equivalent controlling pseudocode, including the validity decision **[1]**
+   - (a) Construct a structure chart with one controlling module and three submodules; label the data/result passed for each call **[3]**
+   - (b) Write the equivalent controlling pseudocode, including the validity decision **[1]**
 3. Select a suitable testing method for each purpose:
    - exercise every branch of the validation module
    - test data passed between booking and payment modules
@@ -606,7 +630,16 @@ A sports centre is developing an appointment app. Users are available weekly to 
 ### 20 Marks Practice Indicative Marking Points
 
 1. RAD or iterative **[1]**; justification linked to any three of weekly users/feedback, modular interface, rapid prototype/short deadline **[3]**. RAD is the strongest answer when all details are used. **[4]**
-2. Structure chart: controlling module such as `ProcessBooking` with direct calls to `GetBooking`, `ValidateBooking` and `SaveBooking` **[1]**; `BookingData` returned/passed to the relevant modules **[1]**; `IsValid` returned by validation and the save call shown as conditional **[1]**. Equivalent pseudocode **[1]**, for example:
+2. (a) Give one mark for the controller and all three calls **[1]**, one for the data flow **[1]** and one for returning validity and guarding the save call **[1]**. (b) The corresponding control code earns **[1]**.
+
+   ```text
+   ProcessBooking
+   ├── GetBooking       ↑ BookingData
+   ├── ValidateBooking  ↓ BookingData   ↑ IsValid
+   └── ◇ SaveBooking    ↓ BookingData
+   ```
+
+   The diamond means the call is made only when `IsValid` is true.
 
    ```text
    BookingData <- GetBooking()

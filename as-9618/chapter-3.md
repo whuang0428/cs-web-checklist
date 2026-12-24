@@ -1,6 +1,6 @@
 # AS 9618 Chapter 3: Hardware
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -201,7 +201,7 @@ The controller calculates the touch **coordinates**, sends them to the processor
 
 Sources: [9618/12 · May/June 2024 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=4).
 
-Related application sources: [9618/13 · October/November 2023 · Q7(b), Q7(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=7). These questions use a VR headset as the context for EEPROM and connection ports; they do not assess how the headset works. In the reviewed 2023–2025 AS papers, Q2(a) above is the only direct headset-operation question located.
+Related application sources: [9618/13 · October/November 2023 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=7); [9618/13 · October/November 2023 · Q7(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_13.pdf#page=8). These questions use a VR headset as the context for EEPROM and connection ports; they do not assess how the headset works. In the reviewed 2023–2025 AS papers, Q2(a) above is the only direct headset-operation question located.
 
 1. One or two displays and lenses present the images; speakers provide sound.
 2. A **gyroscope** detects orientation and an **accelerometer** detects movement / acceleration. Cameras may track the eyes.
@@ -632,24 +632,31 @@ The standard logic-gate symbols must be recognised and drawn accurately, includi
 
 ### Writing logic expressions from a circuit
 
+Trace each path to the output. Write down the signal at each gate before substituting it into the expression for the next gate.
+
 ### Official Conversion Matrix
 
-The syllabus requires every direction between the four representations below, not only expression-to-table work.
+Practise deriving circuits, expressions and truth tables from the other representations. Turning a circuit, expression or truth table back into a problem statement is useful extension work.
 
 | Starting representation | Required output | Reliable method |
 | --- | --- | --- |
 | problem statement | logic circuit | identify each condition, write its gate operation, then connect gates in dependency order |
 | problem statement | logic expression | translate words such as both, either and not into bracketed Boolean operations |
 | problem statement | truth table | list every input combination, then apply the stated output condition |
-| logic circuit | problem statement | describe what makes each intermediate gate and the final output equal to 1 |
 | logic circuit | logic expression | label intermediate outputs and combine them from inputs to output |
 | logic circuit | truth table | evaluate every gate in a separate working column for every input row |
-| logic expression | problem statement | read brackets from the inside out and state the output condition in words |
 | logic expression | logic circuit | draw one gate for each operation, respecting brackets and NOT first |
 | logic expression | truth table | add working columns for each sub-expression |
-| truth table | problem statement | describe exactly the rows for which the output is 1 |
 | truth table | logic expression | write one AND term for each output-1 row, negate zero inputs, then OR the terms |
 | truth table | logic circuit | derive the expression, then implement each term and the final OR with gates |
+
+**Extension practice** — turn a representation into a problem statement.
+
+| Starting representation | Prompt |
+| --- | --- |
+| logic circuit | Explain when the intermediate outputs make the final gate output 1. |
+| logic expression | Read the brackets from the inside out and describe the output condition in words. |
+| truth table | Describe exactly the rows for which the output is 1. |
 
 #### Worked conversion from a problem statement
 
@@ -673,13 +680,16 @@ If a two-input truth table has output 1 only for `A,B = 0,1` and `1,0`, its prob
 
 #### Example
 
-If:
+Read this circuit from left to right.
 
 ```text
-X = A AND (NOT B OR C)
+B ── NOT ──┐
+           OR ──┐
+C ─────────┘    AND ── X
+A ──────────────┘
 ```
 
-Then write:
+The first gate inverts `B`. The OR gate then gives `NOT B OR C`. Combine this with `A` at the final gate.
 
 ```text
 X = A AND (NOT B OR C)
@@ -905,8 +915,11 @@ F --> G[Check XOR and NOT carefully]
 2. State the principal operation of each device: laser printer, 3D printer, microphone, speaker, hard disk drive, solid-state drive, optical disc reader/writer, touchscreen and virtual-reality headset. **[9]**
 3. Compare RAM and ROM and give a use of each. Then select SRAM or DRAM for CPU cache and for main memory, justifying both choices. **[8]**
 4. Distinguish monitoring from control. Design a control loop that uses one of temperature, pressure, infra-red or sound sensing; include input, comparison, feedback and an actuator. State a suitable monitoring-only use for a different sensor from the list. **[8]**
-5. Draw the standard logic symbol for each gate: NOT, AND, OR, NAND, NOR and XOR. **[6]**
-6. For `Q = (A AND NOT B) OR C`, draw the logic circuit and complete its truth table for all eight input combinations. **[10]**
+5. For NOT, AND, OR, NAND, NOR and XOR, describe when the output is 1, draw the symbol and construct the truth table. Use inputs `0, 1` for NOT and rows `00, 01, 10, 11` for the other gates. **[12]**
+6. For `Q = (A AND NOT B) OR C`, draw the logic circuit. Complete its truth table for all eight input combinations, including columns for `NOT B` and `Y = A AND NOT B`. Explain when `Q` differs from `C`. **[10]**
+7. Read the circuit below. Write expressions for `X` and `Q`, then construct the truth table for `A, B, C, X, Q` in binary input order. Explain when `Q` follows `C` and when it inverts `C`, using both gates in your reasoning. **[10]**
+
+   ![Inputs A and B feed a curved gate with an output bubble at X. X and C feed a curved gate with an extra input curve, producing Q.](../assets/as-gate-trace.svg)
 
 ### Targeted Syllabus Drill Answers
 
@@ -914,21 +927,33 @@ F --> G[Check XOR and NOT carefully]
 2. Laser printer: electrostatic drum attracts toner, which is transferred and fused to paper **[1]**. 3D printer: deposits/cures material in successive layers from a digital model **[1]**. Microphone: a transducer turns sound vibration into an electrical signal for digitisation **[1]**. Speaker: a varying electrical signal moves a cone/diaphragm to create sound waves **[1]**. HDD: a moving head magnetises/senses areas on rotating platters **[1]**. SSD: a controller stores and senses charge states in flash-memory cells **[1]**. Optical reader/writer: a laser senses reflection changes when reading and changes a recording layer when writing **[1]**. Touchscreen: a sensor grid detects a touch position and sends its coordinates/input **[1]**. VR headset: separate displays create a stereoscopic view and motion sensors update the rendered viewpoint **[1]**. **[9]**
 3. RAM is volatile read/write working memory; ROM is non-volatile memory normally used for fixed start-up/firmware instructions **[4]**. SRAM uses flip-flop cells, is fast and does not require refresh, so it suits cache despite higher cost/lower density **[2]**. DRAM stores charge in capacitors and requires refresh, but is denser/cheaper, so it suits larger main memory **[2]**. **[8]**
 4. Monitoring collects/records readings and may alert a user; control also changes the process automatically **[2]**. Example: a temperature sensor supplies a reading **[1]**; the controller compares it with a target **[1]**; it drives a heater/fan actuator **[1]**; a later sensor reading provides feedback so the output can be adjusted **[1]**. A different valid monitoring example, such as a microphone recording noise level, a pressure sensor logging pipe pressure or an infra-red sensor logging occupancy, earns **[2]**. **[8]**
-5. One mark is available for each correctly drawn standard symbol. NOT has one input and an inversion bubble; NAND is AND plus an output bubble; NOR is OR plus an output bubble; XOR is OR plus the additional curved input line. Compare all six drawings with the gate-symbol table earlier in this chapter. **[6]**
-6. The circuit sends `B` through NOT, combines `A` and `NOT B` with AND, then combines that result with `C` using OR **[2]**. Correct truth table **[8]**:
+5. Each gate earns one mark for its output rule and one for the correct symbol with its complete output column. Check your drawings against the six symbols under Basic gates. **[12]**
 
-   | A | B | C | Q |
-   |---:|---:|---:|---:|
-   | 0 | 0 | 0 | 0 |
-   | 0 | 0 | 1 | 1 |
-   | 0 | 1 | 0 | 0 |
-   | 0 | 1 | 1 | 1 |
-   | 1 | 0 | 0 | 1 |
-   | 1 | 0 | 1 | 1 |
-   | 1 | 1 | 0 | 0 |
-   | 1 | 1 | 1 | 1 |
+   | Gate | Output is 1 when… | Output column |
+   | --- | --- | --- |
+   | NOT | the input is 0 | `10` |
+   | AND | both inputs are 1 | `0001` |
+   | OR | at least one input is 1 | `0111` |
+   | NAND | at least one input is 0 | `1110` |
+   | NOR | both inputs are 0 | `1000` |
+   | XOR | the inputs differ | `0110` |
 
-   **[10]**
+6. Invert `B` and combine it with `A` using AND **[1]**. Connect that output and `C` to OR **[1]**. Each of the last three columns earns one mark for its first four entries and one for its last four **[6]**. The AND output is high only for `A = 1, B = 0` **[1]**. It changes the output compared with `C` only when `C = 0`, at input `100` **[1]**. **[10]**
+
+   ![B passes through NOT into AND with A. Its output Y feeds OR with C to give Q.](../assets/as-gate-solution.svg)
+
+   | A | B | C | NOT B | Y | Q |
+   |---:|---:|---:|---:|---:|---:|
+   | 0 | 0 | 0 | 1 | 0 | 0 |
+   | 0 | 0 | 1 | 1 | 0 | 1 |
+   | 0 | 1 | 0 | 0 | 0 | 0 |
+   | 0 | 1 | 1 | 0 | 0 | 1 |
+   | 1 | 0 | 0 | 1 | 1 | 1 |
+   | 1 | 0 | 1 | 1 | 1 | 1 |
+   | 1 | 1 | 0 | 0 | 0 | 0 |
+   | 1 | 1 | 1 | 0 | 0 | 1 |
+
+7. `X = A NOR B` **[1]** and `Q = X XOR C` **[1]**. For inputs `000` to `111` the columns are `X = 11000000` and `Q = 10010101`. Each column earns one mark for its first four entries and one for its last four **[4]**. With both inputs low, NOR gives 1 **[1]**, so XOR inverts `C` **[1]**. If either input is high, NOR gives 0 **[1]**, so XOR passes `C` unchanged **[1]**. **[10]**
 
 ## Required Ideas and Exam Language
 
@@ -968,7 +993,7 @@ The worked calculations, process templates and scenario answers above model the 
 5. Sound waves vibrate a diaphragm / transducer, producing a changing analogue electrical signal [1].
 6. Contact sensor / magnetic sensor [1].
 7. RAM is volatile/read-write working memory; ROM is non-volatile and normally stores fixed firmware/start-up instructions [1].
-8. PROM is programmed once; EPROM is erased with ultraviolet light; EEPROM is erased and rewritten electrically [1].
+8. PROM is programmed once, EPROM is erased with ultraviolet light and EEPROM is erased and rewritten electrically. All three required [1].
 9. The processor must update the displayed viewpoint so it follows the user's orientation/movement [1].
 
 ---
@@ -979,39 +1004,43 @@ The worked calculations, process templates and scenario answers above model the 
 
 ### Question 1: Embedded system and sensors [5]
 
-A smart security doorbell has a camera, motion sensor, speaker and network connection. It detects movement and sends a video notification to a user’s phone.
+A smart security doorbell has a camera, a sensor, a speaker and a network connection. Its built-in processor detects movement and sends a video notification to a user’s phone. The user also runs a doorbell app on a general-purpose laptop.
 
-(a) Explain why the smart doorbell is an embedded system. [2]
+(a) Explain why the doorbell contains an embedded system and why installing the app does not make the laptop a dedicated doorbell controller. [2]
+
 (b) Identify a suitable sensor for detecting movement near the door. [1]
-(c) State whether the described notification use is monitoring or control, and give the reason. [1]
+
+(c) Classify the notification task as monitoring or control. If the sensor instead triggers a motor to close a gate, how does the classification change? Give the reason for the change. [1]
+
 (d) Explain one benefit of using an embedded system for this doorbell. [1]
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 1 Indicative Marking Points
 
-(a) Built into a larger device / doorbell [1], performs specific tasks such as motion detection / video recording / notification [1].
-(b) Infrared / motion / proximity sensor [1].
-(c) Monitoring, because it records/transmits information without using an actuator to change the measured condition [1]. A control answer is valid only if it explicitly introduces an actuator that changes the environment.
+(a) The processor is built into the doorbell to perform dedicated tasks such as sending notifications [1]. The laptop still runs unrelated applications selected by the user, even when the doorbell app is installed [1].
+
+(b) Passive infrared (PIR) sensor or another suitable movement detector [1].
+
+(c) The notification is monitoring. The motor version is control because the system now operates an actuator to move the gate. Both classifications and the reason are needed [1].
+
 (d) One benefit linked to its dedicated workload, for example low power because it contains only the components needed for sensing/recording/communication, or responsive because firmware is optimised for those tasks [1].
 
 ---
 
 ### Question 2: Memory and storage [5]
 
-A computer has 2 GB RAM, ROM, a magnetic hard disk and a USB flash drive.
+A computer has 2 GB RAM, ROM, a magnetic hard disk and a USB flash drive. Its active programs and operating system need 3 GB of working memory. The operating system moves pages between RAM and the hard disk.
 
-(a) Explain how more RAM can improve performance. [2]
+(a) Explain why increasing RAM to 4 GB can speed up this workload and why increasing it again to 8 GB might give little further benefit. [2]
+
 (b) Describe the principal operation of a magnetic hard disk. [3]
 
 <span id="question-2-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 2 Indicative Marking Points
 
-(a) Suggested allocation: up to [2]:
-+ more current data/instructions/programs can be stored in main memory [1]
-+ less need for virtual memory / secondary storage access [1]
-+ secondary storage has slower access time, so there is less delay/latency [1]
+(a) The 3 GB working set can fit in 4 GB of RAM, reducing slow disk transfers [1]. If the workload stays the same and paging has already stopped, the extra space up to 8 GB may sit unused [1].
 
 (b) Suggested allocation: up to [3]:
 + platters are magnetised and rotate on a spindle [1]
@@ -1022,46 +1051,53 @@ A computer has 2 GB RAM, ROM, a magnetic hard disk and a USB flash drive.
 
 ### Question 3: Buffers and removable storage [4]
 
-A computer writes sensor readings to an optical disc. It also has an internal magnetic hard disk and a USB flash drive.
+A computer receives sensor readings at 2 MB/s. Its optical disc writer pauses for 3 seconds. The computer also has an internal magnetic hard disk and a USB flash drive.
 
-(a) Explain why a buffer may be used when writing to the optical disc. [2]
-(b) Identify the removable secondary-storage device and explain one reason it may be selected instead of the internal hard disk. [2]
+(a) Explain how a buffer prevents loss during the pause. Calculate the minimum free buffer space needed at the start of the pause. Ignore overheads. [2]
+
+(b) Identify the removable solid-state storage device and explain one reason to select it instead of the internal hard disk. [2]
 
 <span id="question-3-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 3 Indicative Marking Points
 
-(a) Temporary storage [1] because the computer and optical disc writer work at different speeds / data is stored until writer is ready [1].
+(a) The buffer holds the arriving readings until the writer resumes [1]. It needs at least `2 × 3 = 6 MB` free [1].
+
 (b) USB flash drive [1]; it can be physically removed to transfer data between systems or kept separately as an offline backup [1].
 
 ---
 
 ### Question 4: Logic gates and representation conversions [6]
 
-An alarm output `X` is 1 when the system is armed (`A = 1`) and either a door is open (`D = 1`) or motion is detected (`M = 1`).
+A pump runs (`X = 1`) when the tank is low (`L = 1`) or the manual override is active (`M = 1`), provided there is no fault (`F = 0`).
 
-(a) State the output condition for each gate: `NOT`, `AND`, `OR`, `NAND`, `NOR` and `XOR`. [1]
+(a) State when a two-input XOR gate outputs 1. [1]
 
 (b) Write the logic expression for `X`. [1]
 
 (c) Draw the corresponding logic circuit using standard gate symbols. [1]
 
-(d) Complete the final output column of the truth table for all eight input rows `A,D,M`. [1]
+(d) Complete the final output column for all eight rows in ascending binary order of `L,M,F`. [1]
 
 (e) In another circuit, `P` and `Q` enter a `NAND` gate; its output and `NOT R` enter an `OR` gate. Write its expression and complete its final output column. [1]
 
-(f) A truth table outputs 1 only for two-input rows `0,1` and `1,0`. Write the expression and draw the single standard gate that implements it. [1]
+(f) A two-input truth table for `U,V` gives `1, 0, 0, 0` in row order `00, 01, 10, 11`. Write the expression for `Z` and draw the single gate that implements it. [1]
 
 <span id="question-4-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
 
 #### Question 4 Indicative Marking Points
 
-(a) `NOT` inverts one input; `AND` is 1 only when both inputs are 1; `OR` is 1 when at least one input is 1; `NAND` and `NOR` invert `AND` and `OR`; `XOR` is 1 when the two inputs differ. All six required [1].
-(b) `X = A AND (D OR M)` [1].
-(c) `D` and `M` enter an OR gate; its output and `A` enter an AND gate; output labelled `X`, with recognisable standard symbols [1].
-(d) In `000, 001, 010, 011, 100, 101, 110, 111` order: `0, 0, 0, 0, 0, 1, 1, 1` [1].
+(a) `XOR` is 1 when the two inputs differ [1].
+
+(b) `X = (L OR M) AND (NOT F)` [1].
+
+(c) Connect `L` and `M` to OR, invert `F`, and connect these two outputs to AND to produce `X`. Use recognisable standard symbols [1].
+
+(d) `0, 0, 1, 0, 1, 0, 1, 0` [1]. Check the four rows with `F = 1` first. Each must give zero.
+
 (e) `Y = (P NAND Q) OR (NOT R)`; in `000, 001, 010, 011, 100, 101, 110, 111` order: `1, 1, 1, 1, 1, 1, 1, 0`. Both required [1].
-(f) `Z = U XOR V` and one recognisable XOR symbol with inputs `U,V` and output `Z` [1].
+
+(f) `Z = U NOR V` or `NOT (U OR V)` and a NOR symbol with the output bubble [1].
 
 ---
 

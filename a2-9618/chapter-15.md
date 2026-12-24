@@ -1,6 +1,6 @@
 # A2 9618 Chapter 15: Hardware and Virtual Machines
 
-<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>A2 9618 · Paper 3</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -74,7 +74,7 @@ RISC processor <span lang="zh-CN">的设计思想是</span>：
 <span lang="zh-CN">用较少</span>、<span lang="zh-CN">较简单</span>、<span lang="zh-CN">格式较固定的指令</span>，<span lang="zh-CN">让</span> CPU <span lang="zh-CN">更容易快速执行和流水线处理</span>。
 
 #### Exam-style answer
-> A RISC processor uses a relatively small number of simple instructions, often fixed length and fixed format. Instructions usually use a single cycle, make use of general-purpose registers, and pipelining is easier to apply.
+> A RISC processor uses a relatively small number of simple instructions, often fixed length and fixed format. It uses general-purpose registers. Simple operations may need only one cycle in the execution stage, making a regular pipeline easier to design.
 >
 
 #### Required ideas / marking points
@@ -82,7 +82,7 @@ RISC processor <span lang="zh-CN">的设计思想是</span>：
 + **few instructions**
 + **simple instructions**
 + **fixed length / fixed format**
-+ **single-cycle instructions**
++ **single-cycle execution stage for simple operations in this model**
 + **general-purpose registers**
 + **pipelining**
 + **hard-wired control unit**
@@ -93,7 +93,7 @@ RISC processor <span lang="zh-CN">的设计思想是</span>：
 | Few instructions | instruction set is reduced |
 | Simple instructions | each instruction does a small operation |
 | Fixed length / fixed format | easier to fetch and decode |
-| Single-cycle execution | many instructions can complete in one clock cycle |
+| Single-cycle execution stage | an ALU operation may take one cycle here, even though fetching, decoding and writing back need other stages |
 | Many registers | less need to access main memory |
 | Easier pipelining | regular instructions fit pipeline stages better |
 | Software emphasis | compiler may do more work |
@@ -102,7 +102,7 @@ RISC processor <span lang="zh-CN">的设计思想是</span>：
 > RISC is faster and simpler.
 >
 
-This is too vague. You need features such as **fixed length instructions**, **few/simple instructions**, **single cycle**, **registers**, or **pipelining**.
+This is too vague. You need features such as **fixed length instructions**, **few/simple instructions**, **one cycle in the execution stage**, **registers**, or **pipelining**.
 
 ---
 
@@ -127,7 +127,7 @@ CISC processor <span lang="zh-CN">的设计思想是</span>：
 | Number of instructions | fewer | more |
 | Instruction complexity | simple | complex |
 | Instruction length | usually fixed | may be variable |
-| Clock cycles | often single-cycle | may take several cycles |
+| Execution stage in this model | often one cycle for a simple operation | complex operations may need several cycles |
 | Registers | many general-purpose registers | may use fewer registers |
 | Pipelining | easier to apply | more difficult because instructions vary |
 | Design emphasis | software / compiler | hardware |
@@ -178,7 +178,7 @@ Pipelining <span lang="zh-CN">会让</span> interrupt handling <span lang="zh-CN
 
 ### Pipelining in RISC processors
 
-Sources: [9618/32 · May/June 2023 · Q8(a), 8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=8); [9618/31 · May/June 2024 · Q11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=14).
+Sources: [9618/32 · May/June 2023 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=8); [9618/32 · May/June 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=9); [9618/31 · May/June 2024 · Q11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=14).
 
 #### Core idea
 Pipelining means different instructions can be at different stages of execution at the same time.
@@ -193,13 +193,15 @@ C --> D[Memory access]
 D --> E[Write back]
 ```
 
+If each of these five stages takes one clock cycle, one instruction still takes five cycles to cross the pipeline (**latency**). Once full, the pipeline can finish one instruction per cycle (**throughput**) if there are no stalls. Three consecutive instructions then finish at the ends of cycles 5, 6 and 7.
+
 #### Why RISC works well with pipelining
 RISC instructions are usually:
 
 + simple
 + fixed length
 + fixed format
-+ often single-cycle
++ easy to divide into regular stages
 
 This makes pipeline stages more regular.
 
@@ -487,7 +489,7 @@ When drawing the circuit, show `A`, `B` and `C` entering one three-input AND sym
 
 ### Boolean algebra notation
 
-Sources: [9618/32 · May/June 2025 · Q7(b), 7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=8); [9618/33 · October/November 2025 · Q6(a)(ii), 6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_33.pdf#page=9); [9618/32 · October/November 2024 · Q6(a), 6(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=8); [9618/31 · October/November 2023 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_31.pdf#page=5); [9618/31 · October/November 2024 · Q7(a), 7(d)(i), 7(d)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=8).
+Sources: [9618/32 · May/June 2025 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=8); [9618/32 · May/June 2025 · Q7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=9); [9618/33 · October/November 2025 · Q6(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_33.pdf#page=9); [9618/33 · October/November 2025 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_33.pdf#page=10); [9618/32 · October/November 2024 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=8); [9618/32 · October/November 2024 · Q6(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=9); [9618/31 · October/November 2023 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_31.pdf#page=5); [9618/31 · October/November 2024 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=8); [9618/31 · October/November 2024 · Q7(d)(i), 7(d)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=10).
 
 | Symbol | Meaning | Logic gate |
 | --- | --- | --- |
@@ -780,7 +782,7 @@ A flip-flop is a logic circuit that can store one bit of data.
 + **state**
 + **output retained**
 
-The left-hand circuit below is a gate-level NOR SR latch. The right-hand diagram is the standard block symbol for an edge-triggered JK flip-flop. Use the representation requested in the question and label every input, clock signal and output.
+The upper diagram shows a NOR SR latch. Read it from left to right. `R` enters the upper gate producing `Q`, and `S` enters the lower gate producing `Q'`. Each output feeds the other gate. The lower diagram shows an edge-triggered JK flip-flop. Use the representation requested in the question and label every input, clock signal and output.
 
 ![A cross-coupled NOR SR latch and a standard edge-triggered JK flip-flop symbol](../assets/flip-flop-circuits.svg)
 
@@ -846,7 +848,7 @@ The block symbol shows `J`, `K`, the active clock edge and complementary outputs
 
 ## Karnaugh Maps
 
-Sources: [9618/33 · May/June 2025 · Q3(b)(i), 3(b)(ii), 3(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=8); [9618/31 · May/June 2025 · Q5(b)(i), 5(b)(ii), 5(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=10); [9618/32 · October/November 2024 · Q6(b), 6(c), 6(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=8); [9618/31 · October/November 2024 · Q7(b), 7(c), 7(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=9); [9618/32 · October/November 2025 · Q6(b)(i), 6(b)(ii), 6(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=11); [9618/33 · October/November 2025 · Q6(a)(i), 6(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_33.pdf#page=9).
+Sources: [9618/33 · May/June 2025 · Q3(b)(i), 3(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=8); [9618/33 · May/June 2025 · Q3(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=9); [9618/31 · May/June 2025 · Q5(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=10); [9618/31 · May/June 2025 · Q5(b)(ii), 5(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_31.pdf#page=11); [9618/32 · October/November 2024 · Q6(b), 6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=8); [9618/32 · October/November 2024 · Q6(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=9); [9618/31 · October/November 2024 · Q7(b), 7(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=9); [9618/31 · October/November 2024 · Q7(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=10); [9618/32 · October/November 2025 · Q6(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=11); [9618/32 · October/November 2025 · Q6(b)(ii), 6(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=12); [9618/33 · October/November 2025 · Q6(a)(i), 6(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_33.pdf#page=9).
 
 ### What is a K-map?
 
@@ -857,10 +859,8 @@ A Karnaugh map is a visual method for simplifying Boolean expressions.
 >
 
 #### Benefit
-+ reduces errors compared with long Boolean algebra
-+ makes simplification easier
-+ visually groups adjacent minterms
-+ can produce a minimal sum-of-products expression
++ Adjacent cells make it easier to spot terms that differ in only one variable.
++ Grouping several cells at once can replace multiple algebraic steps, reducing the risk of a transcription error.
 
 ---
 
@@ -909,6 +909,7 @@ Not:
 | Rule | Explanation |
 | --- | --- |
 | group only 1s | for sum-of-products simplification |
+| each group is a rectangle | its width and height must each be a power of two, including groups that wrap across the edges |
 | group size must be powers of 2 | 1, 2, 4, 8, 16 |
 | make groups as large as possible | larger group = simpler term |
 | groups can overlap | allowed if it simplifies |
@@ -962,7 +963,7 @@ Z = C
 + **few instructions**
 + **simple instructions**
 + **fixed length / fixed format**
-+ **single cycle**
++ **one execution-stage cycle for a simple operation in this model**
 + **general-purpose registers**
 + **pipelining**
 + **hard-wired control unit**
@@ -1057,7 +1058,7 @@ Z = C
 
 ### Scenario 1: A CPU designer chooses RISC for a new embedded processor.
 #### Answer template
-> RISC is suitable because it uses fewer and simpler instructions. These instructions are often fixed length and can be executed in a single cycle, making pipelining easier. This can improve instruction throughput and reduce hardware complexity.
+> RISC is suitable because it uses fewer and simpler instructions. Fixed-length instructions simplify decoding. A simple ALU operation can use a single execution-stage cycle in this design, even if its total latency spans several stages. This can improve instruction throughput and reduce hardware complexity.
 >
 
 ### Scenario 2: A graphics program applies the same filter to many pixels.
@@ -1133,24 +1134,24 @@ E --> F[Write simplified expression]
 
 ## Flip-Flop Circuit Construction Drill
 
-To construct a clocked JK circuit, use two gated SR storage stages so that a change at the final output cannot repeatedly feed through the same open stage. The following worked connection plan uses NOR storage gates. A bar in an identifier means the complementary output. The input values are held stable through the high-clock phase and the falling transition.
+To construct a clocked JK circuit, use two gated SR storage stages so that a change at the final output cannot repeatedly feed through the same open stage. The partial connection plan uses NOR storage gates. Use the behaviour below to infer each missing input (`?`). A bar in an identifier means the complementary output. The input values are held stable through the high-clock phase and the falling transition.
 
 | Stage | Gate output | Gate and its inputs |
 |---|---|---|
-| Master input | `SM` | AND of `J`, `Clock`, `Qbar` |
-| Master input | `RM` | AND of `K`, `Clock`, `Q` |
-| Master storage | `M` | NOR of `RM`, `Mbar` |
-| Master storage | `Mbar` | NOR of `SM`, `M` |
+| Master input | `SM` | AND of `J`, `Clock`, `?` |
+| Master input | `RM` | AND of `K`, `Clock`, `?` |
+| Master storage | `M` | NOR of `RM`, `?` |
+| Master storage | `Mbar` | NOR of `SM`, `?` |
 | Clock | `LowClock` | NOT of `Clock` |
-| Slave input | `SS` | AND of `M`, `LowClock` |
-| Slave input | `RS` | AND of `Mbar`, `LowClock` |
+| Slave input | `SS` | AND of `?`, `LowClock` |
+| Slave input | `RS` | AND of `?`, `LowClock` |
 | Slave storage | `Q` | NOR of `RS`, `Qbar` |
 | Slave storage | `Qbar` | NOR of `SS`, `Q` |
 
-This table specifies every gate and wire for a master–slave implementation. When the clock is high, the slave holds Q while the master responds to J, K and that held state. When the clock falls, the master holds its result and the slave copies it to Q. For J=K=1, the held Q selects set or reset in the master, so the next output is the opposite state. Separating the phases prevents repeated toggling during one clock pulse. In a real circuit, propagation delays and input timing requirements must also be satisfied.
+In this master–slave circuit SM and SS set their respective latches. RM and RS reset them. When the clock is high, the slave holds Q while the master responds to J, K and that held state. When the clock falls, the master holds its result and the slave copies it to Q. For J=K=1, the held Q selects set or reset in the master, so the next output is the opposite state. Separating the phases prevents repeated toggling during one clock pulse. In a real circuit, propagation delays and input timing requirements must also be satisfied.
 
-1. Draw the two cross-coupled NOR gates of the master storage stage, labelling `SM`, `RM`, `M` and `Mbar`. **[3]**
-2. Extend it to the complete circuit using the connection plan. Label the four input-gating AND gates, the inverted clock and the slave feedback pair. **[4]**
+1. Supply the missing master storage inputs in a drawing of the two cross-coupled NOR gates, labelling `SM`, `RM`, `M` and `Mbar`. **[3]**
+2. Complete the missing AND gate inputs in your drawing and extend it to the full circuit. Label the four input-gating AND gates, the inverted clock and the slave feedback pair. **[4]**
 3. Starting with Q=0, trace the next Q values for J,K pairs 1,0; 0,0; 1,1; 0,1 at successive falling clock edges. **[3]**
 4. Explain why the circuit stores one bit and why J=K=1 does not produce the invalid simultaneous-set/reset state of a NOR SR latch. **[2]**
 
@@ -1159,7 +1160,7 @@ This table specifies every gate and wire for a master–slave implementation. Wh
 ### Flip-Flop Circuit Construction Drill Answers
 
 1. Two NOR gates **[1]**; each output feeds the other gate's second input **[1]**; `RM` enters the gate producing M and `SM` enters the gate producing Mbar, with all four labels correct **[1]**.
-2. Master gates have `J AND Clock AND Qbar` and `K AND Clock AND Q` **[1]**; inverted clock drives both slave input gates **[1]**; slave inputs are gated M and Mbar **[1]**; slave NOR pair is cross-coupled, outputs are labelled, and its Q/Qbar feed the correct master gates **[1]**. The connection table above is the complete reference wiring.
+2. Master gates have `J AND Clock AND Qbar` and `K AND Clock AND Q` **[1]**; inverted clock drives both slave input gates **[1]**; slave inputs are gated M and Mbar **[1]**; slave NOR pair is cross-coupled, outputs are labelled, and its Q/Qbar feed the correct master gates **[1]**. Specifically, `SM = J AND Clock AND Qbar`, `RM = K AND Clock AND Q`, `SS = M AND LowClock` and `RS = Mbar AND LowClock`.
 3. After set: 1 **[1]**; after hold: 1 **[1]**; after toggle and reset: 0, 0 **[1]**.
 4. Feedback preserves either of two stable states while input gates are disabled **[1]**. Complementary Q/Qbar allow only one of the master set/reset inputs to be active when J=K=1, so the next stored state is the complement **[1]**.
 
@@ -1205,7 +1206,7 @@ The worked calculations, process templates and scenario answers above model the 
 
 ## Quick Check Answers
 
-1. Any two: few/simple instructions; fixed length instructions; single-cycle instructions; many registers; easier pipelining.
+1. Any two: few/simple instructions; fixed length instructions; a one-cycle execution stage for simple operations in this model; many registers; easier pipelining.
 2. RISC has fewer/simple instructions, while CISC has more/complex instructions.
 3. `Sum = 0`; `CarryOut = 1`.
 4. `1` / set.
@@ -1223,6 +1224,7 @@ The worked calculations, process templates and scenario answers above model the 
 ### Question 1: RISC, interrupts and pipelining `[5]`
 
 (a) Compare RISC and CISC processors in three ways. `[3]`
+
 (b) State one step that both RISC and CISC processors must perform when handling an interrupt, then state one reason interrupt handling can be more complex when pipelining is used. `[2]`
 
 <span id="question-1-mark-scheme" class="legacy-anchor" aria-hidden="true"></span>
@@ -1232,7 +1234,7 @@ The worked calculations, process templates and scenario answers above model the 
 
 + RISC uses fewer, simpler instructions, whereas CISC uses more, more complex instructions
 + RISC instructions are usually fixed length/fixed format, whereas CISC instructions may have variable lengths/formats
-+ RISC instructions often execute in one cycle, whereas a CISC instruction may take several cycles
++ in the given model a simple RISC operation may use one execution-stage cycle, whereas a complex CISC operation may need several
 + RISC commonly uses many general-purpose registers, whereas CISC may use fewer
 + regular RISC instructions make pipelining easier, whereas varied CISC instructions make it more complex
 + RISC design places more emphasis on software/the compiler, whereas CISC places more emphasis on hardware
@@ -1351,10 +1353,10 @@ A logic function has output 1 for:
 
 ```text
 A B C
-0 0 1
-0 1 1
-1 0 1
-1 1 1
+0 0 0
+0 1 0
+1 0 0
+1 1 0
 ```
 
 (a) Copy and complete this K-map by entering all eight output values. Use Gray-code column order. `[1]`
@@ -1364,7 +1366,7 @@ A B C
 | 0 |  |  |  |  |
 | 1 |  |  |  |  |
 
-(b) On the completed K-map, draw the largest possible group containing all the `1` cells. Explain why this grouping is valid. `[2]`
+(b) Draw one group containing all the `1` cells. Explain one advantage of using the map to simplify this function compared with manipulating its sum of products by hand. `[2]`
 
 (c) Use the group to write the simplified Boolean expression for `Z`. `[1]`
 
@@ -1376,12 +1378,12 @@ A B C
 
 | A\BC | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
-| 0 | 0 | **1 ①** | **1 ①** | 0 |
-| 1 | 0 | **1 ①** | **1 ①** | 0 |
+| 0 | **1 ①** | 0 | 0 | **1 ①** |
+| 1 | **1 ①** | 0 | 0 | **1 ①** |
 
-(b) Enclose the four cells marked `①` in one group. `[1]` The group is valid because it contains four adjacent cells, a power of two; `A` and `B` change within the group while `C` remains `1`. `[1]` **[2]**
+(b) Enclose the four cells marked `①` in one group across columns `00` and `10`, which differ only in `B`. `[1]` The rectangle shows which inputs change across all four terms at once, so you can drop those variables without several separate algebraic steps. `[1]` **[2]** For the second mark, explain a benefit of the method. Simply stating that the final circuit uses fewer gates is insufficient.
 
-(c) `Z = C` because `C` is the only variable that remains constant throughout the group. `[1]`
+(c) `Z = NOT C` because `A` and `B` vary while `C` stays at zero. `[1]`
 
 ---
 

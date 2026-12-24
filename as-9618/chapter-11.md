@@ -1,6 +1,6 @@
 # AS 9618 Chapter 11: Programming
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 2</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 2</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -157,7 +157,7 @@ Do not assume ambiguous precedence when brackets can state the intention.
 
 ## Built-In and Library Routines
 
-Sources: [9618/23 · May/June 2025 · Q7(a)(i), Q7(a)(ii), Q7(b)(i), Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=12); [9618/23 · October/November 2025 · Q1(a), Q1(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_23.pdf#page=6); [9618/22 · May/June 2023 · Q2(a), Q2(b), Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_22.pdf#page=3); [9618/23 · May/June 2025 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=6); [9618/22 · October/November 2025 · Q6](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_22.pdf#page=11).
+Sources: [9618/23 · May/June 2025 · Q7(a)(i), Q7(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=12); [9618/23 · May/June 2025 · Q7(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=13); [9618/23 · May/June 2025 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=14); [9618/23 · October/November 2025 · Q1(a), Q1(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_23.pdf#page=6); [9618/22 · May/June 2023 · Q2(a), Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_22.pdf#page=3); [9618/22 · May/June 2023 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_22.pdf#page=4); [9618/23 · May/June 2025 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=6); [9618/22 · October/November 2025 · Q6](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_22.pdf#page=11).
 
 The question or pseudocode guide defines the routines available. Use their stated:
 
@@ -226,7 +226,7 @@ CASE OF Choice
 ENDCASE
 ```
 
-Use `CASE` when one expression is matched against distinct choices. Use `IF` for ranges and compound Boolean conditions.
+A `CASE` can match separate values or an inclusive range such as `1 TO 5`. Use `IF` for compound Boolean conditions.
 
 ---
 
@@ -310,7 +310,7 @@ Use a procedure when:
 
 Sources: [9618/23 · May/June 2024 · Q7(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_23.pdf#page=11); [9618/22 · May/June 2023 · Q5(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_22.pdf#page=5); [9618/23 · May/June 2025 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=11); [9618/23 · May/June 2025 · Q7(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=12); [9618/23 · October/November 2023 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_23.pdf#page=9).
 
-A procedure or function may have no parameters, one parameter or more than one parameter. Use only the parameters the subroutine needs; a parameter list is not compulsory when the routine needs no caller data.
+A procedure or function may need no parameters, one parameter or several. Keep the empty parentheses in a definition and call with no parameters.
 
 ```text
 PROCEDURE ShowHeading()
@@ -363,15 +363,15 @@ Sources: [9618/23 · October/November 2025 · Q1(b)(ii)](https://pastpapers.papa
 A **function** returns one value and its call is used in an expression.
 
 ```text
-FUNCTION IsValidMark(Mark : INTEGER) RETURNS BOOLEAN
-    RETURN Mark >= 0 AND Mark <= 100
+FUNCTION IsEvenBatch(Quantity : INTEGER) RETURNS BOOLEAN
+    RETURN Quantity >= 2 AND Quantity <= 40 AND Quantity MOD 2 = 0
 ENDFUNCTION
 ```
 
 Call:
 
 ```text
-IF IsValidMark(InputMark) = TRUE THEN
+IF IsEvenBatch(18) = TRUE THEN
     OUTPUT "Accepted"
 ENDIF
 ```
@@ -403,19 +403,7 @@ Sources: [9618/23 · May/June 2025 · Q6(b)](https://pastpapers.papacambridge.co
 | return value | result produced by a function |
 | call | instruction that transfers control to the subroutine |
 
-### Subroutine precision drill
-
-1. Define a procedure `ShowReady` with no parameters that outputs `"Ready"`, then write its call. **[2]**
-2. Define a function `Double` with one integer parameter that returns twice the parameter, then use its call in the expression `Result <- ... + 1`. **[2]**
-3. A routine receives `Mark` without changing the caller's value, but must update caller variables `Total` and `Count`. State the parameter mode for each parameter. **[2]**
-
-#### Subroutine precision drill answers
-
-1. A correct `PROCEDURE ShowReady()` ... `ENDPROCEDURE` definition **[1]** and `CALL ShowReady()` **[1]**. **[2]**
-2. A correct `FUNCTION Double(Value : INTEGER) RETURNS INTEGER` returning `Value * 2` **[1]** and `Result <- Double(Value) + 1` **[1]**. **[2]**
-3. `Mark` is passed by value **[1]**; `Total` and `Count` are passed by reference **[1]**. **[2]**
-
-For:
+Consider this header.
 
 ```text
 FUNCTION Larger(First : INTEGER, Second : INTEGER) RETURNS INTEGER
@@ -424,6 +412,43 @@ FUNCTION Larger(First : INTEGER, Second : INTEGER) RETURNS INTEGER
 - `First` and `Second` are parameters
 - in `Larger(Age1, Age2)`, `Age1` and `Age2` are arguments
 - the header forms part of the interface
+
+### Subroutine precision drill
+
+1. Define and call both procedures. `ShowReady` has no parameters and outputs `"Ready"`. `ShowCount` has one integer parameter and outputs its value. Call it with `3`. **[4]**
+2. Define a function `Double` with one integer parameter that returns twice its value. Call it with `7` in the expression `Result <- ... + 1` and state the final value of `Result`. **[2]**
+3. The procedure `AddMark(Mark, Total, Count)` adds `Mark` to `Total` and increments `Count`. It receives a copy of the mark and updates the other two caller variables. State each parameter mode. Given `Today = 9`, `Running = 20` and `Entries = 2`, write the call and state all three caller values afterwards. **[4]**
+4. A function header is `FUNCTION Triple(N : INTEGER) RETURNS INTEGER`. The body returns `3 * N`. For `Result <- Triple(7) + 1`, describe the interface given by the header, identify the parameter and argument, and distinguish the return value from `Result`. **[4]**
+
+#### Subroutine precision drill answers
+
+1. Give one mark for each correct definition including its output, and one for each matching call. **[4]**
+
+   ```text
+   PROCEDURE ShowReady()
+       OUTPUT "Ready"
+   ENDPROCEDURE
+
+   PROCEDURE ShowCount(BYVAL Number : INTEGER)
+       OUTPUT Number
+   ENDPROCEDURE
+
+   CALL ShowReady()
+   CALL ShowCount(3)
+   ```
+
+2. Define the function with one integer parameter and an integer result **[1]**. Use the returned `14` in the expression so `Result` becomes `15` **[1]**. **[2]**
+
+   ```text
+   FUNCTION Double(Value : INTEGER) RETURNS INTEGER
+       RETURN Value * 2
+   ENDFUNCTION
+
+   Result <- Double(7) + 1
+   ```
+
+3. `Mark` is passed by value **[1]**. `Total` and `Count` are passed by reference **[1]**. Use `CALL AddMark(Today, Running, Entries)` **[1]**. The caller now has `Today = 9`, `Running = 29` and `Entries = 3` **[1]**. **[4]**
+4. The header specifies a function called `Triple` taking one integer and returning an integer **[1]**. `N` is the parameter **[1]**, `7` the argument **[1]**. The return value is 21, so `Result` becomes 22 **[1]**. **[4]**
 
 ---
 
@@ -445,6 +470,8 @@ Improve efficiency by:
 Inefficient:
 
 ```text
+Total <- 0
+Highest <- Value[1]
 FOR Index <- 1 TO 100
     Total <- Total + Value[Index]
 NEXT Index
@@ -657,7 +684,7 @@ Use technical terms as part of a complete statement: identify the component or m
 - [ ] I declare values before using them.
 - [ ] I distinguish assignment from equality.
 - [ ] I bracket compound expressions clearly.
-- [ ] I choose `CASE` only for discrete choices.
+- [ ] I can use `CASE` for discrete choices and non-overlapping ranges.
 - [ ] I justify loop choice using execution behaviour.
 - [ ] I ensure `WHILE` loops make progress.
 - [ ] I write the valid stopping condition after `UNTIL`.
@@ -677,7 +704,21 @@ The worked calculations, process templates and scenario answers above model the 
 1. Write pseudocode to declare and initialise integer constant `MAX_ITEMS` to 50, then declare integer variable `ItemCount`. **[2]**
 2. Write the opening and closing lines for: a count-controlled loop from 1 to 10; a pre-condition loop while `Found = FALSE`; a post-condition input loop that stops when `Choice = "X"`. **[3]**
 3. Write a `CASE` structure that outputs `"Add"` for choice 1, `"Exit"` for choice 2 and `"Invalid"` otherwise. **[2]**
-4. Convert this flowchart path to pseudocode: input `Age`; if `Age >= 18`, output `"Adult"`; otherwise output `"Minor"`. **[2]**
+4. Write pseudocode for this flowchart using nested `IF ... ELSE` statements. **[2]**
+
+   ```mermaid
+   flowchart TD
+       S([Start]) --> I[/Input Paid and Seats/]
+       I --> A{Paid?}
+       A -- No --> B[/Output Pay/]
+       A -- Yes --> C{Seats greater than 0?}
+       C -- Yes --> D[/Output Admit/]
+       C -- No --> E[/Output Wait/]
+       B --> F([Stop])
+       D --> F
+       E --> F
+   ```
+
 5. The supplied routine is `ROUND(Value, Places)`. Write one statement that outputs `Average` rounded to two decimal places. **[1]**
 
 **Total: 10 marks**
@@ -687,7 +728,22 @@ The worked calculations, process templates and scenario answers above model the 
 1. `CONSTANT MAX_ITEMS = 50` **[1]**; `DECLARE ItemCount : INTEGER` **[1]**. **[2]**
 2. `FOR Index <- 1 TO 10` ... `NEXT Index` **[1]**; `WHILE Found = FALSE` ... `ENDWHILE` **[1]**; `REPEAT` / `INPUT Choice` ... `UNTIL Choice = "X"` **[1]**. **[3]**
 3. Correct `CASE OF Choice` with cases `1` and `2` **[1]** and `OTHERWISE`, output statements and `ENDCASE` **[1]**. **[2]**
-4. `INPUT Age`; a correctly formed `IF Age >= 18 THEN ... ELSE ... ENDIF` with the two stated outputs. Suggested allocation: input/condition **[1]** and complete branches **[1]**. **[2]**
+4. Input and outer payment decision with the unpaid output **[1]**. Nested seat decision with both paid outputs and correct closing statements **[1]**. **[2]**
+
+   ```text
+   INPUT Paid
+   INPUT Seats
+   IF Paid THEN
+       IF Seats > 0 THEN
+           OUTPUT "Admit"
+       ELSE
+           OUTPUT "Wait"
+       ENDIF
+   ELSE
+       OUTPUT "Pay"
+   ENDIF
+   ```
+
 5. `OUTPUT ROUND(Average, 2)`. **[1]**
 
 ---
@@ -702,7 +758,7 @@ A delivery program processes an unknown number of parcel masses. Entry stops whe
    - mass passed by value
    - total mass and parcel count passed by reference
    - correct updates to both reference parameters. **[5]**
-4. Write the main pseudocode to:
+4. Write the main pseudocode using a pre-condition `WHILE` loop. Make one pass without storing the list of masses. Use the function from part 2 once per non-sentinel input. Your program must
    - initialise total and count
    - input masses until `-1`
    - reject other invalid values with a message
@@ -725,7 +781,7 @@ A delivery program processes an unknown number of parcel masses. Entry stops whe
    ENDFUNCTION
    ```
 
-   Correct header/type **[1]**; both limits combined with `AND` **[1]**; returns Boolean result **[1]**. **[3]**
+   Correct header and types **[1]**. Accept exactly the interval above zero up to and including 25.0, including equivalent tests such as `NOT (Mass <= 0 OR Mass > 25.0)` **[1]**. Return a Boolean on every path **[1]**. **[3]**
 
 3.
 
@@ -766,7 +822,7 @@ A delivery program processes an unknown number of parcel masses. Entry stops whe
    ENDIF
    ```
 
-   Initialise both accumulators **[1]**; priming input **[1]**; correct sentinel loop **[1]**; function call/selection **[1]**; update call for valid data **[1]**; invalid message **[1]**; next input **[1]**; safe count/average output **[1]**. **[8]**
+   Initialise both accumulators **[1]**. Read the first and all subsequent inputs **[1]**. Use a `WHILE` loop and stop at the sentinel before processing it **[1]**. Use the validation function for selection **[1]**. Call the update procedure for valid data **[1]** and display an invalid message otherwise **[1]**. Output the count and a safe average or no-data message **[1]**. For efficiency, accumulate in one pass with a single validation call per non-sentinel value and no stored input list **[1]**. **[8]**
 
 5. `UpdateTotals` is appropriately a procedure because it performs updates through reference parameters and no function result is required **[1]**. `IsValidMass` is appropriately a function because it returns one Boolean value that replaces the call in the `IF` expression **[1]**. **[2]**
 

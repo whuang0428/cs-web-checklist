@@ -1,6 +1,6 @@
 # AS 9618 Chapter 10: Data Types and Structures
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 2</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 2</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -62,7 +62,7 @@ Examples:
 
 ## Records
 
-Sources: [9618/22 · May/June 2024 · Q3(a)(i), Q3(a)(ii), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_22.pdf#page=6); [9618/21 · October/November 2025 · Q3(a)(i), Q3(a)(ii), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=9); [9618/23 · May/June 2024 · Q3(a)(i), Q3(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_23.pdf#page=5); [9618/22 · May/June 2025 · Q7(c)(i), Q7(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=20); [9618/22 · October/November 2023 · Q1(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_22.pdf#page=4).
+Sources: [9618/22 · May/June 2024 · Q3(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_22.pdf#page=6); [9618/22 · May/June 2024 · Q3(a)(ii), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_22.pdf#page=7); [9618/21 · October/November 2025 · Q3(a)(i), Q3(a)(ii), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=9); [9618/23 · May/June 2024 · Q3(a)(i), Q3(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_23.pdf#page=5); [9618/22 · May/June 2025 · Q7(c)(i), Q7(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=20); [9618/22 · October/November 2023 · Q1(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_22.pdf#page=4).
 
 A **record** stores related fields of different data types under one identifier.
 
@@ -154,7 +154,7 @@ Always use the declared bounds. A dimension with bounds `L:U` has `U - L + 1` el
 
 ### Linear search
 
-Sources: [9618/22 · May/June 2025 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=16); [9618/21 · October/November 2025 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=18); [9618/21 · May/June 2023 · Q8(b), Q8(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_21.pdf#page=10); [9618/22 · October/November 2025 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_22.pdf#page=14); [9618/23 · October/November 2025 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_23.pdf#page=16).
+Sources: [9618/22 · May/June 2025 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=16); [9618/21 · October/November 2025 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=18); [9618/21 · May/June 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_21.pdf#page=10); [9618/21 · May/June 2023 · Q8(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_21.pdf#page=11); [9618/22 · October/November 2025 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_22.pdf#page=14); [9618/23 · October/November 2025 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_23.pdf#page=16).
 
 Compare the search value with each successive element. For a first-match search, stop when it is found or the array ends; return a matching index or a distinct not-found value. Continuing after the first match wastes comparisons.
 
@@ -202,7 +202,7 @@ If parallel arrays or records are used, swap the entire associated item, not jus
 
 ## Text Files
 
-Sources: [9618/23 · May/June 2023 · Q8(a), Q8(b), Q8(c)(i), Q8(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_23.pdf#page=8); [9618/22 · May/June 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_22.pdf#page=12); [9618/21 · October/November 2024 · Q3(a), Q3(b), Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_21.pdf#page=5); [9618/21 · May/June 2025 · Q7(b)(i), Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_21.pdf#page=13); [9618/21 · October/November 2023 · Q8(a), Q8(b), Q8(c)(i), Q8(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_21.pdf#page=9).
+Sources: [9618/23 · May/June 2023 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_23.pdf#page=8); [9618/23 · May/June 2023 · Q8(b), Q8(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_23.pdf#page=9); [9618/23 · May/June 2023 · Q8(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_23.pdf#page=10); [9618/22 · May/June 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_22.pdf#page=12); [9618/21 · October/November 2024 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_21.pdf#page=5); [9618/21 · October/November 2024 · Q3(b), Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_21.pdf#page=6); [9618/21 · May/June 2025 · Q7(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_21.pdf#page=13); [9618/21 · May/June 2025 · Q7(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_21.pdf#page=14); [9618/21 · October/November 2023 · Q8(a), Q8(b), Q8(c)(i), Q8(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_21.pdf#page=9).
 
 A text file preserves data after a program ends and can store more items than a fixed-size array, subject to storage capacity. `READ` reads existing data; `WRITE` creates/replaces output; `APPEND` adds to the end without replacing existing contents. Convert non-string values when the specified text-file interface requires strings.
 
@@ -299,7 +299,7 @@ PUSH C: [A, B, C]
 POP: returns C, leaves [A, B]
 ```
 
-In an array implementation, editing the item at `TopPointer` changes its data without moving the pointer. Adding uses `PUSH`; deleting uses `POP`. If the stack is treated only through its logical interface, do not edit a buried item by bypassing LIFO order.
+When a question allows an edit, check that the stack is non-empty and change only the top item. Leave the pointer unchanged. Adding uses `PUSH` and deleting uses `POP`. Do not bypass LIFO order to edit a buried item.
 
 Suitable uses:
 
@@ -352,7 +352,7 @@ In an array implementation, editing a located queued record changes its data but
 
 ## Linked Lists
 
-Sources: [9618/22 · May/June 2025 · Q6(a)(i), Q6(a)(ii), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=14); [9618/23 · October/November 2024 · Q3(a)(i), Q3(a)(ii), Q3(b), Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_23.pdf#page=5); [9618/21 · May/June 2024 · Q3(a), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_21.pdf#page=6); [9618/22 · October/November 2023 · Q3(a), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_22.pdf#page=6); [9618/23 · May/June 2025 · Q2(b)(i), Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=8).
+Sources: [9618/22 · May/June 2025 · Q6(a)(i), Q6(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=14); [9618/22 · May/June 2025 · Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=15); [9618/23 · October/November 2024 · Q3(a)(i), Q3(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_23.pdf#page=5); [9618/23 · October/November 2024 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_23.pdf#page=6); [9618/23 · October/November 2024 · Q3(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_23.pdf#page=7); [9618/21 · May/June 2024 · Q3(a), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_21.pdf#page=6); [9618/22 · October/November 2023 · Q3(a), Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_22.pdf#page=6); [9618/23 · May/June 2025 · Q2(b)(i), Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_23.pdf#page=8).
 
 A linked list contains nodes. Each node stores:
 
@@ -412,7 +412,12 @@ Required components:
 - `StackData` array
 - `TopPointer`
 
-`TopPointer` identifies the current top or the next free position, depending on the stated convention. Never mix conventions.
+For a stack that grows towards higher indices, check the pointer convention before accessing the top. Suppose cells 1 and 2 contain A and B. Both conventions below edit B in cell 2.
+
+| Meaning of `TopPointer` | Pointer value | Cell to edit in a non-empty stack |
+|---|---:|---|
+| Last occupied position | 2 | `StackData[TopPointer]` |
+| Next free position | 3 | `StackData[TopPointer - 1]` |
 
 ### Queue
 
@@ -684,51 +689,59 @@ Transfer task: write the search and sort in Cambridge pseudocode, using the decl
 
 ## Targeted Syllabus Drill
 
-1. Select a suitable type from `INTEGER`, `REAL`, `CHAR`, `STRING`, `BOOLEAN`, `DATE`, `ARRAY` and `FILE` for each item: number of pupils; measured mass; one menu letter; full name; paid/not paid; date of birth; thirty marks; a persistent text stream. Justify any two choices. **[10]**
-2. Define a record type `BookRecord` containing code, title, price and availability. Declare `CurrentBook`, input values into its fields and then output its title and price. **[10]**
-3. Define index, lower bound and upper bound. Declare a one-dimensional array for 30 integer scores and a two-dimensional real array for temperatures over 4 weeks and 7 days. Write pseudocode to total the first score array and to visit every temperature. **[12]**
+1. A sports club stores nine items. Select the most suitable type for each, in order, from `DATE`, `CHAR`, `RECORD`, `FILE`, `BOOLEAN`, `INTEGER`, `STRING`, `REAL` and `ARRAY`. Types may repeat or go unused. Justify your choice for the membership code. **[10]**
+   - Club name, paid flag and number of entrants
+   - Mass in kg to one decimal place, date of birth for age calculations and a single team letter
+   - Thirty times indexed by lap, a text stream kept between runs and a membership code such as `0072`
+2. Define a record type `CrateRecord` to store a package code such as `0042`, the number of bottles packed, the crate's capacity in bottles and a sealed flag. Declare `Crate` and input all four fields. Assume valid input. Add one bottle only if the crate is unsealed and has space. In all cases output its code and the number of spaces remaining after this decision. **[10]**
+3. Define index, lower bound and upper bound. Choose and justify the number of dimensions for each array. A warehouse stores the integer number of crates in each bay numbered 0 to 17. In a separate array it stores a real humidity reading from each of eight sensors in each of three rooms. Sensors are numbered 1 to 8 within each room, and rooms are numbered 1 to 3. Declare the arrays. Assuming both are populated, total the crates and output every reading. **[12]**
+4. An array stack `S[1:5]` has `Top = 2` pointing to the last occupied cell. Describe each array access and change to `Top` for `PUSH("K")` then `POP`. **[2]**
+5. A linked list uses `Data` and `Next` arrays, with `−1` meaning null. `Start = 3`, `Next[3] = 1`, `Next[1] = 4`, `Next[4] = −1`. The free list starts at 2. Trace the active indices, then delete the middle node and put it at the head of the free list. Show all pointer changes. **[3]**
 
 ### Targeted Syllabus Drill Answers
 
-1. `INTEGER`, `REAL`, `CHAR`, `STRING`, `BOOLEAN`, `DATE`, `ARRAY`, `FILE` in the order given **[8]**. Justifications must link representation to need, for example `REAL` permits a fractional mass and `BOOLEAN` stores either of two logical states **[2]**. **[10]**
-2. One valid definition and use is **[10]**:
+1. `STRING`, `BOOLEAN`, `INTEGER`, `REAL`, `DATE`, `CHAR`, `ARRAY`, `FILE`, `STRING` in the order given, one mark each **[9]**. A membership code is an identifier whose leading zeros must be preserved, so store it as text **[1]**. **[10]**
+2. One mark for the record type structure and one for declaring `Crate` with that type **[2]**. Each correctly typed field read into the record earns one mark **[4]**. Check both the seal and available space **[1]** and increment the stored count exactly once only when both tests pass **[1]**. Output the code **[1]** and the correct remaining capacity **[1]** on every path. **[10]**
 
    ```text
-   TYPE BookRecord
+   TYPE CrateRecord
        DECLARE Code : STRING
-       DECLARE Title : STRING
-       DECLARE Price : REAL
-       DECLARE Available : BOOLEAN
+       DECLARE Packed : INTEGER
+       DECLARE Capacity : INTEGER
+       DECLARE Sealed : BOOLEAN
    ENDTYPE
 
-   DECLARE CurrentBook : BookRecord
-   INPUT CurrentBook.Code
-   INPUT CurrentBook.Title
-   INPUT CurrentBook.Price
-   INPUT CurrentBook.Available
-   OUTPUT CurrentBook.Title
-   OUTPUT CurrentBook.Price
+   DECLARE Crate : CrateRecord
+   INPUT Crate.Code
+   INPUT Crate.Packed
+   INPUT Crate.Capacity
+   INPUT Crate.Sealed
+   IF NOT Crate.Sealed AND Crate.Packed < Crate.Capacity THEN
+       Crate.Packed <- Crate.Packed + 1
+   ENDIF
+   OUTPUT Crate.Code, Crate.Capacity - Crate.Packed
    ```
 
-3. An index selects an array element; the lower bound is the smallest valid index and the upper bound is the largest valid index **[3]**. One valid answer is **[9]**:
+3. An index identifies a position. The lower and upper bounds are the smallest and largest valid indices respectively **[3]**. Bay number alone identifies a crate count, so one dimension suffices **[1]**. Sensor numbers repeat between rooms, so use two dimensions for room and sensor **[1]**. Each correct array declaration earns one mark **[2]**. Initialise the total and sum all 18 counts **[2]**. Traverse all three rooms and eight sensors, outputting each indexed value **[3]**. Accept transposed dimensions used consistently. **[12]**
 
    ```text
-   DECLARE Score : ARRAY[1:30] OF INTEGER
-   DECLARE Temperature : ARRAY[1:4, 1:7] OF REAL
+   DECLARE Crates : ARRAY[0:17] OF INTEGER
+   DECLARE Humidity : ARRAY[1:3, 1:8] OF REAL
 
    Total <- 0
-   FOR Index <- 1 TO 30
-       Total <- Total + Score[Index]
-   NEXT Index
+   FOR Bay <- 0 TO 17
+       Total <- Total + Crates[Bay]
+   NEXT Bay
 
-   FOR Week <- 1 TO 4
-       FOR Day <- 1 TO 7
-           OUTPUT Temperature[Week, Day]
-       NEXT Day
-   NEXT Week
+   FOR Room <- 1 TO 3
+       FOR Sensor <- 1 TO 8
+           OUTPUT Humidity[Room, Sensor]
+       NEXT Sensor
+   NEXT Room
    ```
 
-   **[12]**
+4. Increase `Top` to 3 and store `"K"` in `S[3]` **[1]**. Read and return `"K"` from `S[3]` and reduce `Top` to 2 **[1]**. **[2]**
+5. Follow `3 → 1 → 4 → −1` **[1]**. Bypass index 1 with `Next[3] <- 4` **[1]**. Set `Next[1] <- 2` before setting `Free <- 1` **[1]**. `Start` stays at 3. **[3]**
 
 ## Required Ideas and Exam Language
 
@@ -776,10 +789,10 @@ The worked calculations, process templates and scenario answers above model the 
 A clinic stores six appointments in an array of records. Each appointment has a unique code, patient name, duration in minutes and attended flag.
 
 1. Define a suitable record type and declare `Appointment[1:6]`. **[5]**
-2. Write pseudocode to use a linear search for an input appointment code and output the matching patient name or `"Not found"`. **[6]**
-3. A queue contains appointments front-to-rear as `[A1, A2, A3]`. Apply `ENQUEUE A4`, edit the stored code `A3` to `A3R`, then apply `DEQUEUE`, `DEQUEUE`. State the final queue and both returned codes. **[4]**
+2. A patient may have several appointments. Input a patient name and search the populated array in index order. Output every appointment code for that name where the patient did not attend. If there are no such appointments, output `"None missed"` once. Write pseudocode. **[6]**
+3. A queue contains appointments front-to-rear as `[A1, A2, A3]`. Apply `ENQUEUE A4` and edit the stored code `A3` to `A3R`. State the queue immediately after the edit. Then apply `DEQUEUE` twice. State both returned codes in order and the final queue. **[4]**
 4. For each ADT, state the named array/pointer components needed for an array implementation: stack; queue; linked list. **[3]**
-5. State two actions required after opening a text file for reading an unknown number of lines. **[2]**
+5. The clinic must reopen its appointments tomorrow. Explain why an array alone is insufficient and how a file solves this problem. **[2]**
 
 **Total: 20 marks**
 
@@ -800,35 +813,30 @@ A clinic stores six appointments in an array of records. Each appointment has a 
    DECLARE Appointment : ARRAY[1:6] OF AppointmentRecord
    ```
 
-   Correct type structure **[1]**; four suitable field declarations **[3]**; correct array declaration **[1]**. **[5]**
+   Count one mark for the type structure **[1]**, three for four correct fields, two for three or one for two **[3]**, and one for the array declaration **[1]**. **[5]**
 
 2. Example:
 
    ```text
-   INPUT SearchCode
-   Found <- FALSE
-   Index <- 1
-
-   WHILE Index <= 6 AND Found = FALSE
-       IF Appointment[Index].Code = SearchCode THEN
-           Found <- TRUE
-       ELSE
-           Index <- Index + 1
+   INPUT SearchName
+   Missed <- 0
+   FOR Index <- 1 TO 6
+       IF Appointment[Index].PatientName = SearchName AND
+          Appointment[Index].Attended = FALSE THEN
+           OUTPUT Appointment[Index].Code
+           Missed <- Missed + 1
        ENDIF
-   ENDWHILE
-
-   IF Found = TRUE THEN
-       OUTPUT Appointment[Index].PatientName
-   ELSE
-       OUTPUT "Not found"
+   NEXT Index
+   IF Missed = 0 THEN
+       OUTPUT "None missed"
    ENDIF
    ```
 
-   Input target **[1]**; initialise flag and index **[1]**; bounded loop **[1]**; correct field comparison **[1]**; progress/termination **[1]**; correct two-way output **[1]**. **[6]**
+   Input the name **[1]**. Visit all six records in order **[1]**. Match the name **[1]** and require non-attendance **[1]**. Output every qualifying code and no others **[1]**. Output the message exactly once when none qualify, including when the name matches only attended appointments **[1]**. A flag can replace the count. **[6]**
 
 3. After enqueue and edit: `[A1, A2, A3R, A4]` **[1]**; first dequeue returns `A1` **[1]**; second returns `A2` **[1]**; final queue `[A3R, A4]` **[1]**. **[4]**
 4. Stack: data array and `TopPointer` **[1]**; queue: data array plus `FrontPointer` and `RearPointer` (a count may also distinguish full from empty) **[1]**; linked list: node array containing data/next-pointer fields plus `StartPointer` and a null/free-list convention **[1]**. **[3]**
-5. Any two: loop until `EOF`, read each line with `READFILE`, process/store each value, close the file after the loop. **[2]**
+5. The program’s in-memory array is lost when the program ends **[1]**. A saved file persists on secondary storage so records can be read into the next session **[1]**. **[2]**
 
 ---
 

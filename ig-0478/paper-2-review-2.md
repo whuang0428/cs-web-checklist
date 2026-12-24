@@ -4,10 +4,12 @@
 
 ## Instructions
 
+- Syllabus: **0478, examinations 2026–2028, Version 6**
 - Recommended time: **1 hour 45 minutes**
 - Total: **75 marks**
 - Do not use a calculator.
 - Answer all seven questions.
+- Reserve about **30 minutes** for Question 7.
 - Use pseudocode for coding answers; Question 7 may instead be answered in Python, Visual Basic or Java. Use one language consistently.
 - Complete this set without referring to Set A.
 
@@ -28,11 +30,11 @@
 
 ## Question 1 — Design and Testing [8]
 
-A bicycle-hire kiosk inputs a bicycle code, hire duration from 1 to 8 hours inclusive and whether a helmet is required. It calculates a charge and displays a confirmation.
+A bicycle-hire kiosk inputs a bicycle code, hire duration in whole hours from 1 to 8 inclusive and whether a helmet is required. It calculates a charge and displays a confirmation.
 
-1. State two inputs and one output. **[3]**
-2. Give two suitable program modules and the purpose of each. **[2]**
-3. Give one normal, one lower-extreme and one abnormal-boundary value for hire duration. Label each value. **[3]**
+1. Define input and output. Give an input and its related output for this kiosk. **[3]**
+2. What is a program module? Should a change to helmet charges require rewriting the duration check? Justify your answer. **[2]**
+3. A tester uses only 4 hours and 8 hours and says that this proves the upper limit works. Classify each test and assess the claim with another test. **[3]**
 
 ---
 
@@ -41,7 +43,7 @@ A bicycle-hire kiosk inputs a bicycle code, hire duration from 1 to 8 hours incl
 The array begins as:
 
 ```text
-Scores = [41, 27, 35, 18, 50]
+Scores = [41, 27, 35, 18, 40]
 ```
 
 The following code performs an ascending bubble sort.
@@ -65,20 +67,20 @@ WHILE Upper > 1 AND Swapped = TRUE DO
 ENDWHILE
 ```
 
-1. State the array after the first complete pass. **[4]**
-2. State the array after the second complete pass. **[3]**
-3. State the final sorted array. **[2]**
+1. State the array after the first complete pass, including the result of the last comparison. **[4]**
+2. State all five values after the second complete pass. **[3]**
+3. Give the final sorted array. A student wants to stop after pass two because the last two items are correct. Use the data to judge this decision. **[2]**
 4. Explain the purpose of `Swapped`. **[1]**
 
 ---
 
 ## Question 3 — Arrays and Functions [12]
 
-`Seats[1:4, 1:6]` stores four rows of six seats: 0 means free and 1 means occupied. The array is already populated.
+`Seats[1:4, 1:6]` stores four rows of six seats: 0 means free and 1 means occupied. The array is already populated. Assume row-number inputs are integers.
 
 1. Write `FindPair(RowNumber : INTEGER) RETURNS INTEGER`. Return the column number of the first pair of adjacent free seats in that row, or −1 if no pair exists. **[4]**
 2. Write pseudocode that inputs and validates a row number, calls `FindPair`, reserves both seats if possible, and outputs their column numbers or `"No pair"`. **[6]**
-3. Give a six-seat row that tests a pair at the final possible position, and state the expected function result. **[2]**
+3. A tester uses `[0, 0, 1, 1, 0, 0]` to check whether `FindPair` tests the final two seats. Explain why the test is inconclusive. Replace it with a decisive test and give the expected return value. **[2]**
 
 ---
 
@@ -93,9 +95,12 @@ The table `Bookings` contains:
 | B203 | Imani | Climbing | 1 | TRUE | 19.00 |
 | B204 | Luis | Cycling | 3 | FALSE | 45.00 |
 | B205 | Mina | Kayaking | 2 | TRUE | 36.00 |
+| B206 | Alex | Cycling | 1 | FALSE | 39.00 |
+| B207 | Mei | Sailing | 2 | TRUE | 40.00 |
+| B208 | Jana | Sailing | 2 | FALSE | 40.00 |
 
-1. Identify the primary key and justify the choice. **[2]**
-2. State suitable data types for `Participants`, `Paid` and `Cost`. **[3]**
+1. A developer proposes `Activity` as the primary key. Use two records from the table to explain the problem and suggest a better field. **[2]**
+2. Describe the kind of value held by each of the data types integer, Boolean and real. Match them to `Participants`, `Paid` and `Cost`. **[3]**
 3. Write SQL to display `Customer`, `Activity` and `Cost` for unpaid bookings costing at least 40, ordered by cost ascending. **[3]**
 4. Write SQL to output the total cost of all climbing bookings. **[2]**
 
@@ -109,33 +114,35 @@ A warning output is defined by:
 W = (A NAND B) AND (C OR NOT A)
 ```
 
-1. Name the four gate operations used. **[2]**
+1. When does a two-input NAND gate output 0? Compare its output with that of an AND gate for all the other input combinations. **[2]**
 2. Calculate `W` for each input set. **[4]**
 
    | A | B | C | W |
    |---:|---:|---:|---:|
-   | 0 | 0 | 0 | |
-   | 1 | 1 | 0 | |
+   | 0 | 1 | 1 | |
+   | 1 | 1 | 1 | |
    | 1 | 0 | 0 | |
    | 1 | 0 | 1 | |
 
-3. Describe how to construct the circuit, including the intermediate connections. **[4]**
+3. Draw the circuit for `W` using standard gate symbols. Show how the same input `A` feeds two gates. Keep the given expression without simplification. **[4]**
 
 ---
 
 ## Question 6 — Strings and Files [10]
 
-The file `Codes.txt` contains one code per line. A valid code has exactly eight characters and begins with `"X"`.
+The file `Codes.txt` contains one candidate code per line. A valid code has exactly eight characters and begins with `"X"`. Count a blank line as an invalid code. The first character is at position 1.
+
+For this question, `EOF(FileName)` tests whether any lines remain unread without advancing the file. It returns TRUE immediately for an empty file or after reading the last line. A blank line still counts as an unread line until it is read.
 
 1. Write pseudocode to open the file, read every line, count valid codes, close the file and output the count. **[6]**
 2. State the two string operations needed to test length and first character. **[2]**
-3. Give two ways the solution is made maintainable. **[2]**
+3. A maintainer wants to shorten all identifiers to one letter and remove all comments. Judge each change using a specific example from this program. **[2]**
 
 ---
 
 ## Question 7 — Integrated Programming Scenario [15]
 
-Six competitors each make three long-jump attempts. Store non-empty names in `Names[1:6]` and real distances in `Attempts[1:6, 1:3]`. A distance from 0.0 to 10.0 inclusive is valid; −1 records a foul. Reject and re-input every other value.
+Six competitors each make three long-jump attempts. Store non-empty names in `Names[1:6]` and real distances in `Attempts[1:6, 1:3]`. A distance from 0.0 to 10.0 inclusive is valid; −1 records a foul. Reject and re-input every other value. In pseudocode, assume distance inputs are numeric.
 
 Write a complete solution that:
 
@@ -146,7 +153,7 @@ Write a complete solution that:
 - outputs the winner's name and distance, or `"No winner"` if all attempts are fouls
 - calculates and outputs the mean of all valid attempts, excluding fouls and avoiding division by zero.
 
-Use pseudocode, Python, Visual Basic or Java. **[15]**
+Use pseudocode, Python, Visual Basic or Java. Use clear identifiers and comments to explain important decisions. **[15]**
 
 ---
 
@@ -158,17 +165,17 @@ Use pseudocode, Python, Visual Basic or Java. **[15]**
 
 ### Question 1 Indicative Marking Points [8]
 
-1. Any two of bicycle code, hire duration, helmet choice **[2]**; calculated charge or confirmation details **[1]**. **[3]**
-2. Any two distinct modules plus linked purpose, for example `GetHireDetails`, `ValidateHire`, `CalculateCharge`, `DisplayConfirmation`. **[2]**
-3. Normal such as `4` **[1]**; lower extreme `1` **[1]**; abnormal boundary `0` or `9` **[1]**. **[3]**
+1. Input is data supplied for processing **[1]**. Output is a result produced by processing **[1]**. For example, hire duration contributes to the displayed charge **[1]**. **[3]**
+2. A module is a separately identifiable part of a program with a defined task **[1]**. No, a pricing change should affect the charge module alone because the valid hours have not changed **[1]**. **[2]**
+3. 4 is normal **[1]** and 8 is the upper accepted extreme **[1]**. Reject the claim because both should pass. Testing 9, which must fail, reveals a check that also admits values just above the limit **[1]**. **[3]**
 
 <span id="question-2-mark-scheme-10" class="legacy-anchor" aria-hidden="true"></span>
 
 ### Question 2 Indicative Marking Points [10]
 
-1. `[27, 35, 18, 41, 50]`; one mark for each correctly positioned value except the unchanged final value. **[4]**
-2. `[27, 18, 35, 41, 50]`; one mark for each of the first three positions. **[3]**
-3. `[18, 27, 35, 41, 50]`. **[2]**
+1. `[27, 35, 18, 40, 41]`. One mark for each of the first three values in position and one for the final pair in order. **[4]**
+2. `[27, 18, 35, 40, 41]`. First value 27 **[1]**, middle pair 18 then 35 **[1]**, final pair 40 then 41 **[1]**. **[3]**
+3. `[18, 27, 35, 40, 41]` **[1]**. Reject early stopping because `27` and `18` are still out of order after pass two **[1]**. **[2]**
 4. It records whether a swap occurred so the algorithm can stop early when a complete pass makes no swaps. **[1]**
 
 <span id="question-3-mark-scheme-12" class="legacy-anchor" aria-hidden="true"></span>
@@ -189,7 +196,7 @@ FUNCTION FindPair(RowNumber : INTEGER) RETURNS INTEGER
 ENDFUNCTION
 ```
 
-2. Repeated input **[1]**; both row limits **[1]**; calls function with selected row **[1]**; handles −1 without indexing it **[1]**; updates both seats **[1]**; correct seat output **[1]**. **[6]**
+2. Repeated input **[1]**; both row limits **[1]**; calls function with selected row **[1]**; outputs `"No pair"` for −1 without indexing it **[1]**; updates both seats **[1]**; correct seat output **[1]**. **[6]**
 
 ```text
 REPEAT
@@ -206,14 +213,14 @@ ELSE
 ENDIF
 ```
 
-3. For example `[1, 0, 1, 1, 0, 0]` **[1]**; return 5 **[1]**. **[2]**
+3. The first two seats already form a pair, so even a faulty search could stop at column 1 without examining the last pair **[1]**. For example use `[1, 0, 1, 1, 0, 0]` and expect 5 **[1]**. **[2]**
 
 <span id="question-4-mark-scheme-10" class="legacy-anchor" aria-hidden="true"></span>
 
 ### Question 4 Indicative Marking Points [10]
 
-1. `BookingID` **[1]** because it is unique for every record **[1]**. **[2]**
-2. Participants: INTEGER; Paid: BOOLEAN; Cost: REAL. **[3]**
+1. B201 and B203 both have `Climbing`, so `Activity` cannot uniquely identify a booking **[1]**. Use `BookingID` **[1]**. B202 and B205 both having `Kayaking` is another valid example. **[2]**
+2. Integer holds a whole number (`Participants`) **[1]**. Boolean holds a truth value (`Paid`) **[1]**. Real can include a fractional part (`Cost`) **[1]**. **[3]**
 3.
 
 ```sql
@@ -223,7 +230,8 @@ WHERE Paid = FALSE AND Cost >= 40
 ORDER BY Cost ASCENDING;
 ```
 
-Fields/table **[1]**; both conditions **[1]**; ascending order **[1]**. **[3]**
+Fields and table **[1]**. Require both conditions together using `AND` or an equivalent expression, including an unpaid booking costing exactly 40 **[1]**. Sort in ascending order of cost **[1]**. **[3]**
+
 4.
 
 ```sql
@@ -232,22 +240,24 @@ FROM Bookings
 WHERE Activity = 'Climbing';
 ```
 
-Correct aggregate **[1]** and condition **[1]**. **[2]**
+`SELECT SUM(Cost) FROM Bookings` or equivalent **[1]** and the correct climbing condition **[1]**. **[2]**
 
 ### Question 5 Indicative Marking Points [10]
 
-1. NAND, AND, OR and NOT; all four for two marks, two or three for one. **[2]**
+1. NAND outputs 0 only when both inputs are 1 **[1]**. For each of the other three combinations, NAND outputs 1 and AND outputs 0 **[1]**. Accept a correct truth table. **[2]**
 2.
 
    | A | B | C | W |
    |---:|---:|---:|---:|
-   | 0 | 0 | 0 | 1 |
-   | 1 | 1 | 0 | 0 |
+   | 0 | 1 | 1 | 1 |
+   | 1 | 1 | 1 | 0 |
    | 1 | 0 | 0 | 0 |
    | 1 | 0 | 1 | 1 |
 
-   One mark per row. **[4]**
-3. Connect A and B to NAND **[1]**; branch A to NOT **[1]**; connect C and `NOT A` to OR **[1]**; connect NAND output and OR output to final AND **[1]**. **[4]**
+   One mark per row. **[4]** For 011, NAND gives 1 and both inputs to OR are 1, so the final AND gives 1.
+3. Use the standard symbols. Connect `A` and `B` to NAND **[1]**, branch `A` to NOT **[1]**, feed `C` and the inverted `A` to OR **[1]**, then connect NAND and OR to the final AND producing `W` **[1]**. **[4]**
+
+   ![B and A enter NAND. A also enters NOT. The inverted A and C enter OR. NAND and OR feed AND to give W.](../assets/ig-warning-circuit.svg)
 
 ### Question 6 Indicative Marking Points [10]
 
@@ -261,30 +271,41 @@ ValidCount <- 0
 OPENFILE "Codes.txt" FOR READ
 WHILE NOT EOF("Codes.txt") DO
     READFILE "Codes.txt", Code
-    IF LENGTH(Code) = 8 AND SUBSTRING(Code, 1, 1) = "X"
+    // Check length first so a blank line is never indexed.
+    IF LENGTH(Code) = 8
     THEN
-        ValidCount <- ValidCount + 1
+        IF SUBSTRING(Code, 1, 1) = "X"
+        THEN
+            ValidCount <- ValidCount + 1
+        ENDIF
     ENDIF
 ENDWHILE
 CLOSEFILE "Codes.txt"
 OUTPUT ValidCount
 ```
 
-Initialise/open **[1]**; EOF loop/read **[1]**; length test **[1]**; first-character test **[1]**; count **[1]**; close/output **[1]**. **[6]**
+Initialise the count and open for reading **[1]**. Read each line once with a safe end-of-file test **[1]**. Test for length eight **[1]**. Check the first character safely, including on blank input **[1]**. Count only matching codes **[1]**, then close and output the count, including zero for an empty file **[1]**. **[6]**
 2. `LENGTH` **[1]** and `SUBSTRING` **[1]**. **[2]**
-3. Any two: meaningful identifiers, indentation, comments, named function/procedure, constant for required length, avoiding repeated logic. **[2]**
+3. Reject shortening `ValidCount` to `V` because it would obscure which lines are counted **[1]**. Keep a comment explaining why length must be checked first, since reversing the tests could make blank lines unsafe **[1]**. Accept alternatives that justify each decision against the actual code. **[2]**
 
 <span id="question-7-mark-scheme-15" class="legacy-anchor" aria-hidden="true"></span>
 
 ### Question 7 Indicative Marking Points [15]
 
-Apply the [IGCSE scenario levels](../exam-technique.md#igcse-15-mark-scenario-assessment): AO2 /9 and AO3 /6. Judge the whole solution, using the following evidence of completeness: correct array storage and nested loops; non-empty names and permitted distances; fouls excluded; per-competitor maximum; first winner retained on ties; all-foul handling; total/count and guarded mean. Treat these as evidence for the level judgement, not as separate automatic points.
+Apply the [IGCSE scenario levels](../exam-technique.md#igcse-15-mark-scenario-assessment): AO2 /9 and AO3 /6. Judge the whole solution, using the following evidence of completeness: correct array storage and nested loops; non-empty names and permitted distances; fouls excluded; per-competitor maximum; first winner retained on ties; all-foul handling; total/count and guarded mean. Use these checks to judge the whole response within each area.
+
+For example, a clear, well-commented solution that meets all requirements except keeping the first winner on a tie might reach AO2 8/9 for the methods and data structures and AO3 4/6 for accuracy and clarity. A later tied competitor winning is a logical error with a visible effect on the result.
 
 ```text
 DECLARE Names : ARRAY[1:6] OF STRING
 DECLARE Attempts : ARRAY[1:6, 1:3] OF REAL
-DECLARE Competitor, Attempt, Winner, ValidCount : INTEGER
-DECLARE Best, WinningDistance, Total : REAL
+DECLARE Competitor : INTEGER
+DECLARE Attempt : INTEGER
+DECLARE Winner : INTEGER
+DECLARE ValidCount : INTEGER
+DECLARE Best : REAL
+DECLARE WinningDistance : REAL
+DECLARE Total : REAL
 
 Winner <- 0
 WinningDistance <- -1
@@ -306,10 +327,11 @@ FOR Competitor <- 1 TO 6
             // Exclude fouls from both the mean and the competitor's best result.
             Total <- Total + Attempts[Competitor, Attempt]
             ValidCount <- ValidCount + 1
-            IF Attempts[Competitor, Attempt] > Best
-            THEN
-                Best <- Attempts[Competitor, Attempt]
-            ENDIF
+        ENDIF
+        // A foul (-1) can never exceed Best, which starts at -1.
+        IF Attempts[Competitor, Attempt] > Best
+        THEN
+            Best <- Attempts[Competitor, Attempt]
         ENDIF
     NEXT Attempt
     IF Best = -1

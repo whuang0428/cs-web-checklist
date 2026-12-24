@@ -1,6 +1,6 @@
 # AS 9618 Chapter 9: Algorithm Design and Problem-Solving
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 2</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 2</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -28,7 +28,7 @@ Use the topic sections below to connect definitions, processes, comparisons and 
 | Include input, process and output | Input, Process and Output |
 | Use sequence, selection and iteration | The Three Basic Constructs |
 | Document algorithms using structured English, flowcharts and pseudocode | Algorithm Representations |
-| Convert between structured English, flowcharts and pseudocode | Algorithm Representations and Worked Example 2 |
+| Convert between structured English, flowcharts and pseudocode | Algorithm Representations and Representation Transfer Drill |
 | Use stepwise refinement | Stepwise Refinement and Worked Example 3 |
 | Use logic statements to define an algorithm | The Three Basic Constructs; Stepwise Refinement |
 
@@ -36,7 +36,7 @@ Use the topic sections below to connect definitions, processes, comparisons and 
 
 ## Abstraction
 
-Sources: [9618/22 · May/June 2023 · Q7(a)(i), Q7(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_22.pdf#page=9); [9618/21 · May/June 2024 · Q7(a)(i), Q7(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_21.pdf#page=9); [9618/23 · May/June 2023 · Q7(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_23.pdf#page=6); [9618/22 · October/November 2024 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_22.pdf#page=10).
+Sources: [9618/22 · May/June 2023 · Q7(a)(i), Q7(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_22.pdf#page=9); [9618/21 · May/June 2024 · Q7(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_21.pdf#page=9); [9618/21 · May/June 2024 · Q7(a)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_21.pdf#page=10); [9618/23 · May/June 2023 · Q7(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_23.pdf#page=6); [9618/22 · October/November 2024 · Q7(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_22.pdf#page=10).
 
 **Abstraction** removes irrelevant detail and retains only the information needed to solve the current problem.
 
@@ -311,31 +311,78 @@ Do not add behaviour that was absent from the source representation.
 Use the rule: input `Score`; output `"Pass"` when `Score >= 50`, otherwise output `"Retry"`.
 
 1. Document that complete algorithm as:
-   - structured English **[2]**
-   - a flowchart with labelled decision branches **[2]**
-   - pseudocode **[2]**.
+   - (a) structured English **[2]**
+   - (b) a flowchart with labelled decision branches **[2]**
+   - (c) pseudocode **[2]**.
 2. Convert this structured English to pseudocode: input `Quantity` until it is from 1 to 10 inclusive; output `Quantity * 4`. **[2]**
-3. Convert this flowchart path to pseudocode: Start → input `Age` → decision `Age >= 18?` → output `"Adult"` on Yes or `"Minor"` on No → Stop. **[2]**
+3. Write pseudocode for this flowchart. Preserve the loop and the output after it. **[2]**
+
+   ```mermaid
+   flowchart TD
+       A([Start]) --> B[/Input Boxes/]
+       B --> C{Boxes at least 1?}
+       C -- No --> B
+       C -- Yes --> D[Cost = Boxes * 3]
+       D --> E[/Output Cost/]
+       E --> F([Stop])
+   ```
+
 4. Draw a flowchart for this structured English: input `Temperature`; if it is below 0 output `"Ice"`, otherwise output `"Water"`. **[2]**
 5. Draw a flowchart equivalent to this pseudocode. **[2]**
 
    ```text
    INPUT Value
-   WHILE Value < 0 DO
+   WHILE Value < 0
        INPUT Value
    ENDWHILE
    OUTPUT Value
    ```
 
-**Total: 14 marks**
+6. Define an algorithm. State what makes its steps executable without guesswork. **[2]**
+
+**Total: 16 marks**
 
 ### Representation Transfer Drill Answers
 
-1. Each representation must preserve one input, the `Score >= 50` decision and both outputs. Structured English earns one mark for the input/decision and one for both branches **[2]**. The flowchart earns one mark for correct input/decision shapes and one for labelled branches leading to the two outputs **[2]**. Pseudocode earns one mark for `INPUT Score` and the condition, and one for a complete `IF ... ELSE ... ENDIF` with both outputs **[2]**.
+1. Preserve one input, the `Score >= 50` decision and both possible outputs in each representation.
+   - (a) Read the score. If it is at least 50 **[1]**, display “Pass”. Otherwise display “Retry” **[1]**. **[2]**
+   - (b) Start → input parallelogram for `Score` → decision diamond for `Score >= 50?` **[1]**. Label the routes Yes → output `"Pass"` and No → output `"Retry"`, each with an output parallelogram leading to Stop **[1]**. **[2]**
+
+   ```mermaid
+   flowchart TD
+       A([Start]) --> B[/Input Score/]
+       B --> C{"Score >= 50?"}
+       C -- Yes --> D[/Output Pass/]
+       C -- No --> E[/Output Retry/]
+       D --> F([Stop])
+       E --> F
+   ```
+
+   - (c) Use the input and correct condition **[1]** and a complete selection with both outputs **[1]**. **[2]**
+
+   ```text
+   INPUT Score
+   IF Score >= 50 THEN
+       OUTPUT "Pass"
+   ELSE
+       OUTPUT "Retry"
+   ENDIF
+   ```
+
 2. Suggested allocation: one mark for a post-condition input loop ending with `UNTIL Quantity >= 1 AND Quantity <= 10`, and one for `OUTPUT Quantity * 4`. **[2]**
-3. `INPUT Age`, followed by a complete `IF Age >= 18 THEN ... ELSE ... ENDIF` with the two stated outputs. Suggested allocation: input/condition **[1]** and complete branches **[1]**. **[2]**
+3. Repeat the input until the condition is met **[1]**. Calculate and output the cost once, after the loop **[1]**. **[2]**
+
+   ```text
+   REPEAT
+       INPUT Boxes
+   UNTIL Boxes >= 1
+   Cost <- Boxes * 3
+   OUTPUT Cost
+   ```
+
 4. Start → input `Temperature` → decision `Temperature < 0?`; labelled Yes leads to output `"Ice"`, labelled No leads to output `"Water"`; both paths reach Stop. Suggested allocation: correct symbols/condition **[1]** and labelled complete paths **[1]**. **[2]**
 5. Start → input `Value` → decision `Value < 0?`; Yes returns to input, while No leads to output `Value` and Stop. Suggested allocation: the correctly labelled loop **[1]** and the exit/output path **[1]**. **[2]**
+6. An algorithm is a finite sequence of steps for solving a problem **[1]**. Each step gives a precise, unambiguous action or decision **[1]**. **[2]**
 
 ---
 
@@ -372,7 +419,7 @@ find highest value
 display total, average and highest value
 ```
 
-Final refinement expands each remaining high-level phrase:
+Assume all seven sales values have already been entered and validated. Refine the calculation and display steps as follows.
 
 ```text
 Total <- 0
@@ -436,7 +483,7 @@ This model preserves every detail that affects the result and excludes descripti
 
 ## Worked Example 2 — Identifier Table to Pseudocode
 
-A venue charges $12 per adult ticket and $7 per child ticket. A booking may contain from 1 to 8 tickets.
+A venue charges $12 per adult ticket and $7 per child ticket. A booking may contain from 1 to 8 tickets. Every ticket in one booking must be of the same type.
 
 ### Identifier table
 
@@ -481,7 +528,7 @@ Every identifier in the pseudocode has a defined role and suitable type.
 
 Requirement:
 
-> Input five positive scores and display the highest score and its position.
+> Input five positive scores and display the highest score and its position. Keep the first position in a tie.
 
 ### First refinement
 
@@ -611,12 +658,12 @@ The worked calculations, process templates and scenario answers above model the 
 
 ## 20-Mark Exam Practice
 
-A cycling event system records a rider number, age category, distance completed and completion time. It displays an award category. A scenario description also gives the rider's shirt colour and preferred music.
+A cycling event system records a rider number, age category, distance completed and completion time. It displays an award category. A scenario description also gives the rider's shirt colour and preferred music. Use whole minutes and apply the award rules in part 4 to every age category.
 
 1. Produce an abstract model for calculating the award by listing two essential details and two details that must be excluded as irrelevant. **[4]**
 2. Give four suitable modules for the system. **[4]**
 3. Create four identifier-table rows for data used by the solution. Include identifier, data type and purpose. **[4]**
-4. Write pseudocode to:
+4. Write pseudocode using post-condition loops to validate the two inputs:
    - input a distance from 0.0 to 100.0 inclusive
    - input a positive completion time
    - output `"Gold"` if the full 100.0 km was completed in at most 240 minutes
@@ -629,7 +676,7 @@ A cycling event system records a rider number, age category, distance completed 
 
 ### 20 Marks Practice Indicative Marking Points
 
-1. Essential: any two of distance, completion time, award rules, and age category if used by the rules **[2]**. Irrelevant: shirt colour and preferred music **[2]**. **[4]**
+1. Distance and completion time determine the award **[2]**. Exclude two irrelevant details such as shirt colour, preferred music or age category **[2]**. **[4]**
 2. Any four clear modules, for example input rider data, validate values, calculate/select award, store result, display result. **[4]**
 3. Suggested allocation: one mark for each complete, suitable row. Example:
 
@@ -664,7 +711,7 @@ A cycling event system records a rider number, age category, distance completed 
    ENDIF
    ```
 
-   Distance input loop and both limits **[2]**; positive-time loop **[1]**; full-distance condition **[1]**; time condition combined with `AND` **[1]**; finisher condition **[1]**; mutually exclusive outputs **[1]**; correct structure and termination **[1]**. **[8]**
+   Distance input and both limits **[2]**. Reject non-positive times **[1]**. Check the full distance **[1]** and combine it with the time limit **[1]**. Use the finisher condition **[1]** and mutually exclusive outputs **[1]**. Both inputs use correctly terminated `REPEAT ... UNTIL` loops **[1]**. **[8]**
 
 ---
 

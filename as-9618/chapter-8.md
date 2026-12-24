@@ -1,6 +1,6 @@
 # AS 9618 Chapter 8: Databases
 
-<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>AS 9618 · Paper 1</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -46,7 +46,7 @@ Use this overview to model data, normalise relations, explain the DBMS and write
 <span lang="zh-CN">逐级消除重复组、部分依赖和传递依赖。</span>
 
 - First normal form removes repeating groups and gives fields atomic values.
-- Second normal form removes partial dependency on a composite key.
+- Second normal form excludes partial dependency of a non-key field on any candidate key.
 - Third normal form removes non-key dependency on another non-key attribute.
 
 **Exam cue:** Show the new relations, primary keys and foreign keys at every stage.
@@ -135,7 +135,7 @@ relational database <span lang="zh-CN">的核心就是</span> **<span lang="zh-C
 
 ### Primary key
 
-Sources: [9618/13 · May/June 2024 · Q4(b), Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=5); [9618/12 · May/June 2024 · Q4(b), Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=7); [9618/11 · May/June 2024 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=7); [9618/13 · October/November 2024 · Q4(c)(i), Q4(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=4); [9618/13 · May/June 2023 · Q4(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=6); [9618/12 · October/November 2023 · Q2(a), Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=3).
+Sources: [9618/13 · May/June 2024 · Q4(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=5); [9618/13 · May/June 2024 · Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=6); [9618/12 · May/June 2024 · Q4(b), Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=7); [9618/11 · May/June 2024 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=7); [9618/13 · October/November 2024 · Q4(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=4); [9618/13 · October/November 2024 · Q4(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=5); [9618/13 · May/June 2023 · Q4(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=6); [9618/12 · October/November 2023 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=3); [9618/12 · October/November 2023 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_12.pdf#page=4).
 
 #### Exam-style answer
 
@@ -200,7 +200,7 @@ The 2023 mark scheme also accepts a candidate key not selected as the primary ke
 
 ### Foreign key
 
-Sources: [9618/12 · May/June 2024 · Q4(c), Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=7); [9618/12 · October/November 2024 · Q6(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_12.pdf#page=7); [9618/11 · May/June 2024 · Q6(a), Q6(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=7); [9618/13 · May/June 2024 · Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=6); [9618/13 · October/November 2024 · Q4(a), Q4(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=4).
+Sources: [9618/12 · May/June 2024 · Q4(c), Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=7); [9618/12 · October/November 2024 · Q6(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_12.pdf#page=7); [9618/11 · May/June 2024 · Q6(a), Q6(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=7); [9618/13 · May/June 2024 · Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=6); [9618/13 · October/November 2024 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=4); [9618/13 · October/November 2024 · Q4(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=5).
 
 #### Exam-style answer
 
@@ -278,7 +278,7 @@ Example: an index on `CustomerID` can point directly to one customer, while an i
 
 ### Relationships
 
-Sources: [9618/13 · May/June 2024 · Q4(a), Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=5); [9618/12 · May/June 2024 · Q4(a), Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=7); [9618/11 · May/June 2024 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=7); [9618/12 · October/November 2024 · Q6(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_12.pdf#page=7); [9618/13 · May/June 2023 · Q4(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=6).
+Sources: [9618/13 · May/June 2024 · Q4(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=5); [9618/13 · May/June 2024 · Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=6); [9618/12 · May/June 2024 · Q4(a), Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_12.pdf#page=7); [9618/11 · May/June 2024 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=7); [9618/12 · October/November 2024 · Q6(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_12.pdf#page=7); [9618/13 · May/June 2023 · Q4(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_13.pdf#page=6).
 
 #### One-to-one
 
@@ -290,7 +290,9 @@ Example:
 EMPLOYEE ---- LOGIN_DATA
 ```
 
-Each employee has one login record; each login record belongs to one employee.
+Each employee must have one login record. Each login record belongs to one employee.
+
+Use `EmployeeID` as both the primary key of `LOGIN_DATA` and a foreign key to `EMPLOYEE`. Alternatively, give the login its own key and make its employee reference unique and non-null. Both designs prevent a second login for the same employee. They still allow an employee without a login. To enforce the full rule, the system must also create both records together and prevent removal of a required login on its own.
 
 #### One-to-many
 
@@ -422,10 +424,12 @@ Problem: `Subjects` contains a repeating group.
 
 #### Rule
 
-> A table is in 2NF if it is in 1NF and every non-key attribute is fully dependent on the whole primary key.
+> A table is in 2NF if it is in 1NF and every non-key attribute depends on each candidate key in full. A non-key attribute here means one that belongs to no candidate key.
 
 <span lang="zh-CN">中文理解</span>：
-<span lang="zh-CN">如果主键是</span> composite key，<span lang="zh-CN">那么非主键字段必须依赖整个主键</span>，<span lang="zh-CN">而不能只依赖其中一部分</span>。
+<span lang="zh-CN">要逐一检查所有候选键。非键字段不能只依赖某个组合候选键中的一部分。</span>
+
+For example, suppose `EntryID` and `(StudentID, CourseID)` are both candidate keys. If `StudentID` alone determines `StudentName`, storing that name here breaks 2NF even when `EntryID` is the primary key.
 
 #### Example
 
@@ -448,10 +452,10 @@ So `ProductName` should be moved to `PRODUCT`.
 
 #### Rule
 
-> A table is in 3NF if it is in 2NF and has no non-key attribute depending on another non-key attribute.
+> For the single-key examples here, 3NF requires 2NF with no non-key field depending transitively on the key through another non-key field.
 
 <span lang="zh-CN">中文理解</span>：
-<span lang="zh-CN">非主键字段不能依赖另一个非主键字段</span>。
+<span lang="zh-CN">在这里的单一候选键示例中，非键字段不能通过另一个非键字段间接依赖候选键。</span>
 
 #### Example
 
@@ -621,7 +625,7 @@ It may:
 
 ## 8.3 DDL and DML
 
-Sources: [9618/13 · October/November 2025 · Q5(b), Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=8); [9618/13 · May/June 2024 · Q4(b), Q4(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=5); [9618/13 · October/November 2024 · Q4(b), Q4(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=4); [9618/11 · May/June 2025 · Q5(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_11.pdf#page=9); [9618/11 · October/November 2024 · Q2(b)(ii), Q2(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_11.pdf#page=4); [9618/11 · October/November 2025 · Q2(c)(i), Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=5); [9618/11 · May/June 2024 · Q6(c)(i), Q6(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=7).
+Sources: [9618/13 · October/November 2025 · Q5(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=8); [9618/13 · October/November 2025 · Q5(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_13.pdf#page=9); [9618/13 · May/June 2024 · Q4(b), Q4(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_13.pdf#page=5); [9618/13 · October/November 2024 · Q4(b), Q4(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_13.pdf#page=4); [9618/11 · May/June 2025 · Q5(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_11.pdf#page=9); [9618/11 · October/November 2024 · Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_11.pdf#page=4); [9618/11 · October/November 2024 · Q2(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_11.pdf#page=5); [9618/11 · October/November 2025 · Q2(c)(i), Q2(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_11.pdf#page=5); [9618/11 · May/June 2024 · Q6(c)(i), Q6(c)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_11.pdf#page=7).
 
 ### DDL vs DML
 
@@ -632,7 +636,7 @@ Sources: [9618/13 · October/November 2025 · Q5(b), Q5(c)](https://pastpapers.p
 
 #### Exam-style answer
 
-> DDL is used to define or modify the structure of a database. DML is used to query and maintain the data stored in the database.
+> SQL is the industry-standard language for both DDL and DML in relational databases. DDL defines or modifies structures. DML queries and changes the stored data.
 
 ---
 
@@ -679,12 +683,14 @@ CREATE TABLE TableName (
 
 #### With foreign key
 
+Every repair belongs to exactly one existing customer. `NOT NULL` requires the identifier, and the foreign key checks that it matches a customer.
+
 ```sql
 CREATE TABLE REPAIR (
     RepairNumber VARCHAR(6) NOT NULL,
     StartDate DATE,
     EndDate DATE,
-    CustomerID VARCHAR(6),
+    CustomerID VARCHAR(6) NOT NULL,
     Device VARCHAR(30),
     PRIMARY KEY (RepairNumber),
     FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID)
@@ -810,8 +816,7 @@ GROUP BY Size;
 
 #### Common mistake
 
-Writing `COUNT(Size)` when the question wants count of records.
-Usually safer: `COUNT(*)` or `COUNT(PrimaryKey)`.
+Using `COUNT(Size)` to count every record misses rows where `Size` is null. Use `COUNT(*)` or count a non-null column. Repeated values count once per row unless you specify `DISTINCT`.
 
 ---
 
@@ -887,7 +892,7 @@ unless you want to delete every row.
 | Primary key | uniquely identifies each record |
 | Candidate key | could be used as primary key |
 | Foreign key | references primary key in another table |
-| Referential integrity | foreign key matches existing primary key |
+| Referential integrity | a non-null foreign key must match an existing referenced key |
 | Tuple | row / record |
 | Attribute | field / column |
 | Entity | object about which data is stored |
@@ -895,8 +900,8 @@ unless you want to delete every row.
 | File-based limitation | redundancy / inconsistency / difficult access |
 | Normalisation | reduces redundancy / removes anomalies |
 | 1NF | no repeating groups / atomic values |
-| 2NF | full dependency on whole key |
-| 3NF | no non-key dependency |
+| 2NF | 1NF and no partial dependency of a non-key attribute on any candidate key |
+| 3NF | in the single-key examples, 2NF and no transitive dependency through a non-key field |
 | DBMS | define / create / maintain / control database |
 | Data dictionary | metadata / data about data |
 | Query processor | processes / optimises / executes SQL |
@@ -1061,11 +1066,13 @@ A[Read scenario] --> B[Identify entities]
 B --> C[Convert entities to tables]
 C --> D[Choose primary key for each table]
 D --> E[Identify relationships]
-E --> F{Many-to-many?}
-F -- Yes --> G[Create linking table]
-F -- No --> H[Place foreign key on many side]
-G --> I[Apply referential integrity]
+E --> F{How many on each side?}
+F -- Many-to-many --> G[Linking table with<br/>two foreign keys]
+F -- One-to-many --> H[Foreign key on<br/>the many side]
+F -- One-to-one --> L[Shared primary key<br/>or unique foreign key]
+G --> I[Check references and<br/>mandatory participation]
 H --> I
+L --> I
 I --> J[Write SQL DDL or DML]
 J --> K[Check field names, types, conditions]
 ```
@@ -1078,14 +1085,31 @@ J --> K[Check field names, types, conditions]
 
 1. Define entity, table, record/tuple, field/attribute, primary key, candidate key, secondary key and foreign key. Distinguish one-to-one, one-to-many and many-to-many relationships, then explain referential integrity and indexing. **[14]**
 2. Explain how these DBMS features address file-based problems: data management/data dictionary, data modelling, logical schema, data integrity, data security, backup, individual/group access rights, developer interface and query processor. **[10]**
-3. Write SQL DDL to create database `FITNESS`, create a `SESSION` table that demonstrates `CHARACTER`, `VARCHAR(n)`, `BOOLEAN`, `INTEGER`, `REAL`, `DATE` and `TIME`, declare a primary key and a foreign key to `COACH(CoachID)`, and alter the table to add `RoomName`. **[12]**
-4. Given `MEMBER(MemberID, Region)` and `BOOKING(BookingID, MemberID, Fee, Paid)`, write: (a) one query using `SELECT`, `FROM`, `WHERE`, `INNER JOIN`, `GROUP BY`, `COUNT`, `AVG` and `ORDER BY` to summarise paid bookings by region; (b) one `INSERT`; (c) one `UPDATE`; and (d) one `DELETE`. Use no more than the two named tables. **[12]**
+3. (a) Read this DDL for an empty table. Explain what the second statement changes. The rows `(2, 4, TRUE)`, `(2, 5, FALSE)` and `(2, 4, FALSE)` are then inserted in order, with values for `RoomNo`, `SlotNo` and `Booked` respectively. Identify the rejected row and explain why the other two are allowed. **[3]**
+
+   ```sql
+   CREATE TABLE SLOT (
+       RoomNo INTEGER,
+       SlotNo INTEGER,
+       PRIMARY KEY (RoomNo, SlotNo)
+   );
+   ALTER TABLE SLOT ADD Booked BOOLEAN;
+   ```
+
+   (b) Write SQL DDL to create database `FITNESS`, create a `SESSION` table that demonstrates `CHARACTER`, `VARCHAR(n)`, `BOOLEAN`, `INTEGER`, `REAL`, `DATE` and `TIME`, declare a primary key and a foreign key to `COACH(CoachID)`, and alter the table to add `RoomName`. Assume that after database creation you connect to it and an administrator creates `COACH` with primary key `CoachID CHARACTER(5)` before you create `SESSION`. **[12]**
+4. Given `MEMBER(MemberID, Region)` and `BOOKING(BookingID, MemberID, Fee, Paid)`, write a two-table query showing region, count and mean fee for paid bookings only, grouped and ordered by region. Use `INNER JOIN`. Member `M104` exists and booking `B301` does not. Insert that booking for this member with fee 18.50 and unpaid status, update only that booking to paid, then delete only that booking. **[12]**
+5. Identify the industry-standard language for relational DDL and DML. Explain how each part is used, giving an example of each. **[3]**
+6. Using just the `BOOKING` table from question 4, write a query to total the unpaid fees. Predict the result for the following four `(Fee, Paid)` pairs and show your calculation. **[3]**
+
+   `(12.50, FALSE)`, `(24.00, TRUE)`, `(12.50, FALSE)`, `(8.00, FALSE)`
 
 ### Targeted Syllabus Drill Answers
 
 1. Entity: distinguishable thing represented **[1]**; table: rows and columns for one entity type/relationship **[1]**; record/tuple: one row **[1]**; field/attribute: one named property/column **[1]**; primary key: selected unique, non-null row identifier **[1]**; candidate key: any minimal field/set able to identify a row uniquely **[1]**; secondary key: non-primary field used to search/order records and not necessarily unique **[1]**; foreign key: field(s) referencing a key in another/related table **[1]**. One-to-one pairs each row with at most one row; one-to-many allows one parent to relate to several child rows; many-to-many allows several on both sides and is resolved with a linking table **[3]**. Referential integrity prevents an unmatched foreign-key value **[1]**. An index stores search keys/pointers to speed retrieval, at the cost of storage and update work **[2]**. **[14]**
 2. Data management/data dictionary centrally maintains data and metadata **[1]**; data modelling documents entities/relationships **[1]**; the logical schema defines the organised logical structure independently of user programs **[1]**; constraints/validation support data integrity **[1]**; authentication/authorisation support security **[1]**; backups support recovery **[1]**; individual/group access rights restrict operations by role **[1]**; the developer interface provides tools/API/SQL entry for creating and maintaining applications/database objects **[1]**; the query processor parses, checks, optimises and executes queries **[1]**. One linked comparison with duplicated/inconsistent/insecure file storage earns **[1]**. **[10]**
-3. One valid answer is **[12]**:
+3. (a) The `ALTER TABLE` statement adds a Boolean column named `Booked` to `SLOT` **[1]**. The third row repeats the first row’s key `(2, 4)`, even though `Booked` differs **[1]**. The first two rows can share `RoomNo = 2` because their slot numbers differ, making each key pair unique **[1]**. **[3]**
+
+   (b) Create the database and table **[2]**. Use the seven requested types appropriately, one mark per distinct type **[7]**. Declare the primary and foreign keys **[2]**. Add the new column **[1]**. **[12]**
 
    ```sql
    CREATE DATABASE FITNESS;
@@ -1107,7 +1131,7 @@ J --> K[Check field names, types, conditions]
    ADD RoomName VARCHAR(20);
    ```
 
-4. One valid set is **[12]**:
+4. Count one mark each for an `INNER JOIN` on the member ID, filtering paid rows, **displaying and grouping by region**, counting bookings, averaging fees and ordering by region **[6]**. Grouping without showing the region loses the third mark. Insert into the correct fields with the specified values **[2]**. Set the payment flag and restrict the change to B301 **[2]**. Delete from the booking table with the same restriction **[2]**. **[12]**
 
    ```sql
    SELECT MEMBER.Region,
@@ -1129,6 +1153,15 @@ J --> K[Check field names, types, conditions]
 
    DELETE FROM BOOKING
    WHERE BookingID = 'B301';
+   ```
+
+5. SQL is the industry standard for both **[1]**. DDL defines structure, for example `CREATE TABLE` **[1]**. DML retrieves or changes stored rows, for example `UPDATE` **[1]**. **[3]**
+6. Total all qualifying fees with `SUM(Fee)` from `BOOKING` **[1]** and restrict the rows to unpaid bookings **[1]**. Both 12.50 fees count, so `12.50 + 12.50 + 8.00 = 33.00` **[1]**. **[3]**
+
+   ```sql
+   SELECT SUM(Fee)
+   FROM BOOKING
+   WHERE Paid = FALSE;
    ```
 
 ## Required Ideas and Exam Language
@@ -1165,7 +1198,7 @@ The worked calculations, process templates and scenario answers above model the 
 
 1. An attribute / set of attributes that uniquely identifies each record.
 2. An attribute in one table that references the primary key in another table.
-3. Foreign key values must match existing primary key values in the referenced table.
+3. A non-null foreign key must match an existing referenced key.
 4. Data redundancy / inconsistency / difficult access / poor security.
 5. Reduces redundancy / improves consistency / avoids anomalies.
 6. Stores metadata / data about data.
@@ -1182,7 +1215,7 @@ The worked calculations, process templates and scenario answers above model the 
 
 ### Question
 
-A sports centre uses a relational database to store data about members, classes and class bookings.
+A sports centre uses a relational database to store data about members, classes and class bookings. Each member can book a particular class at most once per date. A member booking the same class on different dates creates separate bookings. Every booking has a date and a known paid or unpaid status.
 
 The database has the following tables:
 
@@ -1214,7 +1247,7 @@ BOOKING(MemberID, ClassID, BookingDate, Paid)
 
 ### Indicative Marking Points
 
-#### (a) `[1]`
+#### Answer (a) `[1]` :id=a-1
 
 One mark:
 
@@ -1222,7 +1255,7 @@ One mark:
 
 ---
 
-#### (b) `[2]`
+#### Answer (b) `[2]` :id=b-2
 
 | Foreign key | References |
 | --- | --- |
@@ -1233,7 +1266,9 @@ One mark for each correct foreign key + referenced table.
 
 ---
 
-#### (c) `[3]`
+#### Answer (c) `[3]` :id=c-3
+
+    MEMBER  1 ──────< many  BOOKING  many >────── 1  CLASS
 
 Suggested allocation: one mark for each:
 
@@ -1243,7 +1278,7 @@ Suggested allocation: one mark for each:
 
 ---
 
-#### (d) `[5]`
+#### Answer (d) `[5]` :id=d-5
 
 Example answer:
 
@@ -1251,8 +1286,8 @@ Example answer:
 CREATE TABLE BOOKING (
     MemberID VARCHAR(6) NOT NULL,
     ClassID VARCHAR(10) NOT NULL,
-    BookingDate DATE,
-    Paid BOOLEAN,
+    BookingDate DATE NOT NULL,
+    Paid BOOLEAN NOT NULL,
     PRIMARY KEY (MemberID, ClassID, BookingDate),
     FOREIGN KEY (MemberID) REFERENCES MEMBER(MemberID),
     FOREIGN KEY (ClassID) REFERENCES CLASS(ClassID)
@@ -1264,14 +1299,14 @@ Suggested allocation:
 | Mark | Requirement |
 | --- | --- |
 | 1 | `CREATE TABLE BOOKING` with brackets |
-| 1 | suitable data types for `MemberID`, `ClassID`, `BookingDate`, `Paid` |
+| 1 | suitable types for all four fields with required date and payment status |
 | 1 | suitable primary key |
 | 1 | foreign key for `MemberID` |
 | 1 | foreign key for `ClassID` |
 
 ---
 
-#### (e) `[3]`
+#### Answer (e) `[3]` :id=e-3
 
 Example answer:
 
@@ -1286,32 +1321,26 @@ Suggested allocation:
 
 | Mark | Requirement |
 | --- | --- |
-| 1 | `SELECT COUNT(...) FROM BOOKING` |
+| 1 | Count every matching booking row in one overall total, returning a single row with 0 if none match. Use `COUNT(*)` or an equivalent such as counting a non-null column without removing repeated values. |
 | 1 | condition for `ClassID = 'YOGA01'` |
-| 1 | condition for unpaid bookings |
+| 1 | filter for unpaid bookings, combining both conditions with `AND` or equivalent logic |
+
+If a member owes fees for this class on two dates, count both bookings. `COUNT(DISTINCT MemberID)` counts only one and loses the first mark. Returning separate counts with `GROUP BY MemberID` also loses that mark. Using `OR` admits paid bookings for this class and unpaid bookings for other classes. It loses the final mark.
 
 ---
 
-#### (f) `[4]`
+#### Answer (f) `[4]` :id=f-4
 
-Suggested allocation: up to 4 marks:
+Each of two distinct benefits earns one mark, with one further mark per benefit for explaining how it arises. Two names alone score at most 2/4.
 
-+ reduces data redundancy
-+ because data is stored once in a table
-+ improves consistency
-+ because updates only need to be made in one place
-+ allows relationships between tables using keys
-+ improves data integrity through constraints / referential integrity
-+ improves security using access rights
-+ easier to query related data
++ Reduced redundancy `[1]`. Instead of copying contact numbers into several booking files, store each once in `MEMBER` and link bookings by `MemberID` `[1]`.
++ Better integrity `[1]`. Enforce a foreign key so a booking cannot refer to a missing class `[1]`.
 
-Example answer:
-
-> A relational database reduces redundancy because member details can be stored once in the MEMBER table and linked to bookings using `MemberID`. This improves consistency because the member details only need to be updated in one place. It also improves integrity because foreign keys can enforce valid relationships between tables.
+Accept other justified benefits, such as better consistency because a single update avoids conflicting copies, or access control through database permissions.
 
 ---
 
-#### (g) `[2]`
+#### Answer (g) `[2]` :id=g-2
 
 + A data dictionary stores metadata such as table/field names, data types, keys, relationships and validation rules. `[1]`
 + A developer interface lets a developer enter SQL to define, query or maintain the database, or a query processor parses, checks, optimises and executes an SQL statement. `[1]`

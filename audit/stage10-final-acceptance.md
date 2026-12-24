@@ -33,3 +33,7 @@ Stage 9 rendered-browser acceptance passed in local Chrome/Playwright at 1440px 
 - Keep this as an uncommitted local review candidate until the user reviews the changes.
 - Before any publication, recheck the current official syllabus/update pages for the intended examination years, rerun the checks, and obtain explicit approval for the actual commit/push/deployment step.
 - Do not present the site as an official Cambridge publication or its original answers as official mark schemes.
+
+## Syllabus history
+
+The results above describe the 2026-09-24 review. Its 9618 syllabus source was 9618-SYL-2027-2029-V2, checked on 2026-09-21 with SHA-256 `c8a4c6d033c07c6d8025689abed5ef481d581c28bae640986d275303ed6c08bc`. Cambridge later replaced the file at the same URL. The [current source manifest](source-manifest.csv) records the Version 3 file checked on 2026-12-23. Its [change log](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=48) lists a web link update on page 43.

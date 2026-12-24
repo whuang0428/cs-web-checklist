@@ -50,7 +50,7 @@ In an exam, draw the standard shape rather than a rectangle containing the gate 
 
 ## Gate Functions and Truth Tables
 
-Sources: [0478/23 · October/November 2023 · Q6(a), Q6(b), Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_23.pdf#page=7); [0478/22 · May/June 2025 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_22.pdf#page=11); [0478/23 · May/June 2025 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_23.pdf#page=15); [0478/21 · October/November 2025 · Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_21.pdf#page=10).
+Sources: [0478/23 · October/November 2023 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_23.pdf#page=7); [0478/23 · October/November 2023 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_23.pdf#page=8); [0478/22 · May/June 2025 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_22.pdf#page=11); [0478/23 · May/June 2025 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s25_ms_23.pdf#page=15); [0478/21 · October/November 2025 · Q4(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w25_ms_21.pdf#page=10).
 
 
 ### NOT
@@ -189,7 +189,7 @@ Brackets preserve the grouping in the problem.
 
 ### Truth table to circuit
 
-Sources: [0478/23 · October/November 2023 · Q6(a), Q6(b), Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_23.pdf#page=7); [0478/21 · May/June 2024 · Q8(a), Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_21.pdf#page=12).
+Sources: [0478/23 · October/November 2023 · Q6(a), Q6(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_23.pdf#page=7); [0478/23 · October/November 2023 · Q6(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_w23_ms_23.pdf#page=8); [0478/21 · May/June 2024 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_21.pdf#page=12); [0478/21 · May/June 2024 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0478_s24_ms_21.pdf#page=13).
 
 **Syllabus-based method:** constructing a circuit from a truth table is required, but the steps below are a revision method rather than a quoted marking sequence. The related 2023 question identifies gates and completes their truth tables from descriptions; the 2024 question builds a circuit and truth table from an expression. Neither asks for a complete circuit from a supplied truth table.
 
@@ -280,7 +280,20 @@ The output cannot be 1 when `T = 0`, regardless of the other inputs.
 
 ## Worked Example 3 — Circuit to a Complete Truth Table
 
-Given:
+Read this gate diagram from left to right. The input `B` branches to both of the first two gates.
+
+```mermaid
+flowchart LR
+    A[A] --> N[NAND]
+    B[B] --> N
+    B --> R[NOR]
+    C[C] --> R
+    N -->|X| F[AND]
+    R -->|Y| F
+    F --> Q[Q]
+```
+
+Write the output of each gate before filling in the table.
 
 ```text
 X = A NAND B
@@ -352,9 +365,9 @@ Use technical terms as part of a complete statement: identify the component or m
 
 ## Common Confusions
 
-- [ ] I recognise the inversion circle on `NOT`, `NAND` and `NOR`.
-- [ ] I recognise the extra input-side curve on `XOR/EOR`.
-- [ ] I remember that `OR(1,1) = 1` but `XOR(1,1) = 0`.
+- [ ] I can identify the gates with an inverted output from their symbols.
+- [ ] I can distinguish the `OR` and `XOR/EOR` symbols.
+- [ ] I can name the input pair for which `OR` and `XOR` give different outputs.
 - [ ] I include all 4 or 8 input combinations.
 - [ ] I use intermediate columns in gate order.
 - [ ] I label every input, intermediate output and final output.
@@ -371,8 +384,8 @@ The worked calculations, process templates and scenario answers above model the 
 
 ## 10-Mark Quick Check
 
-1. State the output of `NOT` when its input is 0, `AND` and `NAND` when both inputs are 1, and `NOR` when both inputs are 0. **[4]**
-2. State the output of an `OR` gate and an `XOR` gate when both inputs are 1. **[2]**
+1. Give the two outputs of `NOT` for inputs 1 then 0. For each of `AND`, `NAND` and `NOR`, give the four outputs in input order `10, 00, 11, 01`. **[4]**
+2. Using the same four input pairs in that order, give the outputs of `OR` and of `XOR`. **[2]**
 3. State how the `NAND` symbol differs from the `AND` symbol, and how the `XOR` symbol differs from the `OR` symbol. **[2]**
 4. Write an expression for: “The lamp is on when switch A is on and switch B is not on.” **[2]**
 
@@ -380,8 +393,8 @@ The worked calculations, process templates and scenario answers above model the 
 
 ## Quick Check Answers
 
-1. `NOT(0) = 1`; `AND(1,1) = 1`; `NAND(1,1) = 0`; `NOR(0,0) = 1`. **[4]**
-2. `OR = 1`; `XOR = 0`. **[2]**
+1. `NOT: 01`, `AND: 0010`, `NAND: 1101`, `NOR: 0100`. One mark per complete sequence in the given order. **[4]**
+2. `OR: 1011` **[1]** and `XOR: 1001` **[1]**. Only the pair `11` gives different outputs. **[2]**
 3. `NAND` has an inversion circle at the output of an `AND` symbol; `XOR` has an extra curved line at the input side of an `OR` symbol. **[2]**
 4. `Lamp = A AND (NOT B)`. **[2]**
 
@@ -400,22 +413,23 @@ The worked calculations, process templates and scenario answers above model the 
    - write the Boolean expression for `Q` **[1]**
    - complete the truth table, including the intermediate column `X` **[3]**
 
-3. An alarm sounds when the door is open, `D = 1`, and either the system is armed, `A = 1`, or a manual test is active, `T = 1`.
+3. An alarm sounds when both the door is open (`D = 1`) and the system is armed (`A = 1`). A manual test (`T = 1`) must also sound the alarm even when the door is closed or the system is disarmed.
    - write the Boolean expression **[1]**
    - draw the circuit using standard gate symbols **[2]**
-   - complete the final output column for all eight input combinations **[3]**
+   - complete the final output column for all eight input combinations in `DAT` order **[2]**
+   - a faulty circuit requires the door to be open even for a manual test. In which two input rows does this change the output? **[1]**
 
 4. Use the following truth table:
 
    | A | B | C | Q |
    |---:|---:|---:|---:|
    | 0 | 0 | 0 | 0 |
-   | 0 | 0 | 1 | 0 |
+   | 0 | 0 | 1 | 1 |
    | 0 | 1 | 0 | 0 |
-   | 0 | 1 | 1 | 1 |
+   | 0 | 1 | 1 | 0 |
    | 1 | 0 | 0 | 0 |
-   | 1 | 0 | 1 | 1 |
-   | 1 | 1 | 0 | 0 |
+   | 1 | 0 | 1 | 0 |
+   | 1 | 1 | 0 | 1 |
    | 1 | 1 | 1 | 0 |
 
    - write a Boolean expression that reproduces the table without simplification **[3]**
@@ -444,9 +458,9 @@ The worked calculations, process templates and scenario answers above model the 
 
    Correct `X` column **[1]**; correct first and second halves of `Q` **[2]**. **[4]**
 
-3. `Alarm = D AND (A OR T)` **[1]**. Connect `A` and `T` to an `OR` gate, then connect its result and `D` to an `AND` gate **[2]**. In row order `DAT = 000` to `111`, the output column is `0, 0, 0, 0, 0, 1, 1, 1`; suggested allocation: one mark for rows with `D = 0` and two marks for the four rows with `D = 1` **[3]**. **[6]**
+3. `Alarm = (D AND A) OR T` **[1]**. Connect `D` and `A` to an AND gate **[1]** and its output and `T` to an OR gate **[1]**. In `DAT` order from 000 to 111 the two halves are `0, 1, 0, 1` **[1]** and `0, 1, 1, 1` **[1]**. The faulty output falls from 1 to 0 in rows `001` and `011` because the test is active with the door closed **[1]**. **[6]**
 
-4. `Q = ((NOT A) AND B AND C) OR (A AND (NOT B) AND C)` **[3]**. Suggested allocation: one mark for each correct row-condition and one for joining them with `OR`. For the circuit: invert `A` and `B` **[1]**; build both three-part conditions using pairs of two-input `AND` gates **[1]**; join the two results with an `OR` gate **[1]**. **[6]**
+4. The two rows giving 1 are `001` and `110`. The expression is `Q = ((NOT A) AND (NOT B) AND C) OR (A AND B AND (NOT C))`. Each correct row condition earns one mark **[2]** and combining them with OR earns one **[1]**. For the circuit, generate the inverses of A, B and C **[1]**. Build each condition with two successive two-input AND gates **[1]**. Join their outputs using OR **[1]**. **[6]**
 
 ---
 

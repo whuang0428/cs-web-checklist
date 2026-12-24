@@ -1,6 +1,6 @@
 # A2 9618 Chapter 19: Computational Thinking and Problem-Solving
 
-<div class="chapter-meta"><strong>A2 9618 · Papers 3–4</strong><span>9618 · 2027–2029 · Version 2</span></div>
+<div class="chapter-meta"><strong>A2 9618 · Papers 3–4</strong><span>9618 · 2027–2029 · Version 3</span></div>
 
 ## Official Syllabus Checklist
 
@@ -29,7 +29,7 @@ Revise: algorithm tracing and comparison; linear and binary search; bubble and i
 <span lang="zh-CN">操作规则和底层表示要分开解释。</span>
 
 - A stack is LIFO; a queue is FIFO.
-- A linked list uses data and pointer arrays with start and free-list pointers.
+- Each linked-list node holds data and a link to the next node. The array implementation below uses indexes as links, with separate heads for the active and free lists.
 - A binary search tree follows an ordering rule; a graph models items as vertices and connections as edges.
 
 **Exam cue:** explain both the operation and the pointer/index change.
@@ -68,7 +68,7 @@ Revise: algorithm tracing and comparison; linear and binary search; bubble and i
 
 ## Search and Sort Patterns
 
-Sources: [9618/32 · May/June 2024 · Q8(a), 8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=10); [9618/41 · October/November 2023 · Q2(c)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_41.pdf#page=18); [9618/31 · May/June 2024 · Q10(a), 10(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=12); [9618/43 · May/June 2025 · Q2(b), 2(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=20); [9618/42 · May/June 2024 · Q3(b)(i), 3(c)(i), 3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=38).
+Sources: [9618/32 · May/June 2024 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=10); [9618/32 · May/June 2024 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_32.pdf#page=11); [9618/41 · October/November 2023 · Q2(c)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_41.pdf#page=18); [9618/31 · May/June 2024 · Q10(a), 10(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_31.pdf#page=12); [9618/43 · May/June 2025 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=20); [9618/43 · May/June 2025 · Q2(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=26); [9618/42 · May/June 2024 · Q3(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=38); [9618/42 · May/June 2024 · Q3(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=43); [9618/42 · May/June 2024 · Q3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=47).
 
 Linear search compares each item in order. It has worst-case time `O(n)` and works without sorting. Binary search compares the middle item, discards half of a **sorted** range and repeats; its worst-case time is `O(log n)`.
 
@@ -157,15 +157,18 @@ PROCEDURE InsertionSort(BYREF Values : ARRAY[0:99] OF INTEGER, BYVAL High : INTE
 ENDPROCEDURE
 ```
 
+In Java, pass the number of stored items as `used` (the pseudocode's `High + 1`). For `[7, 3, 0, 0]` with two stored values, sort only indexes 0 and 1. The last two slots are spare capacity. Computing the midpoint from the distance between bounds avoids adding two large indexes.
+
 ```java
 import java.util.Arrays;
 
 class Ch19SearchSortDemo {
-    static int binarySearch(int[] values, int target) {
+    static int binarySearch(int[] values, int target, int used) {
+        if (used < 0 || used > values.length) throw new IllegalArgumentException("used");
         int low = 0;
-        int high = values.length - 1;
+        int high = used - 1;
         while (low <= high) {
-            int middle = (low + high) / 2;
+            int middle = low + (high - low) / 2;
             if (values[middle] == target) return middle;
             if (values[middle] < target) low = middle + 1;
             else high = middle - 1;
@@ -173,8 +176,9 @@ class Ch19SearchSortDemo {
         return -1;
     }
 
-    static void insertionSort(int[] values) {
-        for (int current = 1; current < values.length; current++) {
+    static void insertionSort(int[] values, int used) {
+        if (used < 0 || used > values.length) throw new IllegalArgumentException("used");
+        for (int current = 1; current < used; current++) {
             int item = values[current];
             int position = current - 1;
             while (position >= 0 && values[position] > item) {
@@ -187,9 +191,13 @@ class Ch19SearchSortDemo {
 
     public static void main(String[] args) {
         int[] values = {7, 3, 5, 2};
-        insertionSort(values);
+        insertionSort(values, values.length);
         if (!Arrays.equals(values, new int[]{2, 3, 5, 7})) throw new AssertionError();
-        if (binarySearch(values, 5) != 2) throw new AssertionError();
+        if (binarySearch(values, 5, values.length) != 2) throw new AssertionError();
+        int[] partial = {7, 3, 0, 0};
+        insertionSort(partial, 2);
+        if (!Arrays.equals(partial, new int[]{3, 7, 0, 0})) throw new AssertionError();
+        if (binarySearch(partial, 0, 2) != -1) throw new AssertionError();
     }
 }
 ```
@@ -212,7 +220,7 @@ The sorted prefix is `[3, 6, 10, 14]` and the next item is `8`: save `8`; shift 
 
 ## Abstract Data Types
 
-Sources: [9618/32 · May/June 2023 · Q11(a)(i), 11(a)(ii), 11(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=12); [9618/41 · October/November 2024 · Q3(a), 3(b), 3(c)(i), 3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=26); [9618/31 · October/November 2023 · Q10(a), 10(b), 10(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_31.pdf#page=8); [9618/31 · May/June 2023 · Q11(a), 11(b), 11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=8); [9618/42 · October/November 2024 · Q2(a), 2(b), 2(c), 2(d), 2(f)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=18). Pointer initial values are implementation-specific, not universal definitions.
+Sources: [9618/32 · May/June 2023 · Q11(a)(i), 11(a)(ii), 11(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_32.pdf#page=12); [9618/41 · October/November 2024 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=26); [9618/41 · October/November 2024 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=28); [9618/41 · October/November 2024 · Q3(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=31); [9618/41 · October/November 2024 · Q3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=33); [9618/31 · October/November 2023 · Q10(a), 10(b), 10(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_31.pdf#page=8); [9618/31 · May/June 2023 · Q11(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=8); [9618/31 · May/June 2023 · Q11(b), 11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=9); [9618/42 · October/November 2024 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=18); [9618/42 · October/November 2024 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=19); [9618/42 · October/November 2024 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=20); [9618/42 · October/November 2024 · Q2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=22); [9618/42 · October/November 2024 · Q2(f)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=26). Pointer initial values are implementation-specific, not universal definitions.
 
 An ADT defines permitted operations independently of its representation. A stack removes the most recently inserted item; a queue removes the earliest remaining item. Before updating an array implementation, check the full/empty condition and follow the question’s pointer convention: some top/tail pointers identify the last occupied slot, while others identify the next free slot. A circular queue also wraps at the array boundary.
 
@@ -226,9 +234,9 @@ An ADT defines permitted operations independently of its representation. A stack
 
 ### Required operations in pseudocode
 
-Sources: [9618/41 · October/November 2024 · Q3(a), 3(b), 3(c)(i), 3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=26); [9618/42 · October/November 2024 · Q2(a), 2(b), 2(c), 2(d), 2(f)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=18); [9618/43 · May/June 2025 · Q3(b)(i), 3(b)(ii), 3(b)(iii), 3(b)(iv)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=36); [9618/41 · May/June 2025 · Q1(a), 1(b), 1(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=7); [9618/41 · May/June 2025 · Q3(c)(i), 3(c)(iii), 3(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=35); [9618/31 · October/November 2024 · Q11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=17).
+Sources: [9618/41 · October/November 2024 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=26); [9618/41 · October/November 2024 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=28); [9618/41 · October/November 2024 · Q3(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=31); [9618/41 · October/November 2024 · Q3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=33); [9618/42 · October/November 2024 · Q2(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=18); [9618/42 · October/November 2024 · Q2(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=19); [9618/42 · October/November 2024 · Q2(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=20); [9618/42 · October/November 2024 · Q2(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=22); [9618/42 · October/November 2024 · Q2(f)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_42.pdf#page=26); [9618/43 · May/June 2025 · Q3(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=36); [9618/43 · May/June 2025 · Q3(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=37); [9618/43 · May/June 2025 · Q3(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=38); [9618/43 · May/June 2025 · Q3(b)(iv)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=40); [9618/41 · May/June 2025 · Q1(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=7); [9618/41 · May/June 2025 · Q1(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=9); [9618/41 · May/June 2025 · Q1(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=13); [9618/41 · May/June 2025 · Q3(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=35); [9618/41 · May/June 2025 · Q3(c)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=37); [9618/41 · May/June 2025 · Q3(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=40); [9618/31 · October/November 2024 · Q11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=17).
 
-These templates expose the boundary checks and pointer/index changes that an ADT trace must show. Here the payload is an integer, `MaxIndex=9`, `Capacity=10`, and the arrays use indexes 0–9. Initially `Top=-1`, `Front=0`, `Rear=9` and `Count=0`. The complete construction tasks below require the declarations and success contracts as well.
+These templates expose the boundary checks and pointer/index changes that an ADT trace must show. Here the payload is an integer, `MaxIndex=9`, `Capacity=10`, and the arrays use indexes 0–9. Initially `Top=-1`, `Front=0`, `Rear=9` and `Count=0`. The construction tasks below use different pointer conventions. Check the stated meaning of each index before deciding when to move it.
 
 ```text
 PROCEDURE Push(Item : INTEGER)
@@ -347,9 +355,11 @@ ENDFUNCTION
 
 ### Dictionary ADT
 
-Sources: [9618/41 · October/November 2025 · Q3(c), 3(d), 3(f) MS](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=28) ([QP](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_qp_41.pdf#page=10)); [9618/31 · May/June 2023 · Q3(b) MS](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=4) ([QP](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_qp_31.pdf#page=4)). Related questions assess keyed storage and retrieval, hashing and collision handling in a hash table or random file. Dictionary ADT terminology, deletion and tombstones are not assessed in these parts.
+Sources: [9618/41 · October/November 2025 · Q3(c) MS](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=28); [9618/41 · October/November 2025 · Q3(d) MS](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=29) ([QP Q3(c), Q3(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_qp_41.pdf#page=10)); [9618/41 · October/November 2025 · Q3(f) MS](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_41.pdf#page=33) ([QP Q3(f)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_qp_41.pdf#page=11)); [9618/31 · May/June 2023 · Q3(b) MS](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=4) ([QP](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_qp_31.pdf#page=4)). Related questions assess keyed storage and retrieval, hashing and collision handling in a hash table or random file. Dictionary ADT terminology, deletion and tombstones are not assessed in these parts.
 
 A dictionary stores **key–value pairs** and supports `insert(key, value)`, `find(key)` and `delete(key)`. Keys are unique even when values repeat. It may be represented by parallel key/value arrays, a binary search tree, or a hash table. With open-address hashing, insertion and search must use the same probe sequence; deletion uses a tombstone rather than an empty slot so later colliding keys remain reachable.
+
+Here `Capacity` is positive and `NOT_FOUND` is a reserved value of `ValueType` that cannot be stored. If all values are valid data, return a separate success flag alongside the value.
 
 ```text
 FUNCTION DictionaryFind(TargetKey : KeyType) RETURNS ValueType
@@ -371,9 +381,9 @@ ENDFUNCTION
 
 ### ArrayLinkedList
 
-Sources: [9618/41 · October/November 2024 · Q3(a), 3(b), 3(c)(i), 3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=26); [9618/32 · October/November 2023 · Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_32.pdf#page=7).
+Sources: [9618/41 · October/November 2024 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=26); [9618/41 · October/November 2024 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=28); [9618/41 · October/November 2024 · Q3(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=31); [9618/41 · October/November 2024 · Q3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_41.pdf#page=33); [9618/32 · October/November 2023 · Q9(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w23_ms_32.pdf#page=7).
 
-`StartPointer` identifies the first live node. `FreeListPointer` identifies the first unused node. Deleting a node must return it to the free list.
+`StartPointer` identifies the first live node. `FreeListPointer` identifies the first unused node. Deleting a node must return it to the free list. This example requires positive capacity and rejects null strings before allocating a node.
 
 ```java
 class Ch19ArrayLinkedListDemo {
@@ -384,15 +394,16 @@ class Ch19ArrayLinkedListDemo {
         private int freeListPointer;
 
         ArrayLinkedList(int capacity) {
+            if (capacity <= 0) throw new IllegalArgumentException("capacity");
             data = new String[capacity];
             next = new int[capacity];
             for (int i = 0; i < capacity - 1; i++) next[i] = i + 1;
-            if (capacity > 0) next[capacity - 1] = -1;
-            freeListPointer = capacity == 0 ? -1 : 0;
+            next[capacity - 1] = -1;
+            freeListPointer = 0;
         }
 
         boolean insertFront(String value) {
-            if (freeListPointer == -1) return false;
+            if (value == null || freeListPointer == -1) return false;
             int node = freeListPointer;
             freeListPointer = next[node];
             data[node] = value;
@@ -428,7 +439,8 @@ class Ch19ArrayLinkedListDemo {
 
     public static void main(String[] args) {
         ArrayLinkedList list = new ArrayLinkedList(2);
-        if (!list.insertFront("A") || !list.insertFront("B")) throw new AssertionError();
+        if (!list.insertFront("A") || list.insertFront(null)) throw new AssertionError();
+        if (list.find("A") == -1 || !list.insertFront("B")) throw new AssertionError();
         if (list.insertFront("C") || !list.delete("A")) throw new AssertionError();
         if (!list.insertFront("C") || list.find("C") == -1) throw new AssertionError();
     }
@@ -470,7 +482,7 @@ If `StartPointer = 2` and the live chain is `2 → 5 → 1 → -1`, deleting nod
 
 ## Trees and Graphs
 
-Sources: [9618/32 · October/November 2024 · Q11(a), 11(b), 11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=13); [9618/31 · October/November 2024 · Q11(a), 11(b), 11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=15); [9618/41 · May/June 2025 · Q3(a)(i), 3(c)(i), 3(c)(iii), 3(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=30); [9618/42 · May/June 2024 · Q2(a)(i), 2(b)(i), 2(b)(ii), 2(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=21); [9618/42 · October/November 2025 · Q3(a), 3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_42.pdf#page=27); [9618/32 · May/June 2025 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=7).
+Sources: [9618/32 · October/November 2024 · Q11(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=13); [9618/32 · October/November 2024 · Q11(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=14); [9618/32 · October/November 2024 · Q11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_32.pdf#page=15); [9618/31 · October/November 2024 · Q11(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=15); [9618/31 · October/November 2024 · Q11(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=16); [9618/31 · October/November 2024 · Q11(c)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w24_ms_31.pdf#page=17); [9618/41 · May/June 2025 · Q3(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=30); [9618/41 · May/June 2025 · Q3(c)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=35); [9618/41 · May/June 2025 · Q3(c)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=37); [9618/41 · May/June 2025 · Q3(d)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_41.pdf#page=40); [9618/42 · May/June 2024 · Q2(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=21); [9618/42 · May/June 2024 · Q2(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=27); [9618/42 · May/June 2024 · Q2(b)(ii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=29); [9618/42 · May/June 2024 · Q2(b)(iii)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=33); [9618/42 · October/November 2025 · Q3(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_42.pdf#page=27); [9618/42 · October/November 2025 · Q3(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_42.pdf#page=29); [9618/32 · May/June 2025 · Q6(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_32.pdf#page=7).
 
 A **BinarySearchTree** stores smaller keys to the left and larger keys to the right. Begin a search at the root, compare the target with the node data and follow the corresponding pointer until found or null. In-order traversal visits the left subtree, node and right subtree to produce ascending keys. Use the question’s null-pointer value and draw pointers from the correct left/right field.
 
@@ -528,7 +540,7 @@ Space complexity describes how memory use grows with input size. **Auxiliary spa
 
 ## Recursion
 
-Sources: [9618/31 · May/June 2023 · Q12(a), 12(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=9); [9618/42 · May/June 2024 · Q3(b)(i), 3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=38); [9618/43 · May/June 2025 · Q2(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=26); [9618/43 · October/November 2025 · Q3(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=32); [9618/33 · May/June 2025 · Q13](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=16); [9618/32 · October/November 2025 · Q12(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=17); [9618/33 · October/November 2025 · Q11](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_33.pdf#page=13).
+Sources: [9618/31 · May/June 2023 · Q12(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=9); [9618/31 · May/June 2023 · Q12(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_31.pdf#page=10); [9618/42 · May/June 2024 · Q3(b)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=38); [9618/42 · May/June 2024 · Q3(d)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_ms_42.pdf#page=47); [9618/43 · May/June 2025 · Q2(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_43.pdf#page=26); [9618/43 · October/November 2025 · Q3(a)(i)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_43.pdf#page=32); [9618/33 · May/June 2025 · Q13](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_33.pdf#page=16); [9618/32 · October/November 2025 · Q12(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_32.pdf#page=17); [9618/33 · October/November 2025 · Q11](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_33.pdf#page=13).
 
 Recursion is suitable when a problem is naturally defined in smaller versions of itself, such as tree traversal, divide-and-conquer search, directory traversal or processing a recursively defined grammar. Prefer iteration when a simple loop expresses the task clearly and deep recursion could exhaust stack memory.
 
@@ -537,19 +549,53 @@ At each recursive call, the compiler/runtime creates a **stack frame** containin
 ```java
 class Ch19RecursionDemo {
     static long factorial(int value) {
-        if (value < 0) throw new IllegalArgumentException("negative value");
+        if (value < 0 || value > 20) throw new IllegalArgumentException("expected 0 to 20");
         if (value <= 1) return 1;
         return value * factorial(value - 1);
     }
     public static void main(String[] args) {
-        if (factorial(5) != 120) throw new AssertionError();
+        if (factorial(0) != 1 || factorial(5) != 120
+                || factorial(20) != 2432902008176640000L) throw new AssertionError();
+        for (int invalid : new int[]{-1, 21}) {
+            try { factorial(invalid); throw new AssertionError("accepted " + invalid); }
+            catch (IllegalArgumentException expected) { System.out.println("Rejected " + invalid); }
+        }
     }
 }
 ```
 
+The largest factorial that fits in a Java `long` is `20!`. Reject larger inputs before multiplying so the result cannot silently wrap around.
+
 ## Worked Example 4 — Calls and Unwinding
 
 For `factorial(4)` the calls descend as `4 → 3 → 2 → 1`. The base case returns `1`. Unwinding gives `2`, then `6`, then `24`. The base case prevents infinite recursion; the reducing parameter makes that case reachable.
+
+## Recursion Transfer Drill
+
+For a non-negative integer `n` up to 50, a score is `n + 1` when `n < 2`. Otherwise it is `n` plus the score for `n - 2`.
+
+1. Write a recursive Java method `score(int n)`. Explain which call is recursive and why it must terminate. **[3]**
+2. Trace `score(7)`. Record each argument on entry and each value returned, in execution order. **[3]**
+3. Compare counting the nodes of a branching tree with adding the values of a long array. Justify using recursion for one and a loop for the other. **[2]**
+
+### Recursion Transfer Drill Answers
+
+1. Correct base case **[1]** and recursive sum **[1]**. The method calls itself with an argument two smaller, so a valid input reaches 0 or 1 **[1]**.
+
+```java
+class ScoreTrace {
+    static int score(int n) {
+        if (n < 2) return n + 1;
+        return n + score(n - 2);
+    }
+    public static void main(String[] args) {
+        if (score(0) != 1 || score(7) != 17 || score(50) != 651) throw new AssertionError();
+    }
+}
+```
+
+2. Enter with `7 → 5 → 3 → 1` **[1]**. The base call returns `2` **[1]**. Resume the suspended calls in reverse order, returning `3 + 2 = 5`, `5 + 5 = 10`, `7 + 10 = 17` **[1]**.
+3. Each subtree is a smaller instance of the same counting problem, so recursive calls express the branches directly **[1]**. A loop can scan an array with a running total in constant extra space, avoiding a stack frame per item **[1]**.
 
 ## Algorithm Construction Drill
 
@@ -557,8 +603,8 @@ Write complete algorithms before opening the answers. `-1` is the null index. Un
 
 - Linked list: integer `Data[0:9]`, `NextPointer[0:9]`, `Start` and `Free`. The active list is in ascending order with unique values. Free nodes form a second chain using `NextPointer`; together both chains contain all ten positions.
 - Binary search tree: records `Tree[0:9]`, each with integer `Key`, `Left`, `Right`; `Root` identifies the root. Keys are unique.
-- Stack: integer `Stack[0:9]`; `Top=-1` when empty.
-- Circular queue: integer `Queue[0:9]`; initially `Front=0`, `Rear=9`, `Count=0`. `Rear` denotes the most recently occupied position.
+- Stack: integer `Stack[0:9]`. Here `Top` counts occupied slots and points to the next free slot when space remains. Initially `Top=0`.
+- Circular queue: integer `Queue[0:9]`. Each index moves **downwards**, wrapping from 0 to 9. `Front` is the next removal position and `Rear` is the next insertion position. Initially `Front=0`, `Rear=0` and `Count=0`.
 
 1. Write `FindList(Target : INTEGER) RETURNS INTEGER`, returning the matching node index or −1. **[5]**
 2. Write `InsertList(BYVAL Item : INTEGER, BYREF Success : BOOLEAN)`. Preserve sorted order and allocate from the free list. Assume `Item` is absent. **[8]**
@@ -672,36 +718,36 @@ FUNCTION FindTree(Target : INTEGER) RETURNS INTEGER
 ENDFUNCTION
 ```
 
-5. Push: full detection **[1]**, advances top **[1]**, stores item **[1]**, success contract **[1]**. Pop: empty detection **[1]**, reads current top **[1]**, reduces top **[1]**, success contract **[1]**.
+5. Push: full at 10 **[1]**, stores at the original next free position **[1]**, increases `Top` by one on success **[1]**, success contract **[1]**. Pop: empty at zero **[1]**, decreases `Top` by one on success **[1]**, returns the item from the original last occupied slot **[1]**, success contract **[1]**. Accept equivalent safe orders. For example, read `Stack[Top - 1]` before decrementing or `Stack[Top]` after decrementing.
 
 ```text
 PROCEDURE Push(BYVAL Item : INTEGER, BYREF Success : BOOLEAN)
     Success <- FALSE
-    IF Top < 9 THEN
-        Top <- Top + 1
+    IF Top < 10 THEN
         Stack[Top] <- Item
+        Top <- Top + 1
         Success <- TRUE
     ENDIF
 ENDPROCEDURE
 
 PROCEDURE Pop(BYREF Item : INTEGER, BYREF Success : BOOLEAN)
     Success <- FALSE
-    IF Top <> -1 THEN
-        Item <- Stack[Top]
+    IF Top > 0 THEN
         Top <- Top - 1
+        Item <- Stack[Top]
         Success <- TRUE
     ENDIF
 ENDPROCEDURE
 ```
 
-6. Enqueue: full detection/success contract **[1]**, wraps rear **[1]**, stores item **[1]**, increments count **[1]**. Dequeue: empty detection/success contract **[1]**, retrieves front **[1]**, wraps front **[1]**, decrements count **[1]**. On failure, the caller must not use `Item` as a returned result.
+6. Enqueue: full detection/success contract **[1]**, stores at the current rear **[1]**, wraps rear downwards **[1]**, increments count **[1]**. Dequeue: empty detection/success contract **[1]**, retrieves front **[1]**, wraps front downwards **[1]**, decrements count **[1]**. On failure, the caller must not use `Item` as a returned result.
 
 ```text
 PROCEDURE Enqueue(BYVAL Item : INTEGER, BYREF Success : BOOLEAN)
     Success <- FALSE
     IF Count < 10 THEN
-        Rear <- (Rear + 1) MOD 10
         Queue[Rear] <- Item
+        Rear <- (Rear + 9) MOD 10
         Count <- Count + 1
         Success <- TRUE
     ENDIF
@@ -711,14 +757,14 @@ PROCEDURE Dequeue(BYREF Item : INTEGER, BYREF Success : BOOLEAN)
     Success <- FALSE
     IF Count > 0 THEN
         Item <- Queue[Front]
-        Front <- (Front + 1) MOD 10
+        Front <- (Front + 9) MOD 10
         Count <- Count - 1
         Success <- TRUE
     ENDIF
 ENDPROCEDURE
 ```
 
-Check the linked-list algorithms with an empty list, insertions before/between/after existing nodes, a full array, deletion of every position and an absent target. After each successful deletion, a later insertion must be able to reuse the released position. For a queue, fill ten slots, remove two, enqueue two, then verify FIFO order across the wrap. For a tree, check empty, root, both branches and absent targets. Use the Java ADT examples to compare behaviour, and the two Paper 3 sets to practise complete algorithms under time pressure.
+Check the linked-list algorithms with an empty list, insertions before/between/after existing nodes, a full array, deletion of every position and an absent target. After each successful deletion, a later insertion must be able to reuse the released position. For this queue, the first two writes use slots 0 and 9. Fill all ten slots, remove two, enqueue two, then verify FIFO order across the wrap. For a tree, check empty, root, both branches and absent targets. Use the Java ADT examples to compare behaviour, and the two Paper 3 sets to practise complete algorithms under time pressure.
 
 ## Search and Sort Trace Drill
 
@@ -783,7 +829,7 @@ An inventory program needs searching, sorting and several ADTs. Answer in pseudo
 1. Write the essential comparison/update steps for:
    - **(a)** a linear search and a binary search, including the binary-search precondition **[2]**
    - **(b)** bubble sort and insertion sort **[2]**
-2. For array or linked implementations, write the essential state changes for:
+2. For array or linked implementations, write the essential state changes below. For the stack and queue, use the conventions under Required operations in pseudocode or state a consistent alternative.
    - **(a)** push and pop on a stack **[2]**
    - **(b)** enqueue and dequeue on a circular queue **[2]**
    - **(c)** find, insert and delete on a linked list **[3]**
@@ -804,7 +850,7 @@ An inventory program needs searching, sorting and several ADTs. Answer in pseudo
    **(b)** Bubble sort compares and swaps adjacent out-of-order items over repeated passes **[1]**; insertion sort saves the next item, shifts larger prefix items and inserts into the gap **[1]**. **[2]**
 2. **(a)** Push checks full, increments `Top` and stores; pop checks empty, returns the top item and decrements `Top` **[2]**.
 
-   **(b)** Enqueue advances `Rear` modulo capacity and increments `Count`; dequeue reads at `Front`, advances it modulo capacity and decrements `Count`, with full/empty checks **[2]**.
+   **(b)** If not full, advance `Rear` modulo capacity, store `Item` in `Queue[Rear]` and increment `Count` **[1]**. If not empty, read at `Front`, advance it modulo capacity and decrement `Count` **[1]**. **[2]**
 
    **(c)** Find follows `NextPointer` until match/null **[1]**; insertion takes a free node and reconnects it into the live chain **[1]**; deletion bypasses the target and returns its node to the free list **[1]**. **[3]**
 

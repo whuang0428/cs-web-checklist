@@ -37,10 +37,17 @@
     var focusMain = function (event) {
       var link = event.target.closest && event.target.closest('.skip-link');
       if (!link) return;
-      var main = document.getElementById('main-content');
+      // Docsify hides main on the cover. On course pages main also contains
+      // the menu and sidebar, so skip straight to the article instead.
+      var main = document.querySelector('.cover.show .cover-course-action') ||
+        document.querySelector('article.markdown-section');
       if (!main) return;
       event.preventDefault();
       event.stopImmediatePropagation();
+      if (main.tagName === 'ARTICLE') {
+        main.tabIndex = -1;
+        if (narrowScreen.matches) document.body.classList.remove('close');
+      }
       main.scrollIntoView({ block: 'start' });
       window.setTimeout(function () { main.focus(); }, 0);
     };
@@ -54,6 +61,7 @@
   function isAnswerHeading(heading) {
     var text = heading.textContent.trim().toLowerCase();
     return text.indexOf('quick check answers') !== -1 ||
+      text.indexOf('indicative marking points') !== -1 ||
       text.indexOf('practice mark scheme') !== -1 ||
       text.endsWith(' drill answers') ||
       text === 'file-operation check answers' ||
@@ -61,37 +69,112 @@
       text.indexOf('model answers') !== -1;
   }
 
-  function foldAnswers() {
-    var section = document.querySelector('.markdown-section');
-    if (!section) return;
+  // Drill answers may contain extra headings. Only the next teaching unit
+  // ends the disclosure, even when a worked example is inserted by mistake.
+  function endsDrill(heading, next) {
+    var title = next.textContent.trim();
+    return title.endsWith(' Drill') ||
+      ['Required Ideas and Exam Language', 'Key exam terms', 'Java Testing Workshop',
+        'Stepwise Refinement', 'Maintainable Programs', 'Efficient Pseudocode'].includes(title) ||
+      (heading.textContent.trim() === 'Addressing Transfer Drill Answers' &&
+        title === 'Worked Example 1 — Addressing and Memory Trace');
+  }
 
+  // Use the same section boundaries as the Markdown checker. An unexpected
+  // heading (including a Setext heading) may still be part of the solution.
+  function endsAnswer(heading, next) {
+    var title = next.textContent.trim();
+    var current = heading.textContent.trim();
+    // The search index preserves heading order and titles but omits levels.
+    if (!next.tagName || next.tagName === 'H2') {
+      if (current === 'Quick Check Answers') return title === '20-Mark Exam Practice';
+      if (['Final Revision Checklist', 'Topic Review Checklist', 'Final Check', 'Result Review'].includes(title)) return true;
+    }
+    var question = current.match(/^Question (\d+)\b/);
+    var following = title.match(/^Question (\d+)\b/);
+    if (question && following && (!next.tagName || next.tagName === 'H3')) {
+      return Number(following[1]) === Number(question[1]) + 1;
+    }
+    return (current.startsWith('Serial transmission') && title.startsWith('Parallel transmission')) ||
+      (current.startsWith('Parallel transmission') && title.startsWith('2.1.5 '));
+  }
+
+  // Only the label and possible mark allocation belong in a closed disclosure.
+  function answerCaption(heading) {
+    var text = heading.textContent.trim();
+    var label = text.match(/^(?:(?:Question \d+ |(?:20 Marks )?Practice |(?:Serial|Parallel) transmission — )?Indicative Marking Points|Quick Check Answers|File-operation check answers|[a-z /-]+? drill answers)(?: \[\d+\])?/i);
+    return label ? label[0] : 'Answers';
+  }
+
+  function foldAnswers(section) {
     Array.from(section.querySelectorAll('h2, h3, h4')).forEach(function (heading) {
       if (!isAnswerHeading(heading) || heading.closest('details')) return;
 
-      var level = Number(heading.tagName.substring(1));
+      // Drill solutions run to the next H2. A stray H3/H4 must not expose the
+      // rest of a solution in the reading view or a student's printout.
+      var drill = /(?: drill|file-operation check) answers$/i.test(heading.textContent.trim());
+      var level = drill ? 2 : headingLevel(heading);
       var details = document.createElement('details');
       details.className = 'answer-disclosure';
       var summary = document.createElement('summary');
-      summary.textContent = heading.textContent.trim();
-      summary.addEventListener('keydown', function (event) {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        details.open = !details.open;
-      });
+      summary.textContent = answerCaption(heading);
       details.appendChild(summary);
-      heading.parentNode.insertBefore(details, heading);
 
+      // Docsify can wrap a stand-alone legacy span in a paragraph.
+      var previous = heading.previousElementSibling;
+      var alias = '.legacy-anchor[id*="mark-scheme"]';
+      if (previous && (previous.matches(alias) || previous.querySelector(alias)) &&
+          !previous.textContent.trim()) {
+        details.appendChild(previous);
+      }
+      heading.classList.add('answer-heading');
+      heading.parentNode.insertBefore(details, heading);
       var node = heading;
       while (node) {
-        if (node !== heading && node.matches && node.matches('h2, h3, h4')) {
-          var nextLevel = Number(node.tagName.substring(1));
-          if (nextLevel <= level) break;
+        if (node !== heading && node.nodeType === 1) {
+          if (node.matches('.docsify-pagination-container')) break;
+          if (node.matches('h1, h2, h3, h4, h5, h6') && headingLevel(node) <= level &&
+              (drill ? endsDrill(heading, node) : endsAnswer(heading, node))) break;
         }
         var next = node.nextSibling;
         details.appendChild(node);
         node = next;
       }
     });
+  }
+
+  function preparePracticePrinting(section, contents) {
+    if (!section.querySelector('.answer-disclosure')) return;
+    var controls = document.createElement('div');
+    controls.className = 'practice-print';
+    var student = document.createElement('button');
+    student.type = 'button';
+    student.textContent = 'Print without answers';
+    student.addEventListener('click', function () { window.print(); });
+
+    var answers = document.createElement('button');
+    answers.type = 'button';
+    answers.textContent = 'Print with answers';
+    answers.addEventListener('click', function () {
+      // Only this print job may reveal answers. Preserve the reader's open sections.
+      function includeAnswers() {
+        var closed = section.querySelectorAll('.answer-disclosure:not([open])');
+        section.classList.add('print-with-answers');
+        closed.forEach(function (item) { item.open = true; });
+        window.addEventListener('afterprint', function () {
+          section.classList.remove('print-with-answers');
+          closed.forEach(function (item) { item.open = false; });
+        }, { once: true });
+      }
+      window.addEventListener('beforeprint', includeAnswers, { once: true });
+      try {
+        window.print();
+      } finally {
+        window.removeEventListener('beforeprint', includeAnswers);
+      }
+    });
+    controls.append(student, answers);
+    contents.after(controls);
   }
 
   function headingLevel(heading) {
@@ -106,8 +189,12 @@
       if (parent.tagName === 'DETAILS') parent.open = true;
       parent = parent.parentElement;
     }
-    // Answer headings are visually replaced by their disclosure summary.
-    var destination = isAnswerHeading(target) && target.closest('.answer-disclosure') ?
+    // Grouped solutions retain their own question headings inside the disclosure.
+    if (target.matches('.legacy-anchor') && target.closest('.answer-disclosure')) {
+      var marker = target.parentElement.tagName === 'P' ? target.parentElement : target;
+      target = marker.nextElementSibling || target;
+    }
+    var destination = target.matches('.answer-heading') ?
       target.closest('.answer-disclosure').querySelector('summary') : target;
     destination.scrollIntoView({ block: 'start' });
     if (focus) {
@@ -117,6 +204,57 @@
       destination.focus({ preventScroll: true });
     }
   }
+
+  var pendingSearch = '';
+  var narrowScreen = window.matchMedia('(max-width: 768px)');
+
+  // Tab and Shift+Tab can leave the drawer without activating a link.
+  document.addEventListener('focusin', function (event) {
+    if (narrowScreen.matches && event.target.closest('.markdown-section, .skip-link')) {
+      document.body.classList.remove('close');
+    }
+  });
+
+  narrowScreen.addEventListener('change', function () {
+    // Reset the theme's inverted drawer state when switching layouts.
+    document.body.classList.remove('close');
+    var menu = document.querySelector('.sidebar-toggle');
+    if (menu && narrowScreen.matches && document.activeElement.closest('.sidebar')) {
+      menu.focus({ preventScroll: true });
+    }
+  });
+
+  function focusSearchResult() {
+    if (!pendingSearch || pendingSearch !== window.location.hash) return;
+    var id = new URLSearchParams(pendingSearch.split('?')[1]).get('id');
+    pendingSearch = '';
+    if (id && document.getElementById(id)) {
+      revealContentAnchor(id, true);
+    } else {
+      document.getElementById('main-content').focus({ preventScroll: true });
+    }
+  }
+
+  function selectSearchResult(event) {
+    var link = event.target.closest('a[href^="#/"]');
+    if (!link || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Move focus on both layouts, but only dismiss the mobile drawer.
+    if (narrowScreen.matches) document.body.classList.remove('close');
+    pendingSearch = link.hash;
+    if (pendingSearch.split('?')[0] === window.location.hash.split('?')[0]) {
+      // Selecting the same heading again need not trigger a route change.
+      window.setTimeout(focusSearchResult, 0);
+    }
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !narrowScreen.matches || event.defaultPrevented) return;
+    var menu = document.querySelector('.sidebar-toggle');
+    if (!menu || !event.target.closest('.sidebar, .markdown-section, #main-content')) return;
+    document.body.classList.remove('close');
+    menu.focus({ preventScroll: true });
+  });
 
   function restoreContentAnchor() {
     var query = window.location.hash.split('?')[1];
@@ -146,7 +284,8 @@
     headings.forEach(function (heading) {
       var item = document.createElement('li');
       var link = document.createElement('a');
-      link.textContent = heading.textContent.trim();
+      link.textContent = isAnswerHeading(heading) ? answerCaption(heading) :
+        heading.closest('.answer-disclosure') ? 'Answer section' : heading.textContent.trim();
       link.href = window.location.hash.split('?')[0] + '?id=' + encodeURIComponent(heading.id);
       link.addEventListener('click', function () {
         window.setTimeout(function () { revealContentAnchor(heading.id, true); }, 0);
@@ -159,7 +298,10 @@
     var metadata = section.querySelector('.chapter-meta');
     var title = section.querySelector('h1');
     var preceding = metadata || title;
-    if (preceding) preceding.after(details);
+    if (preceding) {
+      preceding.after(details);
+      preparePracticePrinting(section, details);
+    }
   }
 
   window.addEventListener('hashchange', function () {
@@ -243,7 +385,7 @@
     if (!anchorId) return;
 
     var target = document.getElementById(anchorId);
-    if (!target) return;
+    if (!target || target.closest('.answer-disclosure')) return;
     if (!target.classList.contains('legacy-anchor') && !isOverviewHeading(target)) return;
 
     window.setTimeout(function () {
@@ -416,23 +558,102 @@
     }
   }
 
+  // Docsify 4 indexes each heading separately. Recover the answer boundaries
+  // once, so a stray unlabelled subheading on another page cannot show a hint.
+  var indexedAnswers;
+  function inIndexedAnswer(href) {
+    if (!indexedAnswers) {
+      var index;
+      try {
+        index = JSON.parse(localStorage.getItem('docsify.search.index/' + window.$docsify.search.namespace));
+      } catch (error) {
+        return false;
+      }
+      if (!index) return false;
+      indexedAnswers = new Set();
+      Object.values(index).forEach(function (page) {
+        var start;
+        Object.values(page).forEach(function (entry) {
+          var heading = { textContent: entry.title || '' };
+          if (isAnswerHeading(heading)) {
+            start = heading;
+          } else if (start) {
+            var drill = /(?: drill|file-operation check) answers$/i.test(start.textContent);
+            if (drill ? endsDrill(start, heading) : endsAnswer(start, heading)) {
+              start = null;
+            } else {
+              indexedAnswers.add(entry.slug);
+            }
+          }
+        });
+      });
+    }
+    return indexedAnswers.has(href);
+  }
+
   function decorateSearchResults() {
     document.querySelectorAll('.matching-post').forEach(function (result) {
+      var link = result.querySelector('a');
+      var href = link ? link.getAttribute('href') || '' : '';
+      // Docsify 4 also indexes the root README when paths omits it. Only
+      // the cover is rendered there, so its README anchors cannot receive focus.
+      if (href.split('?')[0] === '#/') {
+        var panel = result.parentElement;
+        result.remove();
+        if (!panel.children.length) {
+          var empty = document.createElement('p');
+          empty.className = 'empty';
+          empty.textContent = window.$docsify.search.noData;
+          panel.appendChild(empty);
+        }
+        return;
+      }
+      if (result.querySelector('.search-course-label')) return;
+      var title = link && link.querySelector('h2');
+      // The label and live DOM are also available while indexing is in progress.
+      var answer = title && isAnswerHeading(title);
+      var id = new URLSearchParams(href.split('?')[1]).get('id');
+      var current = href.split('?')[0] === window.location.hash.split('?')[0];
+      var target = current && id && document.getElementById(id);
+      var subpart = (title && /^Answer \([a-z]\)/i.test(title.textContent.trim())) ||
+        (target ? target.closest('.answer-disclosure') : inIndexedAnswer(href));
+      if (answer) title.textContent = answerCaption(title);
+      if (title && subpart && !answer) {
+        // A search hit's heading can itself contain the solution.
+        var part = title.textContent.trim().match(/^Answer \([a-z]\)/i);
+        var chapter = href.match(/\/chapter-(\d+)/);
+        title.textContent = (chapter ? 'Chapter ' + chapter[1] + ' · ' : '') +
+          (part ? part[0] : 'Answer');
+      }
       result.querySelectorAll('p').forEach(function (excerpt) {
-        if (excerpt.dataset.searchExcerptCleaned) return;
+        if (answer || subpart) {
+          excerpt.textContent = answer ? 'Open to view answers' : 'Open to view this part';
+          return;
+        }
 
         var rawText = excerpt.textContent || '';
+        // A heading-only question can pick up the following legacy anchor
+        // as its body. The heading always contains the actual prompt.
+        var prompt = title && title.textContent.trim().match(/^(\([a-z]\))\s+(.+)/i);
+        if (prompt) {
+          title.textContent = 'Exam practice ' + prompt[1];
+          rawText = prompt[2];
+        }
         var hasLeadingEllipsis = /^\s*(?:\.\.\.|…)/.test(rawText);
         var hasTrailingEllipsis = /(?:\.\.\.|…)\s*$/.test(rawText);
         var fragments = rawText
-          .replace(/<[^>]*>/g, '')
-          .replace(/(?:^|\s)\/?[a-z][a-z0-9-]*>/gi, ' ')
+          // Keep pseudocode placeholders such as <VariableName> intact.
+          .replace(/<\/?(?:span|strong|small|div|a|br|img|li)\b[^>]*>/gi, ' ')
           .replace(/\*{2,3}|__|`/g, '')
           .replace(/^\s*[-+]\s+/gm, '')
           .split(/(?:\.\.\.|…)+/)
           .map(function (fragment) {
+            // Search windows can cut through either end of an HTML tag.
             return fragment
-              .replace(/^\/?[a-z][a-z0-9-]*>\s*/i, '')
+              .replace(/^\s*[^<>]*(?:\b(?:id|class|lang|href|aria-hidden)=["']|chapter-meta|legacy-anchor|zh-CN["'])[^<>]*>?/i, '')
+              .replace(/<(?:\/|span\b|strong\b|small\b|div\b|a\s|img\b)[^>]*$/i, '')
+              .replace(/<(?:s|sp|spa|st|str|stro|stron|d|di)\s*$/i, '')
+              .replace(/^\s*(?:[^<>" ]*">|\/?[a-z][a-z0-9-]*>|[gl]?t;)\s*/i, '')
               .replace(/^[\s+*.-]+|[\s+*.-]+$/g, '')
               .replace(/\s+/g, ' ')
               .trim();
@@ -460,12 +681,8 @@
         if (hasLeadingEllipsis && cleanedText) cleanedText = '… ' + cleanedText;
         if (hasTrailingEllipsis && cleanedText) cleanedText += ' …';
         excerpt.textContent = cleanedText;
-        excerpt.dataset.searchExcerptCleaned = 'true';
       });
 
-      if (result.querySelector('.search-course-label')) return;
-      var link = result.querySelector('a');
-      var href = link ? link.getAttribute('href') || '' : '';
       var identity = href.indexOf('/ig-0478/') !== -1 ? 'IGCSE 0478' :
         href.indexOf('/as-9618/') !== -1 ? 'AS 9618' :
         href.indexOf('/a2-9618/') !== -1 ? 'A Level 9618 · A2' : 'Shared resource';
@@ -483,6 +700,7 @@
     var panel = document.querySelector('.results-panel');
     if (panel && !panel.dataset.courseIdentityReady) {
       panel.dataset.courseIdentityReady = 'true';
+      panel.addEventListener('click', selectSearchResult, true);
       new MutationObserver(decorateSearchResults).observe(panel, {
         childList: true,
         subtree: true
@@ -494,6 +712,20 @@
   }
 
   window.csChecklistPlugin = function (hook, vm) {
+    // Docsify inserts the HTML before fetching the sidebar. Group solutions
+    // in an inert fragment so even a print during that fetch is a student copy.
+    hook.afterEach(function (html) {
+      try {
+        var template = document.createElement('template');
+        template.innerHTML = html;
+        foldAnswers(template.content);
+        return template.innerHTML;
+      } catch (error) {
+        // A thrown hook would otherwise let Docsify use the original HTML.
+        console.error('Could not prepare revision content', error);
+        return '<p role="alert">This page could not be prepared. Reload to try again.</p>';
+      }
+    });
     hook.doneEach(function () {
       window.setTimeout(function () {
         var path = vm.route.path || '/';
@@ -501,12 +733,12 @@
         prepareSkipLink();
         applyCourseIdentity(path);
         prepareChapterOverviews();
-        foldAnswers();
         preparePageContents(path);
         prepareTables();
         prepareMermaidDiagrams();
         constrainPagination(path);
         prepareSearch();
+        focusSearchResult();
         restoreOverviewAnchor();
         window.setTimeout(restoreContentAnchor, 700);
       }, 0);
