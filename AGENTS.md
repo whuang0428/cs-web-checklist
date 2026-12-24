@@ -14,6 +14,38 @@ The site covers:
 - AS Computer Science 9618.
 - A2 Computer Science 9618.
 
+## Stable Release And Audit Closure
+
+**R7 is the stable release. The original audit and five follow-up reviews are closed. The project is in maintenance.**
+The baseline is commit `2efecedc8a4f58fb07b413a2270d2e72c4375729`, deployed by [Check site run 25](https://github.com/whuang0428/cs-web-checklist/actions/runs/51573782883).
+
+R7 met the agreed exit criteria on 2026-12-24.
+
+- All 20 in-scope items passed (10 P0, 7 P1, 3 P2). The seven outstanding findings were fixed and the other thirteen passed regression checks. No confirmed in-scope content, answer or marking error remained open.
+- All 394 coverage entries were checked. The 12 original papers retained 75 marks each, with question and marking allocations verified.
+- Automated checks, desktop and mobile navigation, search, answer disclosure and separate student and marking printouts passed.
+- GitHub Actions and Pages deployment succeeded without warnings. The 91 published files matched the checked commit.
+
+Item 16 remains a separate human trial, excluded from the 20 and from release blockers. Leave timing, difficulty, discrimination, A/B equivalence and marker agreement unverified until real trial evidence is available. Automated checks cannot close this item.
+
+These results describe R7. Do not use the historical counts as permanent limits on future content or require a repeat of the full audit for routine changes.
+
+## Maintenance And Review Scope
+
+Default to a targeted review when any of the following occurs.
+
+- Cambridge changes an applicable syllabus.
+- A student or teacher reports a problem, or evidence points to a content, answer or marking error.
+- A chapter, paper or major feature is added or changed.
+- An automated check fails, the live site malfunctions, or a dependency causes a compatibility issue.
+
+1. **Set the scope before reviewing.** Identify the trigger, affected material, expected behaviour and checks that will establish completion. Include related content and shared code when the evidence warrants it. Start a new project-wide audit only when the user explicitly requests one.
+2. **Classify findings by evidence.** Reopen a closed item only when evidence shows its original acceptance criterion was missed or has regressed. Record the affected location, expected and observed results, and a reproducible example or authoritative source. Track a newly confirmed defect separately, even when it concerns the same topic.
+3. **Keep optional improvements separate.** Put speculative edge cases, alternative wording, teaching refinements and extra test ideas in a short backlog for later prioritisation. They do not block closure. Treat a demonstrated wrong result, unfair marking or answer leak as a defect even if the trigger is rare.
+4. **Verify and stop.** Fix confirmed defects within the task's scope when authorised. Run the required checks below and relevant regressions. Report any unresolved defect or unverified criterion explicitly. Once the agreed criteria pass and no confirmed in-scope defect remains, close the task. Do not add new acceptance criteria or start another review cycle automatically.
+
+For an authorised release, verify the exact commit's Actions checks, warnings, Pages deployment and live content before declaring it published. Routine local maintenance does not require deployment.
+
 ## Stack
 
 - Static HTML and Markdown.
@@ -114,7 +146,7 @@ Already addressed in the current baseline:
 - Two independent original 75-mark A2 Paper 3 reviews cover Sections 13-20.
 - Two original 75-mark A2 Paper 4 Java practicals and reference mark schemes cover Sections 19-20.
 
-Remaining highest-priority improvements:
+Ongoing maintenance priorities:
 
 1. Keep all practice sets independent and avoid duplicating scenarios merely to increase page count.
 2. Keep practical Java examples executable and preserve pseudocode across all three course levels.
@@ -156,7 +188,9 @@ Run the dependency-free structural checks for every change:
 python3 scripts/check_site.py
 ```
 
-For Markdown-only edits:
+For maintainer-only instructions such as `AGENTS.md`, run the structural check and `git diff --check`. Browser checks apply when student-facing content or site behaviour changes.
+
+For Markdown edits rendered by the site:
 
 ```bash
 python3 -m http.server 8000
