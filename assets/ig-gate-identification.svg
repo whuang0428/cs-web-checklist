@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="228" viewBox="0 0 600 228" role="img" aria-labelledby="title desc">
+  <title id="title">Identify the six gates P to U</title>
+  <desc id="desc">P has a curved input edge, pointed output and output circle. Q is D-shaped. R is a triangle with an output circle. S has an extra input curve and a pointed output. T is D-shaped with an output circle. U has a single curved input edge and a pointed output.</desc>
+  <rect width="600" height="228" rx="12" fill="#f7f9fc"/>
+  <g fill="#183153" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">
+    <text x="100" y="29">P</text>
+    <text x="300" y="29">Q</text>
+    <text x="500" y="29">R</text>
+    <text x="100" y="141">S</text>
+    <text x="300" y="141">T</text>
+    <text x="500" y="141">U</text>
+  </g>
+  <g fill="#fff" stroke="#183153" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(100 70)">
+      <path d="M-78 -14H-24 M-78 14H-24 M54 0H78"/>
+      <path d="M-34 -28Q-14 0 -34 28Q10 28 42 0Q10 -28 -34 -28Z"/>
+      <circle cx="48" cy="0" r="6"/>
+    </g>
+    <g transform="translate(300 70)">
+      <path d="M-78 -14H-34 M-78 14H-34 M34 0H78"/>
+      <path d="M-34 -28H6A28 28 0 0 1 6 28H-34Z"/>
+    </g>
+    <g transform="translate(500 70)">
+      <path d="M-78 0H-30 M38 0H78"/>
+      <path d="M-30 -28L26 0 -30 28Z"/>
+      <circle cx="32" cy="0" r="6"/>
+    </g>
+    <g transform="translate(100 182)">
+      <path d="M-78 -14H-24 M-78 14H-24 M42 0H78"/>
+      <path d="M-34 -28Q-14 0 -34 28Q10 28 42 0Q10 -28 -34 -28Z"/>
+      <path d="M-44 -28Q-24 0 -44 28" fill="none"/>
+    </g>
+    <g transform="translate(300 182)">
+      <path d="M-78 -14H-34 M-78 14H-34 M46 0H78"/>
+      <path d="M-34 -28H6A28 28 0 0 1 6 28H-34Z"/>
+      <circle cx="40" cy="0" r="6"/>
+    </g>
+    <g transform="translate(500 182)">
+      <path d="M-78 -14H-24 M-78 14H-24 M42 0H78"/>
+      <path d="M-34 -28Q-14 0 -34 28Q10 28 42 0Q10 -28 -34 -28Z"/>
+    </g>
+  </g>
+</svg>

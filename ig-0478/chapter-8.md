@@ -688,11 +688,11 @@ if __name__ == "__main__":
     if "--interactive" in argv:
         run_menu()
     else:
-        entries = iter(["X", "a", "bad", "-1", "101", "0", "A", "100", "Q"])
+        entries = iter("X a bad -1 101 0 A 40 A 100 Q".split())
         output = []
-        assert run_menu(lambda prompt: next(entries), output.append) == (2, 100)
+        assert run_menu(lambda prompt: next(entries), output.append) == (3, 140)
         assert output == ["Unknown option", "Invalid mark", "Invalid mark",
-                          "Invalid mark", "Fail", "Pass", 50.0]
+                          "Invalid mark", "Fail", "Pass", "Pass", 140 / 3]
         output = []
         assert run_menu(lambda prompt: "Q", output.append) == (0, 0)
         assert output == ["No marks"]
@@ -738,11 +738,13 @@ def row_totals(matrix):
 
 
 if __name__ == "__main__":
-    for original, expected in [([], []), ([4], [4]), ([3, -1, 3, 0], [-1, 0, 3, 3])]:
+    for original, expected in [([], []), ([4], [4]), ([2, 1], [1, 2]),
+                               ([3, -1, 3, 0], [-1, 0, 3, 3])]:
         values = original.copy()
         bubble_sort(values)
         assert values == expected
     assert linear_search([7, 2, 7], 7) == 0
+    assert linear_search([2, 7], 7) == 1
     assert linear_search([7, 2], 8) == -1
     assert linear_search([], 7) == -1
     assert row_totals([[2, 0, 4], [1, 3, 5]]) == [6, 9]
@@ -782,8 +784,8 @@ if __name__ == "__main__":
     with TemporaryDirectory() as directory:
         source = Path(directory) / "marks.txt"
         destination = Path(directory) / "accepted.txt"
-        source.write_text("0\nwrong\n101\n100\n\n", encoding="utf-8")
-        assert summarise_marks(source, destination) == (2, 50.0, 3)
+        source.write_text("0\nwrong\n-1\n101\n100\n\n", encoding="utf-8")
+        assert summarise_marks(source, destination) == (2, 50.0, 4)
         assert destination.read_text(encoding="utf-8") == "0\n100\n"
         source.write_text("", encoding="utf-8")
         assert summarise_marks(source, destination) == (0, None, 0)
@@ -813,7 +815,7 @@ if __name__ == "__main__":
                      "Fail", "Pass", 25.0]
    ```
 
-2. The following function handles empty input **[1]**, visits every row **[1]**, replaces the selected index only for a strictly greater total **[1]** and returns the correct index **[1]**.
+2. Return `-1` for an empty matrix **[1]**. Compute every row total **[1]**. Find the greatest total even when all totals are negative **[1]**. Return its lowest row index on a tie **[1]**. A forward scan can update on `>` after the first row. A reverse scan can update on `>=` so an earlier row replaces a later one on a tie.
 
 ```python
 def greatest_row(matrix):
@@ -833,6 +835,7 @@ if __name__ == "__main__":
     assert greatest_row([]) == -1
     assert greatest_row([[-4, -2], [-1, -3], [-2, -2]]) == 1
     assert greatest_row([[2], [2]]) == 0
+    assert greatest_row([[7, 0], [4, 4]]) == 1
 ```
 
 3. Open the separate log with `with open(log_path, "a", encoding="utf-8") as log:` **[1]**; select the average or `No marks` according to the count **[1]**; write the result plus `"\n"` and close via `with` **[1]**. Append preserves previous summaries; write mode would replace them **[1]**. The log must differ from both the input and accepted-mark output paths.
@@ -899,7 +902,7 @@ if __name__ == "__main__":
    ENDCASE
    ```
 
-2. Use a count-controlled loop with three iterations **[1]** and output exactly 6, 4, 2 in order **[1]**. Counting `I` from 1 to 3 and using `OUTPUT 8 - 2 * I` also works. For `WHILE`, ensure an initial read and a new read on each retry **[1]** and stop at the first in-range even integer **[1]**. Accept either a first input before the loop or an invalid initial value such as `Size <- 0` with all input inside the loop. For `REPEAT`, input inside the loop **[1]** and stop at the first in-range even integer **[1]**. These are three separate fragments.
+2. Use a count-controlled loop to generate the output **[1]** and display exactly 6, 4, 2 in order **[1]**. Counting `I` from 1 to 3 and using `OUTPUT 8 - 2 * I` works. So does counting down from 6 to 2 in steps of 1 and outputting only even values. For `WHILE`, ensure an initial read and a new read on each retry **[1]** and stop at the first in-range even integer **[1]**. Accept either a first input before the loop or an invalid initial value such as `Size <- 0` with all input inside the loop. For `REPEAT`, input inside the loop **[1]** and stop at the first in-range even integer **[1]**. These are three separate fragments.
 
    ```text
    FOR Value <- 6 TO 2 STEP -2
@@ -1046,7 +1049,7 @@ The worked calculations, process templates and scenario answers above model the 
 A wildlife station stores the number of birds seen at four sites on seven days in `Birds[1:4, 1:7]`. Input values are integers. A valid daily count is from 0 to 500 inclusive.
 
 1. Declare the two-dimensional integer array. **[2]**
-2. Write pseudocode to input and validate every count. **[5]**
+2. Write pseudocode to input and validate every count. Use nested loops, one for sites and one for days. Repeat each invalid entry until it is valid. **[5]**
 3. Write a function `SiteTotal` that receives a site number and returns the total for its seven days. **[4]**
 4. Use the function to output the total for each of the four sites. **[3]**
 5. Output the site number with the highest total. If totals are equal, keep the first site. **[4]**
@@ -1078,7 +1081,7 @@ A wildlife station stores the number of birds seen at four sites on seven days i
    NEXT Site
    ```
 
-   Correct outer loop **[1]**; inner loop **[1]**; indexed input **[1]**; lower limit **[1]**; upper limit and correct loop ending **[1]**. **[5]**
+   Loop over one dimension **[1]** and nest a loop over the other to cover all 28 positions **[1]**. Either dimension can come first. Read into `Birds[Site, Day]` **[1]**. Check both inclusive limits **[1]** and repeat the same entry until valid **[1]**. **[5]**
 
 3.
 

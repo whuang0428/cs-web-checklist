@@ -61,7 +61,7 @@ A research station sends data to a city laboratory.
 
 1. Explain how defragmentation improves read performance on a magnetic disk. A laboratory also lost an experiment file yesterday. Identify a suitable utility for that problem and explain what it would need to recover the file. **[3]**
 2. Explain what dynamic linking means. Two analysis programs use a shared DLL. After an update, only the older program reports that a library routine is missing. Suggest a cause and a remedy that keeps both programs working. **[3]**
-3. Explain why Java is described as partially compiled and partially interpreted/executed by a virtual machine. **[3]**
+3. Explain how Java source code is compiled and how the virtual machine executes the result. Why can the same compiled program run on different platforms? **[3]**
 
 ## Question 6 — Security, Privacy and Data Integrity [9]
 
@@ -135,7 +135,7 @@ The database contains `MEMBER(MemberID, Name, Region)` and `LOAN(LoanID, MemberI
 
 1. Defragmentation moves scattered fragments of a file into contiguous disk blocks **[1]**, reducing the head movement needed to read it **[1]**. A backup utility can recover the deleted file if a copy made before the loss is available **[1]**. **[3]**
 2. Dynamic linking connects the program to external library routines at load time or during execution **[1]**. The update may have removed or renamed a routine the older program expects **[1]**. Install a compatible version alongside the new one or update the older program to use the new interface **[1]**. **[3]**
-3. Java source is compiled to platform-independent bytecode **[1]**; the JVM interprets/executes or just-in-time compiles bytecode **[1]**; the same bytecode can run where a compatible JVM exists **[1]**. **[3]**
+3. Java source is compiled to platform-independent bytecode **[1]**. The JVM interprets the bytecode or uses just-in-time compilation to produce native code **[1]**. A platform can run the same bytecode if it has a compatible JVM **[1]**. **[3]**
 
 ### Question 6 Indicative Marking Points [9]
 

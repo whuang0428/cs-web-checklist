@@ -231,7 +231,7 @@ Use pseudocode, Python, Visual Basic or Java. Use clear identifiers and comments
    NEXT Day
    ```
 
-   Visit all five days in the outer loop **[1]**. Read three counts into the correct column for each day **[1]**. Test both inclusive bounds **[1]** and repeat the same entry until valid **[1]**. **[4]**
+   Complete one day at a time for all five days **[1]**. Read all three exhibitions into the correct column for each day **[1]**. Test both inclusive bounds **[1]** and repeat the same entry until valid **[1]**. **[4]** A single loop over `I` from 0 to 14 also works with `Day <- DIV(I, 3) + 1` and `Exhibition <- MOD(I, 3) + 1`.
 
 2. Define the function before the main program.
 
@@ -461,6 +461,12 @@ if __name__ == "__main__":
     output = []
     assert borrow_books(codes, available, lambda prompt: next(entries), output.append) == 0
     assert output == [0]
+    available = [True] * 20
+    entries = iter(["M", "B19", "END"])
+    output = []
+    assert borrow_books(codes, available, lambda prompt: next(entries), output.append) == 1
+    assert output == ["Loan recorded", 1]
+    assert available == [True] * 19 + [False]
     print("Borrowing tests passed")
 ```
 

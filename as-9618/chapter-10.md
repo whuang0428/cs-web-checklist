@@ -156,25 +156,23 @@ Always use the declared bounds. A dimension with bounds `L:U` has `U - L + 1` el
 
 Sources: [9618/22 · May/June 2025 · Q7(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf#page=16); [9618/21 · October/November 2025 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_21.pdf#page=18); [9618/21 · May/June 2023 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_21.pdf#page=10); [9618/21 · May/June 2023 · Q8(e)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_ms_21.pdf#page=11); [9618/22 · October/November 2025 · Q8(b)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_22.pdf#page=14); [9618/23 · October/November 2025 · Q8(a)](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_ms_23.pdf#page=16).
 
-Compare the search value with each successive element. For a first-match search, stop when it is found or the array ends; return a matching index or a distinct not-found value. Continuing after the first match wastes comparisons.
+Compare the search value with each successive element. For a first-match search, stop at the first match or the end of the occupied range. Suppose only the first `Used` cells of `StudentID[1:30]` contain data, where `0 <= Used <= 30`. Search for `SearchID` and use 0 for an absent ID because the first legal index is 1.
 
 ```text
-Found <- FALSE
+DECLARE Index, Position : INTEGER
+Position <- 0
 Index <- 1
 
-WHILE Index <= 30 AND Found = FALSE
+WHILE Index <= Used AND Position = 0
     IF StudentID[Index] = SearchID THEN
-        Found <- TRUE
-    ELSE
-        Index <- Index + 1
+        Position <- Index
     ENDIF
+    Index <- Index + 1
 ENDWHILE
+OUTPUT Position
 ```
 
-After the loop:
-
-- if `Found = TRUE`, `Index` is the matching position
-- otherwise the target is absent
+If `Used = 0`, the loop skips every cell. If the first match is in cell 3, `Position` holds 3 even though `Index` advances to 4. The loop stops before inspecting that next cell.
 
 ### Bubble sort
 
@@ -346,7 +344,7 @@ Suitable uses:
 
 A circular queue reuses array positions released at the front.
 
-In an array implementation, editing a located queued record changes its data but not `FrontPointer`, `RearPointer` or the processing order. Adding uses `ENQUEUE`; deleting uses `DEQUEUE`.
+Editing a located queued record preserves the queue's positions, size and processing order. Adding uses `ENQUEUE` and deleting uses `DEQUEUE`.
 
 ---
 
@@ -421,14 +419,13 @@ For a stack that grows towards higher indices, check the pointer convention befo
 
 ### Queue
 
-Required components:
+One circular queue uses `QueueData[0:N-1]` with positive capacity `N`, a `FrontPointer` for the next removal, a `RearPointer` for the last insertion and a `Count`. The queue is empty at `Count = 0` and full at `Count = N`. Advancing past the last cell wraps to cell 0.
 
-- `QueueData` array
-- `FrontPointer`
-- `RearPointer`
-- sometimes a count to distinguish full from empty
+Another implementation stores just `Front` and `Count` alongside the array. It calculates the rear position when needed.
 
-In a circular queue, incrementing beyond the upper bound wraps to the lower bound.
+- If there is space, insert at `(Front + Count) MOD N` and increase `Count` by one.
+- If there is an item, remove it at `Front`, set `Front <- (Front + 1) MOD N` and decrease `Count` by one.
+- For a non-empty queue the last item is at `(Front + Count - 1) MOD N`.
 
 ### Linked list
 
@@ -655,12 +652,16 @@ class Ch10JavaData {
         Path input = directory.resolve("input.txt");
         Path output = directory.resolve("output.txt");
         try {
-            Files.write(input, List.of("3,80", "wrong", "4,101", "1,0", "2,80"));
+            Files.write(input, List.of("3,80", "wrong", "4,101", "1,0", "2,80", "5,70,"));
             Result[] results = load(input);
             sortByMark(results);
             if (results.length != 3 || results[0].id != 1 || results[1].id != 3
-                    || results[2].id != 2 || find(results, 2) != 2 || find(results, 9) != -1)
+                    || results[2].id != 2 || find(results, 1) != 0
+                    || find(results, 2) != 2 || find(results, 9) != -1)
                 throw new AssertionError();
+            Result[] pair = {results[2], results[0]};
+            sortByMark(pair);
+            if (pair[0].id != 1 || pair[1].id != 2) throw new AssertionError();
             save(output, results);
             if (!Files.readAllLines(output).equals(List.of("1,0", "3,80", "2,80")))
                 throw new AssertionError();
@@ -753,7 +754,7 @@ Use technical terms as part of a complete statement: identify the component or m
 - [ ] I distinguish an array element from its index.
 - [ ] I follow the stated lower and upper bounds.
 - [ ] I swap complete associated records when sorting by one field.
-- [ ] I stop a linear search at the upper bound.
+- [ ] I stop a first-match search on a match and never search beyond the occupied range.
 - [ ] I open, process and close text files correctly.
 - [ ] I guard against an empty file before division.
 - [ ] I distinguish LIFO from FIFO.
@@ -791,7 +792,7 @@ A clinic stores six appointments in an array of records. Each appointment has a 
 1. Define a suitable record type and declare `Appointment[1:6]`. **[5]**
 2. A patient may have several appointments. Input a patient name and search the populated array in index order. Output every appointment code for that name where the patient did not attend. If there are no such appointments, output `"None missed"` once. Write pseudocode. **[6]**
 3. A queue contains appointments front-to-rear as `[A1, A2, A3]`. Apply `ENQUEUE A4` and edit the stored code `A3` to `A3R`. State the queue immediately after the edit. Then apply `DEQUEUE` twice. State both returned codes in order and the final queue. **[4]**
-4. For each ADT, state the named array/pointer components needed for an array implementation: stack; queue; linked list. **[3]**
+4. Name the array and control values you would use to implement each of a stack, a queue and a linked list. For the queue, show how you distinguish empty from full. **[3]**
 5. The clinic must reopen its appointments tomorrow. Explain why an array alone is insufficient and how a file solves this problem. **[2]**
 
 **Total: 20 marks**
@@ -818,6 +819,8 @@ A clinic stores six appointments in an array of records. Each appointment has a 
 2. Example:
 
    ```text
+   DECLARE SearchName : STRING
+   DECLARE Missed, Index : INTEGER
    INPUT SearchName
    Missed <- 0
    FOR Index <- 1 TO 6
@@ -835,7 +838,7 @@ A clinic stores six appointments in an array of records. Each appointment has a 
    Input the name **[1]**. Visit all six records in order **[1]**. Match the name **[1]** and require non-attendance **[1]**. Output every qualifying code and no others **[1]**. Output the message exactly once when none qualify, including when the name matches only attended appointments **[1]**. A flag can replace the count. **[6]**
 
 3. After enqueue and edit: `[A1, A2, A3R, A4]` **[1]**; first dequeue returns `A1` **[1]**; second returns `A2` **[1]**; final queue `[A3R, A4]` **[1]**. **[4]**
-4. Stack: data array and `TopPointer` **[1]**; queue: data array plus `FrontPointer` and `RearPointer` (a count may also distinguish full from empty) **[1]**; linked list: node array containing data/next-pointer fields plus `StartPointer` and a null/free-list convention **[1]**. **[3]**
+4. Stack with a data array and `TopPointer` **[1]**. Queue with a data array, `Front` and `Count` (empty at 0, full at capacity) **[1]**. Accept any equivalent way to locate both ends and distinguish empty from full, including a two-pointer design with a count. Linked list with an array of data and next pointers, a start pointer and a convention for null and free nodes **[1]**. **[3]**
 5. The program’s in-memory array is lost when the program ends **[1]**. A saved file persists on secondary storage so records can be read into the next session **[1]**. **[2]**
 
 ---

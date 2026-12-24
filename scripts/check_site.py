@@ -2018,9 +2018,30 @@ def check_syllabus_alignment_contracts(errors: list[str]) -> None:
 
 def check_diagnostic_examples(errors: list[str]) -> None:
     """Check the published data and reference outputs, not students' wording."""
+    binary_page = ROOT / "ig-0478" / "chapter-1.md"
+    binary = binary_page.read_text(encoding="utf-8")
+    prompt = re.search(r"16-bit binary integer `([01]{16})`.*?convert denary `(\d+)`", binary)
+    if (not prompt or f"`{prompt[1]} = {int(prompt[1], 2)}`" not in binary
+            or f"`{prompt[2]} = {int(prompt[2]):016b}`" not in binary):
+        add_error(errors, binary_page, "incorrect 16-bit conversion in the targeted drill")
+
     as_scheme = AS_REVIEW_PAGE_2.read_text(encoding="utf-8").partition("## Indicative Marking Points")[2]
     refinement = as_scheme.partition("### Question 2 ")[2].partition("### Question 3 ")[0]
-    if not re.search(r"^\s*OUTPUT\s+count\b", refinement, re.M | re.I):
+    sample = refinement.partition("```text")[2].partition("```")[0].casefold()
+    if not re.search(r"if it is from -30(?:\.0+)? to 50(?:\.0+)? inclusive\b", sample):
+        add_error(errors, AS_REVIEW_PAGE_2, "temperature example must include both endpoints")
+    # The final decision must report the count once on each execution path.
+    tail = sample.rpartition("endwhile")[2]
+    prefix, decision, branches = tail.partition("if count is greater than zero")
+    positive, otherwise, empty = branches.partition("else")
+    empty, end, suffix = empty.partition("endif")
+
+    def output_lines(block: str) -> list[str]:
+        return [line.strip() for line in block.splitlines() if line.strip()]
+
+    if (not decision or not otherwise or not end or suffix.strip()
+            or output_lines(prefix + positive) != ["output count", "output total divided by count"]
+            or output_lines(prefix + empty) != ["output count", 'output "no valid data"']):
         add_error(errors, AS_REVIEW_PAGE_2, "temperature example must output count, even for no data")
 
     paper, _, scheme = IG_REVIEW_PAGE_2.read_text(encoding="utf-8").partition("## Indicative Marking Points")
@@ -2051,6 +2072,11 @@ def check_diagnostic_examples(errors: list[str]) -> None:
         add_error(errors, IG_REVIEW_PAGE_2, "warning circuit needs four distinct inputs and matching answers")
     elif missing := variants.keys() - detected:
         add_error(errors, IG_REVIEW_PAGE_2, "warning circuit cannot distinguish: " + ", ".join(sorted(missing)))
+    # The four marked rows alone cannot also detect a missing NOT A branch.
+    diagnostic = re.search(r"unmarked.*?`ABC = ([01]{3})`", question)
+    if (not diagnostic or diagnostic[1] not in {"000", "010"}
+            or f"`ABC = {diagnostic[1]}` gives `W = 1`" not in answer):
+        add_error(errors, IG_REVIEW_PAGE_2, "missing unmarked NOT A diagnostic or incorrect output")
 
 
 def check_mixed_review(
@@ -2909,7 +2935,8 @@ def check_accessibility_baseline(errors: list[str]) -> None:
     if not re.search(r"student\.addEventListener\('click',\s*(?:function\s*\(\)|\(\)\s*=>)\s*"
                      r"(?:\{\s*window\.print\(\);?\s*\}|window\.print\(\))\s*\);", active_js):
         add_error(errors, site_script, "student button must use ordinary printing")
-    if not re.search(r"'afterprint',\s*function\s*\(\)\s*\{\s*section\.classList\.remove\('print-with-answers'\)", active_js):
+    if not re.search(r"'afterprint',\s*(?:function\s*\(\)|\(\)\s*=>)\s*\{\s*"
+                     r"section\.classList\.remove\('print-with-answers'\)", active_js):
         add_error(errors, site_script, "missing print mode reset after printing or cancelling")
     if "summary.textContent = answerCaption(heading)" not in active_js or "title.textContent = answerCaption(title)" not in active_js:
         add_error(errors, site_script, "missing answer caption protection")
@@ -2942,11 +2969,20 @@ def check_accessibility_baseline(errors: list[str]) -> None:
             # Include qualified variants such as details.answer-disclosure[open].
             selector = selector.replace(":not(.print-with-answers)", "").strip()
             if (".print-with-answers" not in selector
-                    and re.search(r"(?:\.answer-disclosure\b|\bdetails\b)[^\s>+~]*$", selector)):
+                    and re.search(r"(?:\.answer-disclosure\b|\bdetails\b|\[open\])[^\s>+~]*$", selector)):
                 add_error(errors, style, "conflicting student print display override")
                 break
     if not re.search(r"@media screen and \(min-width: 769px\)\s*\{\s*body\.close \.sidebar\s*\{\s*visibility:\s*hidden;", active_css):
         add_error(errors, style, "closed desktop sidebar remains in tab order")
+
+    # The standalone print rules must work even when the stylesheet is unavailable.
+    fallback = re.sub(r"/\*.*?\*/", "", index_text.partition('<style media="print">')[2].partition('</style>')[0],
+                      flags=re.S)
+    if not re.search(r"article#main:not\(\.print-with-answers\) \.answer-disclosure[^{}]*"
+                     r"\{[^{}]*display:\s*none\s*!important", fallback):
+        add_error(errors, index, "missing independent student print protection")
+    if not re.search(r"\.markdown-section pre code\s*\{[^{}]*white-space:\s*pre-wrap\b", fallback):
+        add_error(errors, index, "missing independent print wrapping for code")
 
     index_contracts = [
         ('relativePath: true', "relative Markdown link resolution"),
@@ -3062,6 +3098,36 @@ def check_mermaid_runtime(errors: list[str]) -> None:
             add_error(errors, style, f"missing {description}")
 
 
+def check_runtime(errors: list[str]) -> None:
+    """Exercise the site callbacks with Node's built-ins, without a browser install."""
+    node = shutil.which("node")
+    if not node:
+        errors.append("Site runtime checks require node on PATH")
+        return
+    try:
+        result = subprocess.run([node, "scripts/test_site_runtime.js"], cwd=ROOT, timeout=10,
+                                capture_output=True, text=True, check=False)
+    except subprocess.TimeoutExpired:
+        errors.append("Site runtime checks timed out")
+        return
+    if result.returncode:
+        errors.append("Site runtime: " + (result.stderr or result.stdout).strip())
+
+
+def check_pages_artifact(errors: list[str]) -> None:
+    workflow = ROOT / ".github" / "workflows" / "check-site.yml"
+    if not workflow.is_file():
+        add_error(errors, workflow, "missing site check and deployment workflow")
+        return
+    text = workflow.read_text(encoding="utf-8")
+    steps = re.split(r"^      - ", text, flags=re.M)
+    upload = next((step for step in steps if "uses: actions/upload-pages-artifact@" in step), "")
+    step_id = re.search(r"^\s*id:\s*([\w-]+)\s*$", upload, re.M)
+    if (not step_id or f"steps.{step_id[1]}.outputs.artifact_id" not in text
+            or "needs.site-check.outputs.artifact_id" not in text):
+        add_error(errors, workflow, "Pages artifact ID must come from the upload step")
+
+
 def main() -> int:
     errors: list[str] = []
     source_ids = check_source_manifest(errors)
@@ -3079,9 +3145,12 @@ def main() -> int:
     check_svg_xml(errors)
     check_accessibility_baseline(errors)
     check_mermaid_runtime(errors)
+    check_pages_artifact(errors)
     for message in check_answer_reuse():
         print(f"Manual review: {message}")
 
+    if not errors:
+        check_runtime(errors)
     if not errors:
         # Only run executable examples after the static checks have passed.
         check_java_code_blocks(errors)
@@ -3094,6 +3163,7 @@ def main() -> int:
         return 1
 
     print("Site checks passed:")
+    print("- site runtime callbacks, fallback routing and Pages artifact references pass")
     print("- 30 expected chapter files are present")
     print("- every student content page has one H1 and consistent heading levels")
     print("- chapter headings contain no page-order numbers, duplicate H2s or bare map references")

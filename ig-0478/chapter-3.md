@@ -359,9 +359,9 @@ Sources: [0478/11 · October/November 2023 · Q5(a)](https://pastpapers.papacamb
 
 
 #### Core Exam Sentences
-+ Most sensor readings are **analogue** because physical properties vary continuously.
++ A sensor can measure a continuously varying quantity and supply either an **analogue** signal or a **digital** reading.
 + The microprocessor can only process **digital data**.
-+ An **ADC** converts analogue sensor readings into digital data.
++ An **ADC** converts an analogue signal into digital data. A sensor with a digital output needs no further conversion at the microprocessor input.
 + **Supplementary explanation:** a DAC produces an analogue voltage or current from a digital value; this is relevant where an output device needs an analogue signal. [Technical definition](https://www.analog.com/en/resources/glossary/d_a_converter.html).
 
 ---
@@ -433,7 +433,7 @@ Use this for **greenhouse**, **street light**, **air conditioning**, **water bow
 
 #### C. Greenhouse Temperature Control
 + A temperature sensor measures the temperature.
-+ The data is converted using an ADC.
++ If the sensor supplies an analogue signal, an ADC converts it to digital.
 + The microprocessor compares the data with the stored range.
 + If the temperature is above the upper limit, the microprocessor sends a signal to open the window / turn off heater.
 + If the temperature is below the lower limit, the microprocessor sends a signal to close the window / turn on heater.
@@ -852,7 +852,7 @@ D --> E[Destination network]
 | Core/cache/clock | “more = faster” | no expansion | explain simultaneous instructions / per second / faster than RAM |
 | Instruction set | “set of instructions” | incomplete | list of machine code commands processed by CPU |
 | Embedded system | “small computer” | not the key point | built into a larger device to perform a dedicated function |
-| Sensor system | “sensor sends data and actuator works” | missing ADC / compare / preset value | sensor → ADC → microprocessor → compare stored value → actuator/output |
+| Sensor system | “sensor sends data and actuator works” | omits the comparison and feedback | sensor → ADC if the signal is analogue → microprocessor compares with preset value → actuator → measure again |
 | Monitoring vs control | “monitoring controls the system” | wrong | monitoring records / warns; control changes physical condition |
 | ADC/DAC | “ADC changes data” | too vague | ADC converts analogue sensor data into digital data |
 | RAM | “stores data” | too generic | stores data/instructions/software currently in use; volatile; directly accessed by CPU |
@@ -1080,7 +1080,7 @@ Explain why virtual memory may be needed and describe how it is created and used
 + ACC → interim results.
 
 ### FDE
-PC → MAR → RAM → MDR → CIR → PC+1 → CU decodes → opcode/operand → ALU executes → ACC stores result.
+PC → MAR → RAM → MDR → CIR → PC+1 → CU decodes → relevant component executes. For example, an addition uses the ALU and can store its result in the ACC.
 
 ### CPU Performance
 + More cores → more instructions simultaneously.
@@ -1088,7 +1088,7 @@ PC → MAR → RAM → MDR → CIR → PC+1 → CU decodes → opcode/operand �
 + Larger cache → more frequently used data accessed faster than RAM.
 
 ### Sensors
-Sensor → ADC → microprocessor → compare with stored value → output warning / actuator → repeat.
+Sensor → ADC only for analogue input → microprocessor compares with stored value → warn or signal an actuator if needed → repeat.
 
 + Acoustic sensor → measures sound level; microphone → captures sound data.
 + Magnetic-field sensor → detects the presence or strength of a magnetic field.

@@ -661,13 +661,17 @@ class Ch11JavaParameters {
         replaceLocally(statistics);
         if (mark != 72 || statistics.total != 72 || statistics.count != 2
                 || statistics.highest != 72) throw new AssertionError();
-        if (!resultCode(39).equals("FAIL") || !resultCode(40).equals("PASS"))
+        if (!resultCode(0).equals("FAIL") || !resultCode(39).equals("FAIL")
+                || !resultCode(40).equals("PASS") || !resultCode(100).equals("PASS"))
             throw new AssertionError();
         String code = "aB73x";
         if (!code.substring(1, 4).equals("B73") || code.length() != 5
                 || !code.toUpperCase().equals("AB73X")) throw new AssertionError();
         double average = (double) statistics.total / statistics.count;
         if (average != 36.0) throw new AssertionError();
+        addMark(100, statistics);
+        if (statistics.total != 172 || statistics.count != 3 || statistics.highest != 100)
+            throw new AssertionError();
         System.out.println("Parameter tests passed");
     }
 }
@@ -801,6 +805,8 @@ A delivery program processes an unknown number of parcel masses. Entry stops whe
 4.
 
    ```text
+   DECLARE Mass, TotalMass : REAL
+   DECLARE ParcelCount : INTEGER
    TotalMass <- 0
    ParcelCount <- 0
    INPUT Mass

@@ -171,6 +171,10 @@ class Paper4BQuestion1 {
             List<RaceResult> rows = loadResults(file);
             check("B1.4 bad / 1,NaN / 2,Infinity / 3,14, / 1,0 / 1,12.5 / 1,13", List.of("1,12.5"),
                     rows.stream().map(r -> r.getRunnerId() + "," + r.getFinishTime()).toList());
+            Files.writeString(file, "7,-2\n7,2\n");
+            rows = loadResults(file);
+            if (rows.size() != 1 || rows.get(0).getRunnerId() != 7 || rows.get(0).getFinishTime() != 2)
+                throw new AssertionError("first valid time");
         } finally {
             Files.deleteIfExists(file);
         }
@@ -271,6 +275,8 @@ class Paper4BQuestion2 {
     public static void main(String[] args) throws IOException {
         Ticket basic = new Ticket("T1", "Talk", 15);
         check("B2.1 basic 15", 15.0, basic.calculateFee());
+        Ticket free = new Ticket("F", "Open day", 0);
+        if (free.exactFee().signum() != 0) throw new AssertionError("free ticket");
         GroupTicket low = new GroupTicket("L", "Lab", 10, 2);
         GroupTicket high = new GroupTicket("H", "Lab", 10, 8);
         check("B2.2 price 10, sizes 2 and 8", List.of(18.0, 72.0),
@@ -410,6 +416,9 @@ class Paper4BQuestion3 {
         output.clear();
         inOrder(tree.root, output);
         check("B3.3 update 10", List.of("10,Updated", "20,Root", "30,Right"), output);
+        tree.insert(20, "Revised");
+        if (!"Revised".equals(tree.find(20)) || !"Updated".equals(tree.find(10))
+                || !"Right".equals(tree.find(30))) throw new AssertionError("root update lost a child");
         Path file = Files.createTempFile("catalogue", ".csv");
         try {
             Files.writeString(file, "bad\n7,\t\n8,Extra,\n9,Valid\n9,New\n");

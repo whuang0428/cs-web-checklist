@@ -156,6 +156,10 @@ class Paper4AQuestion1 {
         check("A1.2 find 1 and 5", List.of(0, 2),
                 List.of(binarySearchDelivery(data, 1), binarySearchDelivery(data, 5)));
         check("A1.3 find 4", -1, binarySearchDelivery(data, 4));
+        // Here sorting by decreasing weight would reverse the correct ID order.
+        Delivery[] byId = {new Delivery(1, 1, 1), new Delivery(2, 1, 2)};
+        insertionSortDeliveries(byId);
+        if (byId[0].getId() != 1 || byId[1].getId() != 2) throw new AssertionError("sort key");
         if (totalWeight(data, 1) != 7 || totalWeight(data, 3) != 0) throw new AssertionError();
         Delivery[] huge = {new Delivery(1, 1, 1e308), new Delivery(2, 1, 1e308)};
         try { totalWeight(huge, 0); throw new AssertionError(); }
@@ -328,13 +332,24 @@ class Paper4AQuestion2 {
                 }
                 try { loadCourses(file); throw new AssertionError("bad format accepted"); }
                 catch (IOException expected) { }
+                // Keep every field valid except the type marker.
+                try (DataOutputStream writer = new DataOutputStream(Files.newOutputStream(file))) {
+                    writer.writeUTF("COURSES1");
+                    writer.writeInt(1);
+                    writer.writeUTF("UNKNOWN");
+                    writer.writeUTF("C1");
+                    writer.writeUTF("Writing");
+                    writer.writeDouble(20);
+                }
+                try { loadCourses(file); throw new AssertionError("unknown type accepted"); }
+                catch (IOException expected) { }
                 saveCourses(file, List.of());
                 if (!loadCourses(file).isEmpty()) throw new AssertionError();
                 Files.write(file, new byte[]{42}, java.nio.file.StandardOpenOption.APPEND);
                 try { loadCourses(file); throw new AssertionError("extra byte accepted"); }
                 catch (IOException expected) { }
                 try { loadCourses(directory.resolve("missing.dat")); throw new AssertionError(); }
-                catch (java.nio.file.NoSuchFileException expected) { }
+                catch (java.nio.file.NoSuchFileException | java.io.FileNotFoundException expected) { }
             } finally {
                 Files.deleteIfExists(file);
                 Files.delete(directory);
@@ -350,7 +365,7 @@ class Paper4AQuestion2 {
 
 ### Question 3 Indicative Marking Points [24]
 
-- Queue: fixed array **[1]**; initial state **[1]**; detects full and signals failure without changing the queue **[1]**; store/rear wrap/count **[2]**; signals empty without changing the queue **[1]**; retrieve/front wrap/count **[2]**. **[8]**
+- Queue: fixed-capacity circular storage, such as an array or a ring of preallocated nodes **[1]**. Correct initial state **[1]**. Detects full and signals failure without changing the queue **[1]**. Stores the item, advances rear with wraparound and increments count **[2]**. Signals empty without changing the queue **[1]**. Retrieves the item, advances front with wraparound and decrements count **[2]**. **[8]**
 - Loader: reads records **[1]**; requires exactly two fields, counting any trailing empty field **[1]**; validates numeric ID/name **[1]**; enqueues each valid line unchanged and returns the count **[1]**; stops when full and reports bad rows **[1]**; reports an I/O failure and returns the number already added **[1]**. **[6]**
 - Hash table: modulo hashing with bounded wraparound **[1]**, rejects invalid names and new IDs when full without mutation **[1]**, updates an existing ID even when full **[1]**, removes only a matching ID and reports success or failure **[1]**, finds later collisions across a deletion and distinguishes a miss **[1]**, reuses a deleted slot without duplicating an existing ID **[1]**. **[6]**
 - Testing: one mark per complete test. The third must show the update, deletion of a displaced key, continued access to 11, failed repeat deletion and reinsertion. The fourth must show both the full-table miss and the correct state after deletion, update and reuse. **[4]**
@@ -488,7 +503,7 @@ class Paper4AQuestion3 {
                 + table.find(8) + "/" + table.find(11) + "/" + table.find(14));
         Path file = Files.createTempFile("patients", ".csv");
         try {
-            Files.writeString(file, "bad\n3,Bad,\n5,Jo\n8,Lee\n11,Kim\n");
+            Files.writeString(file, "bad\n3,Bad,\nX,Jo\n5,Jo\n8,Lee\n11,Kim\n");
             if (loadPatients(file, queue) != 2 || !"5,Jo".equals(queue.dequeue())
                     || !"8,Lee".equals(queue.dequeue())) throw new AssertionError();
         } finally {

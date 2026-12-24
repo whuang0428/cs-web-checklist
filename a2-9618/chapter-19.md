@@ -697,7 +697,7 @@ PROCEDURE DeleteList(BYVAL Target : INTEGER, BYREF Success : BOOLEAN)
 ENDPROCEDURE
 ```
 
-4. Typed header and starts at root **[1]**; loops safely **[1]**; equal-key return **[1]**; chooses the correct child **[1]**; returns −1 if absent **[1]**.
+4. Typed header and starts at root **[1]**. Checks for −1 before accessing each node, using a loop or recursion **[1]**. Returns the matching index **[1]**. Follows the correct child on a mismatch **[1]**. Returns −1 if absent **[1]**.
 
 ```text
 FUNCTION FindTree(Target : INTEGER) RETURNS INTEGER
@@ -837,7 +837,7 @@ An inventory program needs searching, sorting and several ADTs. Answer in pseudo
    - **(e)** dictionary lookup by key **[1]**
 3. State two defining features of a graph and justify using one for a route network. **[2]**
 4. Give the time complexity of linear search and binary search, and state one auxiliary-space cost that could differ between two algorithms. **[2]**
-5. State the base case and progressing recursive call for a recursive tree-node count, then state what happens while the calls unwind. **[2]**
+5. For a recursive binary tree node count, state the base case and recursive calls. Identify one item saved in a caller's stack frame and explain how it is used during unwinding. **[2]**
 
 **Total: 20 marks**
 
@@ -852,14 +852,14 @@ An inventory program needs searching, sorting and several ADTs. Answer in pseudo
 
    **(b)** If not full, advance `Rear` modulo capacity, store `Item` in `Queue[Rear]` and increment `Count` **[1]**. If not empty, read at `Front`, advance it modulo capacity and decrement `Count` **[1]**. **[2]**
 
-   **(c)** Find follows `NextPointer` until match/null **[1]**; insertion takes a free node and reconnects it into the live chain **[1]**; deletion bypasses the target and returns its node to the free list **[1]**. **[3]**
+   **(c)** Find follows links until a match or the end **[1]**. Insertion obtains a node and links it into the list **[1]**. Deletion redirects the previous link (or the head) past the target and releases the node **[1]**. For an array pool, take nodes from and return them to the free list. For dynamic nodes, allocate as needed and free removed nodes or let garbage collection reclaim them. **[3]**
 
    **(d)** Both operations compare keys and follow left for smaller/right for larger **[1]**; find ends at match/null, while insert attaches a new node at the null link **[1]**. **[2]**
 
    **(e)** Hash/find the key and return its associated value, using the representation's defined collision/search rule **[1]**.
 3. Vertices represent items/places and edges represent connections **[1]**; a route network is naturally modelled because edges can store direct connections/weights and graph search can find a route **[1]**. **[2]**
 4. Linear search `O(n)` and binary search `O(log n)` **[1]**; a valid separate space comparison, such as recursive linear search using `O(n)` call-stack space while iterative linear search uses `O(1)` auxiliary space **[1]**. **[2]**
-5. Null node returns `0`, otherwise call on smaller left/right subtrees **[1]**; stack frames pop in reverse order and combine `1 + left + right` **[1]**. **[2]**
+5. A null node returns `0`. Otherwise count both smaller subtrees recursively **[1]**. Frames pop in reverse call order. For example, the caller saves its left count while counting the right subtree, then uses that local value in `1 + left + right` when it resumes **[1]**. Also accept a saved return address with an explanation of where execution resumes. **[2]**
 
 ## Final Revision Checklist
 

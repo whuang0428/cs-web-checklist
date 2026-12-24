@@ -124,6 +124,8 @@ W = (A NAND B) AND (C OR NOT A)
    | 1 | 0 | 0 | |
    | 1 | 0 | 1 | |
 
+   **Extra check after the timed paper (unmarked).** Calculate `W` for `ABC = 000`. Compare this with using `C` alone as the second input to the final AND.
+
 3. Draw the circuit for `W` using standard gate symbols. Show how the same input `A` feeds two gates. Keep the given expression without simplification. **[4]**
 
 ---
@@ -255,6 +257,9 @@ WHERE Activity = 'Climbing';
    | 1 | 0 | 1 | 1 |
 
    One mark per row. **[4]** For 011, NAND gives 1 and both inputs to OR are 1, so the final AND gives 1.
+
+   **Extra check (unmarked).** `ABC = 000` gives `W = 1`. NAND and NOT both output 1, so OR also outputs 1. Using `C` alone gives 0 and misses the contribution from `NOT A`.
+
 3. Use the standard symbols. Connect `A` and `B` to NAND **[1]**, branch `A` to NOT **[1]**, feed `C` and the inverted `A` to OR **[1]**, then connect NAND and OR to the final AND producing `W` **[1]**. **[4]**
 
    ![B and A enter NAND. A also enters NOT. The inverted A and C enter OR. NAND and OR feed AND to give W.](../assets/ig-warning-circuit.svg)
@@ -292,7 +297,7 @@ Initialise the count and open for reading **[1]**. Read each line once with a sa
 
 ### Question 7 Indicative Marking Points [15]
 
-Apply the [IGCSE scenario levels](../exam-technique.md#igcse-15-mark-scenario-assessment): AO2 /9 and AO3 /6. Judge the whole solution, using the following evidence of completeness: correct array storage and nested loops; non-empty names and permitted distances; fouls excluded; per-competitor maximum; first winner retained on ties; all-foul handling; total/count and guarded mean. Use these checks to judge the whole response within each area.
+Apply the [IGCSE scenario levels](../exam-technique.md#igcse-15-mark-scenario-assessment) for AO2 /9 and AO3 /6. Check that the arrays store all three attempts for each of the six competitors. Any traversal that preserves those positions is valid. Look for non-empty names, permitted distances, exclusion of fouls, each competitor's maximum or no-valid-attempt message, first winner on a tie, all-foul handling and a guarded mean using all valid attempts. Judge the whole response within each area.
 
 For example, a clear, well-commented solution that meets all requirements except keeping the first winner on a tie might reach AO2 8/9 for the methods and data structures and AO3 4/6 for accuracy and clarity. A later tied competitor winning is a logical error with a visible effect on the result.
 
@@ -425,6 +430,13 @@ if __name__ == "__main__":
         assert output == [("C", "No valid attempt"), "No winner", "No valid attempts for a mean"]
         entries = iter(sum(([str(index), "0", "0", "0"] for index in range(6)), []))
         assert run_competition(lambda prompt: next(entries), lambda value: None)[:3] == (0, 0.0, 0.0)
+        entries = iter("A 9 1 -1 B 10 5 -1 C -1 -1 -1 D -1 -1 -1 E -1 -1 -1 F -1 -1 -1".split())
+        output = []
+        result = run_competition(lambda prompt: next(entries), output.append)
+        assert result[:3] == (1, 10.0, 6.25)
+        assert output[:2] == [("A", 9.0), ("B", 10.0)]
+        assert output[2:6] == [(name, "No valid attempt") for name in "CDEF"]
+        assert output[6:] == [("B", 10.0), 6.25]
         print("Competition tests passed")
 ```
 

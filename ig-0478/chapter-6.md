@@ -582,14 +582,14 @@ The worked calculations, process templates and scenario answers above model the 
 1. State the three main stages of an automated control system in order. **[2]**
 2. Describe how an automated greenhouse responds when its temperature rises above a stored maximum. **[3]**
 3. A delivery robot has powered wheels and a gripper. A fixed doorbell sounds when its sensor detects a visitor. Compare the two devices in terms of movement and handling objects. **[2]**
-4. Describe how a medical expert system uses a knowledge base, rule base and inference engine. **[3]**
+4. A printer expert system receives code E2. For this model E2 means the paper tray is empty. A rule says to reload an empty tray. Explain how the knowledge base, rule base and inference engine lead to the advice shown. **[3]**
 
 ## Quick Check Answers
 
 1. Sensor (input) → microprocessor (processing) → actuator (output). Give one mark for naming at least two different stages and a second mark only for all three in the correct order. **[2]**
 2. A sensor measures temperature and sends the reading to the microprocessor **[1]**; the reading is compared with the stored maximum **[1]**; the processor signals an actuator such as a fan or vent to reduce the temperature **[1]**. **[3]**
 3. The wheels let the robot travel while the doorbell stays in place **[1]**. The gripper lets the robot pick up a parcel while the doorbell can only sound an alert **[1]**. Each mark needs a difference between the two devices. Sensing or following instructions alone earns no credit. **[2]**
-4. The knowledge base stores facts **[1]**; the rule base stores conditional expert rules **[1]**; the inference engine matches the entered symptoms to facts/rules to produce questions and a possible diagnosis **[1]**. **[3]**
+4. The knowledge base stores the fact that E2 means an empty tray for this printer **[1]**. The rule base stores the condition and action `IF tray empty THEN advise reload` **[1]**. The inference engine uses E2 to establish that the condition is true, fires the rule and recommends loading paper **[1]**. **[3]**
 
 ## 20-Mark Exam Practice
 

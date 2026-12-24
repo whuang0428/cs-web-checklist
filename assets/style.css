@@ -192,6 +192,7 @@ summary:focus-visible, [tabindex]:focus-visible {
 /* Sidebar and pagination */
 .sidebar { border-right: 1px solid var(--line); background: var(--soft); }
 .sidebar .search { border-bottom-color: var(--line); }
+.sidebar .search-unavailable { margin: 1rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .sidebar .search input { color: var(--ink); }
 .sidebar-nav { padding-bottom: 3rem; }
 .sidebar-nav p { color: var(--ink); font-weight: 800; }

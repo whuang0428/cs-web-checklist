@@ -386,7 +386,10 @@ The worked calculations, process templates and scenario answers above model the 
 
 1. Give the two outputs of `NOT` for inputs 1 then 0. For each of `AND`, `NAND` and `NOR`, give the four outputs in input order `10, 00, 11, 01`. **[4]**
 2. Using the same four input pairs in that order, give the outputs of `OR` and of `XOR`. **[2]**
-3. State how the `NAND` symbol differs from the `AND` symbol, and how the `XOR` symbol differs from the `OR` symbol. **[2]**
+3. Name the gates P, Q and R in the top row and S, T and U in the bottom row. **[2]**
+
+   ![P has a curved input edge, pointed output and output circle. Q is D-shaped. R is a triangle with an output circle. S has an extra input curve and a pointed output. T is D-shaped with an output circle. U has a single curved input edge and a pointed output.](../assets/ig-gate-identification.svg)
+
 4. Write an expression for: “The lamp is on when switch A is on and switch B is not on.” **[2]**
 
 **Total: 10 marks**
@@ -395,7 +398,7 @@ The worked calculations, process templates and scenario answers above model the 
 
 1. `NOT: 01`, `AND: 0010`, `NAND: 1101`, `NOR: 0100`. One mark per complete sequence in the given order. **[4]**
 2. `OR: 1011` **[1]** and `XOR: 1001` **[1]**. Only the pair `11` gives different outputs. **[2]**
-3. `NAND` has an inversion circle at the output of an `AND` symbol; `XOR` has an extra curved line at the input side of an `OR` symbol. **[2]**
+3. P = `NOR`, Q = `AND`, R = `NOT` **[1]**. S = `XOR` (EOR), T = `NAND`, U = `OR` **[1]**. Give one mark per correct row. Compare P with U and T with Q to spot the inversion circles. S has an extra input curve compared with U. **[2]**
 4. `Lamp = A AND (NOT B)`. **[2]**
 
 ---

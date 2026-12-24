@@ -535,19 +535,22 @@ class Ch12JavaTests {
     public static void main(String[] args) {
         int[][] inputs = {{1, 2}, {-5, -3}, {0}, {100, 100, 100}};
         double[] expected = {1.5, -4.0, 0.0, 100.0};
+        int failures = 0;
         for (int index = 0; index < inputs.length; index++) {
             double actual = average(inputs[index]);
             boolean passed = Math.abs(actual - expected[index]) < 0.000001;
             System.out.println(java.util.Arrays.toString(inputs[index]) + " | expected "
                     + expected[index] + " | actual " + actual + " | " + passed);
-            if (!passed) throw new AssertionError("test " + index);
+            if (!passed) failures++;
         }
         try {
             average(new int[0]);
-            throw new AssertionError("empty input accepted");
+            System.out.println("[] | expected rejection | actual acceptance | false");
+            failures++;
         } catch (IllegalArgumentException expectedFailure) {
             System.out.println("[] | expected rejection | actual rejection | true");
         }
+        if (failures > 0) throw new AssertionError("Failed tests: " + failures);
     }
 }
 ```
@@ -559,7 +562,7 @@ class Ch12JavaTests {
 | start the loop at index 1 | `[100, 100, 100]` → 100 | the first observation must be included |
 | remove the empty-input check | `[]` → rejection | an undefined average must not appear as a result |
 
-For each temporary fault, record the failed test, diagnose the cause, restore the correction and run the complete test set again. This is regression testing. Passing these cases demonstrates the specified behaviours; it does not prove every possible program input correct.
+Introduce one fault at a time. The program records all five results before reporting the failure count, so check the indicated row even if an earlier test also fails. Diagnose the cause, restore the correction and rerun the complete set to check for regressions. Passing these cases only demonstrates the behaviours tested.
 
 ## Required Ideas and Exam Language
 
@@ -611,16 +614,19 @@ The worked calculations, process templates and scenario answers above model the 
 A sports centre is developing an appointment app. Users are available weekly to review prototypes, the interface is modular and the first usable version is needed quickly.
 
 1. Select a suitable development life cycle and justify it with three scenario details. **[4]**
-2. A booking solution must input booking data, validate it and save a valid booking.
-   - (a) Construct a structure chart with one controlling module and three submodules; label the data/result passed for each call **[3]**
-   - (b) Write the equivalent controlling pseudocode, including the validity decision **[1]**
+2. The app reads a requested slot code and checks whether a place is available. If it is, the app reserves the slot. Otherwise it offers an alternative for that slot without making a reservation.
+   - (a) Construct a structure chart with one controller and four submodules. Label each argument and result and show when each call is made. **[3]**
+   - (b) Write the controller pseudocode for your chart, including both outcomes. **[1]**
 3. Select a suitable testing method for each purpose:
    - exercise every branch of the validation module
    - test data passed between booking and payment modules
    - selected customers use the near-final app
    - centre management checks agreed requirements. **[4]**
 4. A booking quantity must be from 1 to 6 inclusive. Give one normal value, both extreme values and one abnormal boundary value, with expected outcomes. **[4]**
-5. Classify each change: fix a duplicate-booking fault; support a new mobile operating system; add appointment filtering. **[3]**
+5. For each change after release, identify the type of maintenance and justify it using the reason for the change. **[3]**
+   - Members want a shortcut to repeat a previous booking. The existing process works as specified.
+   - Cancelling once sometimes releases two places. The team changes the code to release exactly one.
+   - A phone update removes the notification service the app used. The team switches services to keep reminders working.
 6. The condition `IF Quantity > 1 AND Quantity < 6` is intended to accept the full valid range. State the corrected condition. **[1]**
 
 **Total: 20 marks**
@@ -630,29 +636,37 @@ A sports centre is developing an appointment app. Users are available weekly to 
 ### 20 Marks Practice Indicative Marking Points
 
 1. RAD or iterative **[1]**; justification linked to any three of weekly users/feedback, modular interface, rapid prototype/short deadline **[3]**. RAD is the strongest answer when all details are used. **[4]**
-2. (a) Give one mark for the controller and all three calls **[1]**, one for the data flow **[1]** and one for returning validity and guarding the save call **[1]**. (b) The corresponding control code earns **[1]**.
+2. (a) Show a controller and four calls **[1]**, the slot code and availability result flowing in the correct directions **[1]**, and two mutually exclusive outcomes with the correct conditions **[1]**. (b) The pseudocode must match the chart's calls, arguments and choice of outcome **[1]**.
 
    ```text
-   ProcessBooking
-   ├── GetBooking       ↑ BookingData
-   ├── ValidateBooking  ↓ BookingData   ↑ IsValid
-   └── ◇ SaveBooking    ↓ BookingData
+   ProcessRequest
+   ├── ReadSlot            ↑ SlotCode
+   ├── HasSpace            ↓ SlotCode   ↑ Available
+   ├── ◇ Reserve           ↓ SlotCode   [Available]
+   └── ◇ OfferAlternative  ↓ SlotCode   [NOT Available]
    ```
 
-   The diamond means the call is made only when `IsValid` is true.
+   Each diamond marks a conditional call. The condition in brackets selects exactly one of the last two calls.
 
    ```text
-   BookingData <- GetBooking()
-   IsValid <- ValidateBooking(BookingData)
-   IF IsValid = TRUE THEN
-       CALL SaveBooking(BookingData)
+   DECLARE SlotCode : STRING
+   DECLARE Available : BOOLEAN
+   SlotCode <- ReadSlot()
+   Available <- HasSpace(SlotCode)
+   IF Available THEN
+       CALL Reserve(SlotCode)
+   ELSE
+       CALL OfferAlternative(SlotCode)
    ENDIF
    ```
 
    **[4]**
 3. White-box; integration; beta; acceptance. **[4]**
 4. Normal such as 3, accepted **[1]**; lower extreme 1, accepted **[1]**; upper extreme 6, accepted **[1]**; abnormal boundary 0 or 7, rejected **[1]**. **[4]**
-5. Corrective; adaptive; perfective. **[3]**
+5. Give one mark for each type with its reason. **[3]**
+   - Perfective improves convenience by adding a shortcut to a working process.
+   - Corrective fixes a fault that released an extra place.
+   - Adaptive preserves existing reminders after a change in the phone's software.
 6. `IF Quantity >= 1 AND Quantity <= 6`. **[1]**
 
 ---

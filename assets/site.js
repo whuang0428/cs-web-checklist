@@ -256,10 +256,27 @@
     menu.focus({ preventScroll: true });
   });
 
-  function restoreContentAnchor() {
-    var query = window.location.hash.split('?')[1];
+  // A delayed layout correction must not reopen an answer the reader closed.
+  var anchorTimer, adjustedDisclosure;
+  document.addEventListener('click', function (event) {
+    var summary = event.target.closest('.answer-disclosure > summary');
+    if (summary) {
+      adjustedDisclosure = summary.parentElement;
+      window.clearTimeout(anchorTimer);
+    }
+  }, true);
+
+  function restoreContentAnchor(hash) {
+    if (hash !== window.location.hash) return;
+    window.clearTimeout(anchorTimer);
+    var query = hash.split('?')[1];
     var id = query && new URLSearchParams(query).get('id');
-    if (id) revealContentAnchor(id, false);
+    var target = id && document.getElementById(id);
+    if (!target || (adjustedDisclosure && adjustedDisclosure.contains(target))) return;
+    revealContentAnchor(id, false);
+    anchorTimer = window.setTimeout(function () {
+      if (hash === window.location.hash) revealContentAnchor(id, false);
+    }, 700);
   }
 
   function preparePageContents(path) {
@@ -304,8 +321,13 @@
     }
   }
 
-  window.addEventListener('hashchange', function () {
-    window.setTimeout(restoreContentAnchor, 0);
+  window.addEventListener('hashchange', function (event) {
+    window.clearTimeout(anchorTimer);
+    adjustedDisclosure = null;
+    // Cross-page links wait for doneEach, which owns the new article.
+    if (event.oldURL.split('?id=')[0] === event.newURL.split('?id=')[0]) {
+      window.setTimeout(restoreContentAnchor, 0, window.location.hash);
+    }
   });
 
   function isOverviewHeading(heading) {
@@ -374,23 +396,6 @@
       if (intro) intro.classList.add('overview-intro');
       heading.dataset.overviewReady = 'true';
     });
-  }
-
-  function restoreOverviewAnchor() {
-    var queryStart = window.location.hash.indexOf('?');
-    if (queryStart === -1) return;
-
-    var routeParams = new URLSearchParams(window.location.hash.substring(queryStart + 1));
-    var anchorId = routeParams.get('id');
-    if (!anchorId) return;
-
-    var target = document.getElementById(anchorId);
-    if (!target || target.closest('.answer-disclosure')) return;
-    if (!target.classList.contains('legacy-anchor') && !isOverviewHeading(target)) return;
-
-    window.setTimeout(function () {
-      target.scrollIntoView({ block: 'start' });
-    }, 700);
   }
 
   function prepareTables() {
@@ -558,6 +563,42 @@
     }
   }
 
+  // Docsify parses the cached value even when expired, and writes the expiry
+  // before the index. Treat an incomplete pair as a cache miss.
+  function prepareSearchCache(search) {
+    var key = 'docsify.search.index/' + search.namespace;
+    var expires = 'docsify.search.expires/' + search.namespace;
+    try {
+      var index;
+      try {
+        index = JSON.parse(localStorage.getItem(key));
+      } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error;
+      }
+      var paths = search.paths.concat('/');
+      if (Number(localStorage.getItem(expires)) > Date.now() && index &&
+          Object.keys(index).length === paths.length && paths.every(function (path) {
+            var page = index[path];
+            return page && Object.keys(page).length && Object.keys(page).every(function (slug) {
+              var entry = page[slug];
+              return entry && entry.slug === slug && typeof entry.title === 'string' &&
+                typeof entry.body === 'string';
+            });
+          })) return true;
+
+      localStorage.removeItem(expires);
+      localStorage.removeItem(key);
+      // Retire only this site's previous index to leave room for the new one.
+      localStorage.removeItem('docsify.search.index/cs-revision-r6');
+      localStorage.removeItem('docsify.search.expires/cs-revision-r6');
+      localStorage.setItem(expires, '0');
+      localStorage.removeItem(expires);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
   // Docsify 4 indexes each heading separately. Recover the answer boundaries
   // once, so a stray unlabelled subheading on another page cannot show a hint.
   var indexedAnswers;
@@ -567,9 +608,10 @@
       try {
         index = JSON.parse(localStorage.getItem('docsify.search.index/' + window.$docsify.search.namespace));
       } catch (error) {
-        return false;
+        return true;
       }
-      if (!index) return false;
+      // Until the boundaries are known, an excerpt could be a solution.
+      if (!index) return true;
       indexedAnswers = new Set();
       Object.values(index).forEach(function (page) {
         var start;
@@ -695,7 +737,18 @@
 
   function prepareSearch() {
     var input = document.querySelector('.search input');
-    if (!input || input.dataset.courseIdentityReady) return;
+    if (!input) {
+      var sidebar = document.querySelector('.sidebar');
+      if (sidebar && !sidebar.querySelector('.search-unavailable')) {
+        var message = document.createElement('p');
+        message.className = 'search-unavailable';
+        message.setAttribute('role', 'status');
+        message.textContent = 'Search unavailable. Check site storage and reload, or choose a page below and use Find in page.';
+        sidebar.prepend(message);
+      }
+      return;
+    }
+    if (input.dataset.courseIdentityReady) return;
     input.dataset.courseIdentityReady = 'true';
     var panel = document.querySelector('.results-panel');
     if (panel && !panel.dataset.courseIdentityReady) {
@@ -727,6 +780,7 @@
       }
     });
     hook.doneEach(function () {
+      var hash = window.location.hash;
       window.setTimeout(function () {
         var path = vm.route.path || '/';
         prepareMain();
@@ -739,9 +793,9 @@
         constrainPagination(path);
         prepareSearch();
         focusSearchResult();
-        restoreOverviewAnchor();
-        window.setTimeout(restoreContentAnchor, 700);
+        restoreContentAnchor(hash);
       }, 0);
     });
   };
+  window.csChecklistPlugin.prepareSearchCache = prepareSearchCache;
 })();

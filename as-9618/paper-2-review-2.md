@@ -86,7 +86,7 @@ A program reads temperatures until `999` is entered. Only temperatures from `-30
 
 Two parallel arrays, `ProductCode[1:8]` of unique strings and `Stock[1:8]` of integers, hold matching product codes and stock levels. Start each part with codes `X, Y, Z, H, K, R, S, T` and stock levels `8, 2, 5, 9, 6, 3, 4, 7` in that order.
 
-1. Write pseudocode for a linear search function that scans from index 1 and returns the index of a given product code or `-1`. Trace the codes checked and the result for `Z`. Give the number of code comparisons and result for `W`. **[5]**
+1. Write pseudocode for a linear search function that scans from index 1. Return the index immediately on a match, or `-1` if the code is absent. Trace the codes checked and the result for `Z`. Give the number of code comparisons and result for `W`. **[5]**
 2. Write pseudocode for one complete left-to-right pass of an ascending bubble sort on stock level, keeping each code with its stock. Show the first three (code, stock) pairs after comparison 2 and the pair at index 8 after the pass. **[5]**
 3. The first two records are `(X, 8)` and `(Y, 2)`. Explain the error after the first comparison if only stock levels are swapped. **[2]**
 
@@ -201,6 +201,7 @@ ENDIF
 
 ```text
 FUNCTION FindProduct(Target : STRING) RETURNS INTEGER
+    DECLARE Index : INTEGER
     FOR Index <- 1 TO 8
         IF ProductCode[Index] = Target THEN
             RETURN Index
@@ -210,11 +211,13 @@ FUNCTION FindProduct(Target : STRING) RETURNS INTEGER
 ENDFUNCTION
 ```
 
-A function with a bounded scan **[1]**. Compare codes and return the matching index **[1]**. Return `-1` only after an unsuccessful scan **[1]**. For `Z`, check `X, Y, Z` and return `3` **[1]**. For `W`, make eight comparisons and return `-1` **[1]**. **[5]**
+A function scanning from index 1 within bounds **[1]**. Compare codes and return the matching index immediately **[1]**. Return `-1` only after an unsuccessful scan **[1]**. For `Z`, check `X, Y, Z` and return `3` **[1]**. For `W`, make eight comparisons and return `-1` **[1]**. **[5]**
 
 2.
 
 ```text
+DECLARE Index, TempStock : INTEGER
+DECLARE TempCode : STRING
 FOR Index <- 1 TO 7
     IF Stock[Index] > Stock[Index + 1] THEN
         TempStock <- Stock[Index]
@@ -306,7 +309,7 @@ ENDPROCEDURE
 - Checks all digit positions before conversion **[1]** and validates the ID range **[1]**.
 - Counts malformed lines once **[1]** and well-formed E records separately **[1]**.
 - Adds only valid V readings to the matching total **[1]** and updates the matching count **[1]**.
-- Leaves `Summary.txt` with exactly twelve lines in sensor-ID order, even if it already contained data **[1]**. Uses a mean for a positive count and the no-data message otherwise **[1]**.
+- Leaves `Summary.txt` with exactly twelve lines in sensor-ID order, even if it already contained data. Each line must contain the correct ID, exactly one comma and a non-empty result field **[1]**. Accept IDs 1–9 with or without a leading zero. The result must be the sensor's mean for a positive count or `No valid readings` otherwise **[1]**.
 - Closes output and outputs both diagnostic counts **[1]**.
 
 ```text

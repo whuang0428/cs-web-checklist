@@ -641,7 +641,7 @@ Write a Java class `SensorReading` and a loader.
 1. Create private sensor ID and reading fields, a constructor, getters and a setter accepting readings from `-50.0` to `150.0` inclusive. Use a non-blank string ID. Reject non-finite or out-of-range readings with `IllegalArgumentException`. **[8]**
 2. File processing:
    - **(a)** Write `loadReadings(Path path)` to read UTF-8 `sensorID,reading` records into an `ArrayList<SensorReading>`. Require exactly two fields per line. Report and skip malformed records, including invalid IDs and readings. On any I/O failure, including a decoding error after earlier valid rows, report the failure and return an empty list. **[5]**
-   - **(b)** A fixed-length random file stores each record in 24 bytes: a 16-byte ID followed by an 8-byte `double`. Write `updateReading(RandomAccessFile file, long recordIndex, double newReading)` to update an existing record by zero-based index. Reject invalid readings and missing records before writing. Leave the file open for the caller. **[3]**
+   - **(b)** A fixed-length random file stores each record in 24 bytes: a 16-byte ID followed by an 8-byte `double`. Write `updateReading(RandomAccessFile file, long recordIndex, double newReading)` to update an existing record by zero-based index. Apply the reading checks from part 1. Reject missing records before writing, using `IllegalArgumentException` or `EOFException`. Leave the file open for the caller. **[3]**
 3. Record inputs, expected results and actual results for four test groups. Test both boundaries separately, then a rejected update. In the file group, check that a non-numeric reading, an extra-field row and a blank ID are skipped before valid data. Test an invalid UTF-8 byte after many valid rows. Attempt to update a missing record and show the file is unchanged. **[4]**
 
 **Total: 20 marks**
@@ -653,7 +653,7 @@ Write a Java class `SensorReading` and a loader.
 1. Class and private fields **[2]**; constructor rejects blank IDs **[1]** and validates the initial reading **[1]**; getters **[1]**; inclusive boundary test **[1]**; valid update **[1]**; throws `IllegalArgumentException` for invalid input **[1]**. **[8]**
 2. **(a)** Correct return collection and guaranteed closure **[1]**. Read and split each row, rejecting any field count other than two, including extra empty fields **[1]**. Convert and add valid objects **[1]**. Report invalid rows and continue **[1]**. Report an `IOException` and return no records even after earlier successful reads **[1]**. **[5]**
 
-   **(b)** Validates the reading and existing index before writing **[1]**; seeks to `recordIndex * 24L + 16L` **[1]**; calls `writeDouble(newReading)` at that position **[1]**. **[3]**
+   **(b)** Validates the reading and existing index before writing **[1]**. Seeks to `recordIndex * 24L + 16L` **[1]**. Writes the double at that position and leaves the file open for the caller on both success and rejection **[1]**. Accept either stated exception for a missing record. **[3]**
 3. One mark per complete group with input, expected result and actual evidence. For the file mark, show recovery from all three bad row types, an empty result after a read failure and rejection of a missing record without a write. **[4]**
 
 Run the reference class to check all four groups and verify that changing record 1 in the separate 24-byte layout preserves record 0. The long text input makes the reader process valid rows before it encounters the invalid byte.
@@ -738,9 +738,15 @@ class SensorReading {
                 file.setLength(0);
                 file.write(new byte[16]); file.writeDouble(1);
                 byte[] before = Files.readAllBytes(path);
+                for (double invalid : new double[]{Double.NaN, Double.POSITIVE_INFINITY, -51, 151}) {
+                    try { updateReading(file, 0, invalid); throw new AssertionError("invalid update"); }
+                    catch (IllegalArgumentException expected) { }
+                    if (!java.util.Arrays.equals(before, Files.readAllBytes(path)))
+                        throw new AssertionError("rejected update changed the file");
+                }
                 boolean missing = false;
                 try { updateReading(file, 1, 2); }
-                catch (IllegalArgumentException expected) { missing = true; }
+                catch (IllegalArgumentException | EOFException expected) { missing = true; }
                 check("index 1 in a one-record file: rejected and unchanged",
                         true, missing && java.util.Arrays.equals(before, Files.readAllBytes(path)));
                 // Set up the next record independently of the rejected call's file position.

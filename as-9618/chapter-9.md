@@ -246,7 +246,7 @@ Sources: [9618/23 · October/November 2024 · Q2(a)](https://pastpapers.papacamb
 
 ### Structured English
 
-Structured English uses restricted, indented statements without relying on exact pseudocode syntax.
+Structured English uses restricted, indented statements without relying on exact pseudocode syntax. In all three versions below, the unit price `Price` is already known. Assume `Price` and `Cost` are declared as real numbers and `Quantity` as an integer.
 
 ```text
 REPEAT
@@ -297,8 +297,8 @@ When converting:
 
 1. identify each input/output
 2. identify every process
-3. translate each decision into an `IF` or `CASE`
-4. translate every backward flow into a suitable loop
+3. follow each backward arrow to find the loop and its test. Here the first input precedes the test, so the Yes branch gives the `UNTIL` condition
+4. translate the remaining choices into `IF` or `CASE` statements
 5. preserve the original order and conditions
 6. test the converted version with a small example
 
@@ -605,7 +605,7 @@ class Ch9JavaStarter {
             try (Scanner input = new Scanner("-1")) {
                 if (countPasses(input) != 0) throw new AssertionError();
             }
-            if (!validMark(0) || !validMark(100) || validMark(-2) || validMark(101))
+            if (!validMark(0) || !validMark(100) || validMark(-1) || validMark(-2) || validMark(101))
                 throw new AssertionError();
             System.out.println("Starter tests passed");
         }

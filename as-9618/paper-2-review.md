@@ -128,7 +128,7 @@ Write one complete pseudocode solution that:
 - displays `"Full"` when found with no places left
 - for a successful booking:
   - decreases `PlacesLeft` by 1
-  - increases the booking count
+  - increases the booking count by 1
   - adds the workshop fee to total income
   - displays `"Booked"`
 - finally outputs the booking count and total income
@@ -358,9 +358,9 @@ ENDIF
 | advance on mismatch and retain the matching index | 1 |
 | display `"Code not found"` for an absent code | 1 |
 | display `"Full"` for a matching workshop with no places left | 1 |
-| decrease places only for success | 1 |
-| increase count only on success | 1 |
-| add the correct fee only on success | 1 |
+| decrease the matched workshop's places by exactly 1 for each success only | 1 |
+| increase the booking count by exactly 1 for each success only | 1 |
+| add the matched workshop's fee once for each success only | 1 |
 | display correct success message | 1 |
 | output the final count and total income, including zero totals | 1 |
 | calculate and output the mean only for a positive count | 1 |

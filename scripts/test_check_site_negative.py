@@ -432,6 +432,53 @@ def main() -> int:
         replace_once(paper, "| 1 | 1 | 1 | 0 |", "| 1 | 1 | 0 | 0 |")(root)
 
     rejected_controls: list[tuple[str, str, Callable[[Path], None], str]] = [
+        ("wrong 16-bit result", chapter, replace_once(
+            chapter, "1000000000000011 = 32771", "1000000000000011 = 32770"), "incorrect 16-bit conversion"),
+        ("wrong Pages step ID", ".github/workflows/check-site.yml", replace_once(
+            ".github/workflows/check-site.yml", "steps.upload.outputs.artifact_id", "steps.bundle.outputs.artifact_id"),
+         "Pages artifact ID must come from the upload step"),
+        ("missing print fallback", "index.html", replace_once(
+            "index.html", "article#main:not(.print-with-answers)", "article#main.print-with-answers"),
+         "independent student print protection"),
+        ("clipped code without stylesheet", "index.html", replace_once(
+            "index.html", "white-space: pre-wrap", "white-space: pre"),
+         "independent print wrapping for code"),
+        ("fallback exposes raw solutions", "index.html", replace_once(
+            "index.html", "return '<p role=\"alert\">", "return html;\n          return '<p role=\"alert\">"),
+         "missing script fallback"),
+        ("paper-specific bypass", "assets/site.js", replace_once(
+            "assets/site.js", "function foldAnswers(section) {",
+            "function foldAnswers(section) {\n    if (location.hash.includes('paper-')) return;"),
+         "paper solution not folded"),
+        ("overwritten caption", "assets/site.js", replace_once(
+            "assets/site.js", "details.appendChild(summary);",
+            "summary.textContent = heading.nextElementSibling.textContent;\n      details.appendChild(summary);"),
+         "answer in closed caption"),
+        ("answer mode restored after cancellation", "assets/site.js", replace_once(
+            "assets/site.js", "section.classList.remove('print-with-answers');",
+            "section.classList.remove('print-with-answers');\n          section.classList.add('print-with-answers');"),
+         "print state survives cancellation"),
+        ("open attribute overrides print isolation", "assets/style.css", replace_once(
+            "assets/style.css", "  .answer-disclosure { border: 0;",
+            "  article#main > [open] { display: block !important; }\n  .answer-disclosure { border: 0;"),
+         "conflicting student print"),
+        ("drawer left open at 320", "assets/site.js", replace_once(
+            "assets/site.js", "narrowScreen.matches && event.target.closest(",
+            "narrowScreen.matches && innerWidth > 320 && event.target.closest("),
+         "drawer covers content at 320px"),
+        ("focus goes to page title", "assets/site.js", replace_once(
+            "assets/site.js", "revealContentAnchor(id, true);",
+            "revealContentAnchor(document.querySelector('article h1').id, true);"),
+         "focus missed selected search result"),
+        ("zero count omitted", "as-9618/paper-2-review-2.md", replace_once(
+            "as-9618/paper-2-review-2.md", "OUTPUT count\nIF count is greater than zero",
+            "IF count is greater than zero\n    OUTPUT count"), "temperature example must output count"),
+        ("inclusive endpoints lost", "as-9618/paper-2-review-2.md", replace_once(
+            "as-9618/paper-2-review-2.md", "-30.0 to 50.0 inclusive", "-30.0 to 50.0 exclusive"),
+         "temperature example must include both endpoints"),
+        ("wrong NOT A diagnostic", "ig-0478/paper-2-review-2.md", replace_once(
+            "ig-0478/paper-2-review-2.md", "`ABC = 000` gives `W = 1`", "`ABC = 000` gives `W = 0`"),
+         "missing unmarked NOT A diagnostic"),
         ("solution in disclosure caption", chapter, replace_once(
             chapter, heading, heading + " — 11001011"), "unexpected text in answer heading"),
         ("solution after mark allocation", "as-9618/chapter-5.md", replace_once(
@@ -683,17 +730,27 @@ def main() -> int:
             else:
                 print(f"PASS (rejected): {name}")
 
-        script = copy_root / "assets/site.js"
-        saved = script.read_bytes()
-        try:
-            replace_once("assets/site.js", "function () { window.print(); }", "() => window.print()")(copy_root)
-            result = run_checker(copy_root)
-            if result.returncode:
-                failures.append("equivalent student print callback rejected")
-            else:
-                print("PASS (accepted): equivalent student print callback")
-        finally:
-            script.write_bytes(saved)
+        for label, relative, original_text, replacement in [
+            ("equivalent student print callback", "assets/site.js", "function () { window.print(); }",
+             "() => window.print()"),
+            ("equivalent afterprint callback", "assets/site.js", "'afterprint', function () {",
+             "'afterprint', () => {"),
+            ("trailing spaces on a solution heading", chapter, heading, heading + "  "),
+            ("count at start of both branches", "as-9618/paper-2-review-2.md",
+             "OUTPUT count\nIF count is greater than zero\n    OUTPUT total divided by count\nELSE",
+             "IF count is greater than zero\n    OUTPUT count\n    OUTPUT total divided by count\nELSE\n    OUTPUT count"),
+        ]:
+            target = copy_root / relative
+            saved = target.read_bytes()
+            try:
+                replace_once(relative, original_text, replacement)(copy_root)
+                result = run_checker(copy_root)
+                if result.returncode:
+                    failures.append(f"{label} rejected: {result.stdout[:250]}")
+                else:
+                    print(f"PASS (accepted): {label}")
+            finally:
+                target.write_bytes(saved)
 
         check_reuse_warnings(copy_root, failures)
         replace_dictionary_explanation(

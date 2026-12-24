@@ -95,10 +95,10 @@ A warehouse retires batches of product codes. The codes are unique integers in a
 
 ## Question 8 — Program Design [9]
 
-A booking system contains several ticket classes and imports booking records from files.
+A parcel depot imports packing orders from files. Its `Label` class has a `copies()` method that returns 1 and a `paperLength()` method that returns `8 * copies()` in centimetres. The subclass `ExportLabel` overrides only `copies()`, returning 3.
 
-1. Explain how inheritance and method overriding can support different ticket-price rules. **[3]**
-2. Distinguish composition (a form of containment) from inheritance. Each order owns its ticket objects, which exist only for that order. Which relationship models this design and why? **[2]**
+1. A variable of type `Label` refers to an `ExportLabel` object. State the result of calling `paperLength()` through this variable and explain which implementation of each method runs. **[3]**
+2. Distinguish composition (a form of containment) from inheritance. Each packing order owns its label objects, which exist only for that order. Which relationship models the order and its labels, and why? **[2]**
 3. Using `LDM`, `STO` and `JPE`, explain how immediate loading differs from storing a value, including the meaning of each operand. Then write the instruction to jump to `MATCH` if the preceding comparison was true. **[3]**
 4. State why file resources should be closed even when an exception occurs. **[1]**
 
@@ -194,7 +194,7 @@ ENDPROCEDURE
 
 ### Question 8 Indicative Marking Points [9]
 
-1. Common ticket state/behaviour is defined in a superclass **[1]**; subclasses inherit it and override a price method **[1]**; polymorphic calls select the correct rule for the actual ticket object **[1]**. **[3]**
-2. Composition represents a whole owning its parts, whereas inheritance represents a specialised type of a superclass **[1]**. Use composition because an order owns a collection of tickets whose lifetime ends with that order **[1]**. **[2]**
+1. The result is `8 × 3 = 24` cm **[1]**. The object inherits `paperLength()` from `Label` **[1]**. Its call to `copies()` selects the override in `ExportLabel` because that is the object's runtime class **[1]**. **[3]**
+2. Composition represents a whole owning its parts, whereas inheritance represents a specialised type of a superclass **[1]**. Use composition because a packing order owns labels whose lifetime ends with that order **[1]**. **[2]**
 3. `LDM #n` copies the literal operand into ACC **[1]**. `STO address` writes ACC to the memory location specified by the operand **[1]**. Use `JPE MATCH` **[1]**. **[3]**
 4. Closing releases the file handle and lets a writer flush buffered data. Java try-with-resources also closes the file on an exception. **[1]**

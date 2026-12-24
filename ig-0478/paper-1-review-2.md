@@ -19,9 +19,9 @@ The AO columns show the intended balance of this practice set. They are estimate
 |---:|---|---:|---:|---:|---:|
 | 1 | Data representation | 12 | 4 | 6 | 2 |
 | 2 | Data transmission | 12 | 8 | 2 | 2 |
-| 3 | Hardware | 14 | 9 | 2 | 3 |
-| 4 | Software | 11 | 9 | 0 | 2 |
-| 5 | The internet and its uses | 14 | 9 | 3 | 2 |
+| 3 | Hardware | 14 | 10 | 1 | 3 |
+| 4 | Software | 11 | 7 | 2 | 2 |
+| 5 | The internet and its uses | 14 | 10 | 2 | 2 |
 | 6 | Automated and emerging technologies | 12 | 6 | 2 | 4 |
 | **Total** | **Topics 1–6** | **75** | **45** | **15** | **15** |
 

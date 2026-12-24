@@ -65,7 +65,7 @@ A format stores an 8-bit two's-complement mantissa with the binary point immedia
 ## Question 4 — System Software [9]
 
 1. Compare first-come-first-served and round-robin process scheduling. **[3]**
-2. Explain how paging and virtual memory allow a program larger than available RAM to execute. **[3]**
+2. A six-page program has two frames in RAM, holding page 1 (loaded first) and page 4. It reads page 1, then page 2. Under first-in, first-out page replacement, identify which read causes a page fault and which page is replaced. Explain how the program can run with just these two frames. **[3]**
 3. Describe the purpose of lexical analysis, syntax analysis and code generation during compilation. **[3]**
 
 ---
@@ -164,7 +164,7 @@ After `LDI 30`, `ACC = 62`. After `LDX 30`, `ACC = 17`.
 ### Question 4 Indicative Marking Points [9]
 
 1. FCFS runs processes in arrival order and may make short jobs wait behind a long job **[1]**; round robin gives each ready process a time slice **[1]**; round robin improves responsiveness/fairness but causes context-switch overhead **[1]**. **[3]**
-2. Program is divided into fixed-size pages and RAM into frames **[1]**; only required pages are loaded while other pages remain on secondary storage **[1]**; a missing page is loaded into a free frame or replaces another page when no frame is free, allowing the address space to exceed RAM **[1]**. **[3]**
+2. Only the read of page 2 faults because page 1 is resident **[1]**. FIFO replaces page 1, the first loaded, even though it was just read **[1]**. Each fixed-size page fits one frame. The system brings required pages into RAM from secondary storage on demand, so all six need not be resident together **[1]**. **[3]**
 3. Lexical analysis groups source characters into tokens **[1]**; syntax analysis checks the token sequence against the language grammar **[1]**; code generation produces target/object code from the analysed program **[1]**. **[3]**
 
 <span id="question-5-mark-scheme-9" class="legacy-anchor" aria-hidden="true"></span>
