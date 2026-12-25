@@ -17,7 +17,10 @@ The site covers:
 ## Stable Release And Audit Closure
 
 **R7 is the stable release. The original audit and five follow-up reviews are closed. The project is in maintenance.**
-The baseline is commit `2efecedc8a4f58fb07b413a2270d2e72c4375729`, deployed by [Check site run 25](https://github.com/whuang0428/cs-web-checklist/actions/runs/51573782883).
+
+- Annotated Git tag [`R7`](https://github.com/whuang0428/cs-web-checklist/tree/R7) (`refs/tags/R7`). Tag object `b0277d22f9a0910d1747217a2956cb105bdefe84`.
+- Baseline commit `2efecedc8a4f58fb07b413a2270d2e72c4375729`, deployed by [Check site run 25](https://github.com/whuang0428/cs-web-checklist/actions/runs/51573782883).
+- [GitHub Release and release notes](https://github.com/whuang0428/cs-web-checklist/releases/tag/R7) · [Live site](https://whuang0428.github.io/cs-web-checklist/).
 
 R7 met the agreed exit criteria on 2026-12-24.
 
@@ -45,6 +48,68 @@ Default to a targeted review when any of the following occurs.
 4. **Verify and stop.** Fix confirmed defects within the task's scope when authorised. Run the required checks below and relevant regressions. Report any unresolved defect or unverified criterion explicitly. Once the agreed criteria pass and no confirmed in-scope defect remains, close the task. Do not add new acceptance criteria or start another review cycle automatically.
 
 For an authorised release, verify the exact commit's Actions checks, warnings, Pages deployment and live content before declaring it published. Routine local maintenance does not require deployment.
+
+## Safe Rollback To R7
+
+**Reference only.** Obtain explicit authorisation for the rollback and its scope before changing anything. Explain the regression, which later changes would be lost and whether a smaller fix would suffice. Publishing a GitHub Release or checking out a tag does not change Pages. Preserve history, the R7 tag and the Release. Never reset shared history, force-push or replace the repository with a source archive.
+
+### 1. Establish the recovery point
+
+Confirm `origin` is `whuang0428/cs-web-checklist`. Run these read-only checks from the repository root. Stop on any failed command, missing reference or mismatch.
+
+```bash
+git status --short --branch
+git ls-remote origin refs/heads/main refs/tags/R7 'refs/tags/R7^{}'
+git rev-parse refs/tags/R7 'refs/tags/R7^{commit}'
+gh release view R7 --repo whuang0428/cs-web-checklist --json tagName,url,isDraft,isPrerelease
+```
+
+- Compare the local and remote tag objects with the tag SHA above. Both the remote `^{}` line and local `^{commit}` must resolve to the baseline commit. Confirm the published, non-prerelease R7 URL above. Never move or recreate the tag to make a check pass.
+- Record the remote `main` SHA, the active successful `github-pages` deployment SHA and run URL, affected URLs and observed behaviour. The deployed SHA may differ from `main`. Preserve all local work, including untracked files.
+
+### 2. Prepare a reversible change
+
+Start in a directory **outside** the working repository. Use a fresh clone and replace `INCIDENT` with a unique identifier. Run each step separately. Before branching, confirm a clean checkout, both R7 SHAs and a `base` matching the recorded remote tip.
+
+```bash
+git clone --branch main https://github.com/whuang0428/cs-web-checklist.git cs-r7-INCIDENT
+cd cs-r7-INCIDENT
+git status --short --branch
+base=$(git rev-parse HEAD)
+r7=$(git rev-parse 'refs/tags/R7^{commit}')
+git rev-parse HEAD refs/tags/R7 'refs/tags/R7^{commit}'
+git diff --name-status --find-renames "$base" "$r7"
+git branch backup/pre-r7-INCIDENT "$base"
+git switch -c rollback/r7-INCIDENT "$base"
+```
+
+Inspect `git diff "$base" "$r7" -- <paths>` for the approved files. Stop if the desired content is already present. Keep the backup branch until verification is complete. Preserve current `AGENTS.md`, `.github/`, deployment settings and unrelated fixes across all approaches. Obtain explicit approval for deletions before applying changes.
+
+- For one isolated, non-merge regression, use `git revert --no-commit <bad-commit>` after reviewing its entire diff. On conflict, stop and inspect. Use `git revert --abort` only for an active conflicted revert in this isolated clone.
+- For whole files, use `git restore --source="$r7" --staged --worktree -- <paths>`. Replace `<paths>` with individually reviewed file names. Restoring a tracked path absent from R7 can delete it. If later fixes share a file, use `git restore --patch --source="$r7" -- <paths>` and stage only the intended changes with `git add -p`.
+- For a site-wide rollback, account for every changed, added, renamed and removed path, including linked assets. Restore only the approved list. Document intentional differences from R7.
+
+### 3. Verify before publication
+
+```bash
+git status --short
+git diff --cached --name-status
+git diff --cached
+git diff --cached --check
+git diff --exit-code
+python3 scripts/check_site.py
+python3 scripts/test_check_site_negative.py
+node --check assets/site.js
+```
+
+Require only approved staged changes and no unstaged or untracked files. For whole files restored from R7, `git diff --cached --exit-code "$r7" -- <paths>` must show no differences. Review partial fixes against the reported failure. Follow **Local Preview** and **Verification** below. Reproduce the original scenario and check course navigation, search, answer visibility, both print modes and mobile layout. Stop on failure.
+
+### 4. Publish and verify the deployed result
+
+1. Commit only the reviewed changes on the rollback branch. Record the incident, base SHA, candidate SHA and checks. Obtain explicit permission before pushing the branch, opening a PR or merging into `main`. Review the PR diff and require `site-check` to pass. If `main` advances, reassess from the new tip and retest before merging.
+2. Record the resulting `main` SHA from the merged PR. In [Check site](https://github.com/whuang0428/cs-web-checklist/actions/workflows/check-site.yml), find the **push** run for that SHA. Only pushes to `main` deploy. Require successful `site-check` and `deploy` jobs, inspect annotations and logs for warnings or errors, and confirm the active Pages deployment matches that SHA.
+3. In the isolated clone, run `git fetch --no-tags origin main`. Confirm `git rev-parse FETCH_HEAD` matches the deployed SHA and `git diff --exit-code HEAD FETCH_HEAD` shows the reviewed tree. Use the workflow's Pages export (currently `git archive FETCH_HEAD -- . ':(exclude).github'`). Compare the SHA-256 of each exported file with that of its decompressed HTTPS response. Require HTTP 200, check the home page and versioned CSS/JS URLs, and repeat with a fresh query string. Verify approved removals and repeat the affected browser checks on the live site.
+4. Record the run, deployment, SHA, exceptions and test results. If checks fail or content differs, stop and report the mismatch. Before merge, leave the candidate unpublished. After merge, check which version is actually live. If reversal is needed, obtain approval for a new PR undoing the rollback against current `main`, preserve intervening changes and repeat verification.
 
 ## Stack
 
